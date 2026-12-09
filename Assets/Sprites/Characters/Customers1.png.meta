@@ -1,0 +1,1574 @@
+fileFormatVersion: 2
+guid: 646910da0a0d11d4e92569f4fa3286e1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8462815211692738558
+    second: Customers1_0
+  - first:
+      213: 6774980609333787378
+    second: Customers1_1
+  - first:
+      213: -5395464089125421572
+    second: Customers1_2
+  - first:
+      213: 1423107558708183612
+    second: Customers1_3
+  - first:
+      213: -711505938026231904
+    second: Customers1_4
+  - first:
+      213: -2854423594260032113
+    second: Customers1_5
+  - first:
+      213: 5138977156663192262
+    second: Customers1_6
+  - first:
+      213: -6278822508168432427
+    second: Customers1_7
+  - first:
+      213: -2734233369695623817
+    second: Customers1_8
+  - first:
+      213: 5992795626759911556
+    second: Customers1_9
+  - first:
+      213: 5576266530112160001
+    second: Customers1_10
+  - first:
+      213: 1207566341780972167
+    second: Customers1_11
+  - first:
+      213: -4572529891108940744
+    second: Customers1_12
+  - first:
+      213: -1865352653746929497
+    second: Customers1_13
+  - first:
+      213: -4865634883866145362
+    second: Customers1_14
+  - first:
+      213: 2295890927525187708
+    second: Customers1_15
+  - first:
+      213: 4485387675139405835
+    second: Customers1_16
+  - first:
+      213: -7589704460387375126
+    second: Customers1_17
+  - first:
+      213: 1063769425745419894
+    second: Customers1_18
+  - first:
+      213: -44113978485582274
+    second: Customers1_19
+  - first:
+      213: 8508181554593795781
+    second: Customers1_20
+  - first:
+      213: -4237268247448440637
+    second: Customers1_21
+  - first:
+      213: -4419380474310198791
+    second: Customers1_22
+  - first:
+      213: 4346267159722185800
+    second: Customers1_23
+  - first:
+      213: -5234484247273756821
+    second: Customers1_24
+  - first:
+      213: -1869215019120785619
+    second: Customers1_25
+  - first:
+      213: 7568740450257913001
+    second: Customers1_26
+  - first:
+      213: 7791630349832983832
+    second: Customers1_27
+  - first:
+      213: 2891920219496189304
+    second: Customers1_28
+  - first:
+      213: 3346955036030505265
+    second: Customers1_29
+  - first:
+      213: -9168611347390081347
+    second: Customers1_30
+  - first:
+      213: -7279780170407025988
+    second: Customers1_31
+  - first:
+      213: -9115291354834969721
+    second: Customers1_32
+  - first:
+      213: -6778473732947401798
+    second: Customers1_33
+  - first:
+      213: 460299472287706766
+    second: Customers1_34
+  - first:
+      213: -8650353344212670750
+    second: Customers1_35
+  - first:
+      213: 5136229393330644030
+    second: Customers1_36
+  - first:
+      213: 4608691218277282825
+    second: Customers1_37
+  - first:
+      213: -8512228265052273016
+    second: Customers1_38
+  - first:
+      213: -1009600064517684981
+    second: Customers1_39
+  - first:
+      213: 1252290647596475286
+    second: Customers1_40
+  - first:
+      213: -2785247971982129798
+    second: Customers1_41
+  - first:
+      213: 1961753677455844085
+    second: Customers1_42
+  - first:
+      213: -710666170173633548
+    second: Customers1_43
+  - first:
+      213: 4549118529364187811
+    second: Customers1_44
+  - first:
+      213: 5879158043861653275
+    second: Customers1_45
+  - first:
+      213: 1030498359529215461
+    second: Customers1_46
+  - first:
+      213: 3110639581647547401
+    second: Customers1_47
+  - first:
+      213: 1216599665352656409
+    second: Customers1_48
+  - first:
+      213: 1213978722415918507
+    second: Customers1_49
+  - first:
+      213: -5101089107829807547
+    second: Customers1_50
+  - first:
+      213: -735862658741206685
+    second: Customers1_51
+  - first:
+      213: 4867042553458137557
+    second: Customers1_52
+  - first:
+      213: -7823929885650489942
+    second: Customers1_53
+  - first:
+      213: 5672145079761189567
+    second: Customers1_54
+  - first:
+      213: -8907936957450419159
+    second: Customers1_55
+  - first:
+      213: 4304254316193946854
+    second: Customers1_56
+  - first:
+      213: 107300006414125121
+    second: Customers1_57
+  - first:
+      213: -4226258200671741413
+    second: Customers1_58
+  - first:
+      213: 3377575873436715657
+    second: Customers1_59
+  - first:
+      213: -8426498604849538197
+    second: Customers1_60
+  - first:
+      213: 3555651312099898578
+    second: Customers1_61
+  - first:
+      213: -5676341938028685210
+    second: Customers1_62
+  - first:
+      213: -4515842408446820082
+    second: Customers1_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Customers1_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 574
+        width: 88
+        height: 168
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2083843276a0e8a80800000000000000
+      internalID: -8462815211692738558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_3
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 576
+        width: 77
+        height: 166
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3289f1e8c4efb310800000000000000
+      internalID: 1423107558708183612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_4
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 574
+        width: 53
+        height: 168
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a78d5c7e193026f0800000000000000
+      internalID: -711505938026231904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_5
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 576
+        width: 94
+        height: 163
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8513a94ddc0368d0800000000000000
+      internalID: -2854423594260032113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_6
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 572
+        width: 75
+        height: 168
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6caa1cb1f70515740800000000000000
+      internalID: 5138977156663192262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_7
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 572
+        width: 77
+        height: 167
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d4b4e802342dd8a0800000000000000
+      internalID: -6278822508168432427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_8
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 572
+        width: 77
+        height: 166
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 775e542ac3d0e0ad0800000000000000
+      internalID: -2734233369695623817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_9
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 582
+        width: 90
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488f9801fdfaa2350800000000000000
+      internalID: 5992795626759911556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_10
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 578
+        width: 81
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1014c346dd0e26d40800000000000000
+      internalID: 5576266530112160001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_11
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 579
+        width: 55
+        height: 163
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 782a29c903322c010800000000000000
+      internalID: 1207566341780972167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_12
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 576
+        width: 71
+        height: 164
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83498935a4c1b80c0800000000000000
+      internalID: -4572529891108940744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_13
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 561
+        width: 71
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a0059cf4afec16e0800000000000000
+      internalID: -1865352653746929497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_14
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 575
+        width: 69
+        height: 165
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eadc8643adac97cb0800000000000000
+      internalID: -4865634883866145362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_15
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 578
+        width: 71
+        height: 164
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c705e2a62a4acdf10800000000000000
+      internalID: 2295890927525187708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 96
+        height: 159
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae7a9685104fba690800000000000000
+      internalID: -7589704460387375126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_18
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 398
+        width: 92
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67e1a7818a443ce00800000000000000
+      internalID: 1063769425745419894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_19
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 397
+        width: 82
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e36dcbef196436ff0800000000000000
+      internalID: -44113978485582274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_20
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 395
+        width: 92
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce081eab02231670800000000000000
+      internalID: 8508181554593795781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_21
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 394
+        width: 92
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c03bcc9af23235c0800000000000000
+      internalID: -4237268247448440637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_22
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 393
+        width: 92
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f9717d9fd43ba2c0800000000000000
+      internalID: -4419380474310198791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_23
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 392
+        width: 91
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 844df2a44fa015c30800000000000000
+      internalID: 4346267159722185800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_24
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 400
+        width: 91
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b67aed28f406b57b0800000000000000
+      internalID: -5234484247273756821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_25
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 400
+        width: 90
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d270b78f7d63f06e0800000000000000
+      internalID: -1869215019120785619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_26
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 397
+        width: 81
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a4c0cea651990960800000000000000
+      internalID: 7568740450257913001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_27
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 395
+        width: 87
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81592f6758e612c60800000000000000
+      internalID: 7791630349832983832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_28
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 396
+        width: 84
+        height: 142
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87d07d91e1a222820800000000000000
+      internalID: 2891920219496189304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_29
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 394
+        width: 80
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1319dc15fd5c27e20800000000000000
+      internalID: 3346955036030505265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_30
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 396
+        width: 90
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db6d2339e8c82c080800000000000000
+      internalID: -9168611347390081347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 173
+        width: 101
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb2e4f3418609fa90800000000000000
+      internalID: -7279780170407025988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_32
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 188
+        width: 71
+        height: 173
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78b5fd2cecaff7180800000000000000
+      internalID: -9115291354834969721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_33
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 188
+        width: 95
+        height: 172
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab3aa54cd060ee1a0800000000000000
+      internalID: -6778473732947401798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_34
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 205
+        width: 86
+        height: 153
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e22086eef436600800000000000000
+      internalID: 460299472287706766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_35
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 205
+        width: 72
+        height: 151
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e667980775c3f780800000000000000
+      internalID: -8650353344212670750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_36
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 205
+        width: 71
+        height: 151
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34a46a9b6d874740800000000000000
+      internalID: 5136229393330644030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_37
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 204
+        width: 69
+        height: 151
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90431e0ce3c55ff30800000000000000
+      internalID: 4608691218277282825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_38
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 193
+        width: 95
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 886058e1e7d7ed980800000000000000
+      internalID: -8512228265052273016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_40
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 192
+        width: 73
+        height: 172
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 693288585b7016110800000000000000
+      internalID: 1252290647596475286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_41
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 204
+        width: 84
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a75c0a2f9bfc859d0800000000000000
+      internalID: -2785247971982129798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_42
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 204
+        width: 85
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f26299639c893b10800000000000000
+      internalID: 1961753677455844085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_43
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 204
+        width: 74
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fbc9ec22e43326f0800000000000000
+      internalID: -710666170173633548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_44
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 204
+        width: 87
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aa56ef3337b12f30800000000000000
+      internalID: 4549118529364187811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_45
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 203
+        width: 87
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1711ce7717f69150800000000000000
+      internalID: 5879158043861653275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_47
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 12
+        width: 96
+        height: 164
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90c2f58f7363b2b20800000000000000
+      internalID: 3110639581647547401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_49
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 7
+        width: 95
+        height: 167
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: badbb72573be8d010800000000000000
+      internalID: 1213978722415918507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_50
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 0
+        width: 93
+        height: 177
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 546a030bb7a4539b0800000000000000
+      internalID: -5101089107829807547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_52
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 12
+        width: 90
+        height: 166
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d915996a653b8340800000000000000
+      internalID: 4867042553458137557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_53
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 13
+        width: 93
+        height: 171
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aad6d32d831db6390800000000000000
+      internalID: -7823929885650489942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_54
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 14
+        width: 92
+        height: 159
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fba35a1d5e187be40800000000000000
+      internalID: 5672145079761189567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_55
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 12
+        width: 92
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92408919886a06480800000000000000
+      internalID: -8907936957450419159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_56
+      rect:
+        serializedVersion: 2
+        x: 1243
+        y: 13
+        width: 92
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec9ea3ee78cbbb30800000000000000
+      internalID: 4304254316193946854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_59
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 11
+        width: 92
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98a002a9c5f8fde20800000000000000
+      internalID: 3377575873436715657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_60
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 12
+        width: 92
+        height: 153
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6b5e951a201f0b80800000000000000
+      internalID: -8426498604849538197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_62
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 11
+        width: 80
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 668d528f4159931b0800000000000000
+      internalID: -5676341938028685210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Customers1_63
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 0
+        width: 95
+        height: 171
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0102e661418451c0800000000000000
+      internalID: -4515842408446820082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd1c4a8d2488ad2429d2cb5cb23fabf3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Customers1_0: -8462815211692738558
+      Customers1_1: 6774980609333787378
+      Customers1_10: 5576266530112160001
+      Customers1_11: 1207566341780972167
+      Customers1_12: -4572529891108940744
+      Customers1_13: -1865352653746929497
+      Customers1_14: -4865634883866145362
+      Customers1_15: 2295890927525187708
+      Customers1_16: 4485387675139405835
+      Customers1_17: -7589704460387375126
+      Customers1_18: 1063769425745419894
+      Customers1_19: -44113978485582274
+      Customers1_2: -5395464089125421572
+      Customers1_20: 8508181554593795781
+      Customers1_21: -4237268247448440637
+      Customers1_22: -4419380474310198791
+      Customers1_23: 4346267159722185800
+      Customers1_24: -5234484247273756821
+      Customers1_25: -1869215019120785619
+      Customers1_26: 7568740450257913001
+      Customers1_27: 7791630349832983832
+      Customers1_28: 2891920219496189304
+      Customers1_29: 3346955036030505265
+      Customers1_3: 1423107558708183612
+      Customers1_30: -9168611347390081347
+      Customers1_31: -7279780170407025988
+      Customers1_32: -9115291354834969721
+      Customers1_33: -6778473732947401798
+      Customers1_34: 460299472287706766
+      Customers1_35: -8650353344212670750
+      Customers1_36: 5136229393330644030
+      Customers1_37: 4608691218277282825
+      Customers1_38: -8512228265052273016
+      Customers1_39: -1009600064517684981
+      Customers1_4: -711505938026231904
+      Customers1_40: 1252290647596475286
+      Customers1_41: -2785247971982129798
+      Customers1_42: 1961753677455844085
+      Customers1_43: -710666170173633548
+      Customers1_44: 4549118529364187811
+      Customers1_45: 5879158043861653275
+      Customers1_46: 1030498359529215461
+      Customers1_47: 3110639581647547401
+      Customers1_48: 1216599665352656409
+      Customers1_49: 1213978722415918507
+      Customers1_5: -2854423594260032113
+      Customers1_50: -5101089107829807547
+      Customers1_51: -735862658741206685
+      Customers1_52: 4867042553458137557
+      Customers1_53: -7823929885650489942
+      Customers1_54: 5672145079761189567
+      Customers1_55: -8907936957450419159
+      Customers1_56: 4304254316193946854
+      Customers1_57: 107300006414125121
+      Customers1_58: -4226258200671741413
+      Customers1_59: 3377575873436715657
+      Customers1_6: 5138977156663192262
+      Customers1_60: -8426498604849538197
+      Customers1_61: 3555651312099898578
+      Customers1_62: -5676341938028685210
+      Customers1_63: -4515842408446820082
+      Customers1_7: -6278822508168432427
+      Customers1_8: -2734233369695623817
+      Customers1_9: 5992795626759911556
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1774 @@
+fileFormatVersion: 2
+guid: 414f971d031575548bac099e41437208
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1739629994374481548
+    second: Entrance_0
+  - first:
+      213: 2348910451666612673
+    second: Entrance_1
+  - first:
+      213: -5017198786997980418
+    second: Entrance_2
+  - first:
+      213: 9047683990206861458
+    second: Entrance_3
+  - first:
+      213: -3914512517343074799
+    second: Entrance_4
+  - first:
+      213: 6995962607704487651
+    second: Entrance_5
+  - first:
+      213: -6542533421889183305
+    second: Entrance_6
+  - first:
+      213: 289852865541882348
+    second: Entrance_7
+  - first:
+      213: 8527334533769419379
+    second: Entrance_8
+  - first:
+      213: -4134975717220924804
+    second: Entrance_9
+  - first:
+      213: -5096664245950828226
+    second: Entrance_10
+  - first:
+      213: -1538054352443064347
+    second: Entrance_11
+  - first:
+      213: -2135342237960585700
+    second: Entrance_12
+  - first:
+      213: 97814248984788635
+    second: Entrance_13
+  - first:
+      213: -5182269970917295453
+    second: Entrance_14
+  - first:
+      213: 1223738019968134664
+    second: Entrance_15
+  - first:
+      213: -1158686491358930248
+    second: Entrance_16
+  - first:
+      213: -9218404271524458022
+    second: Entrance_17
+  - first:
+      213: 5858891203389264914
+    second: Entrance_18
+  - first:
+      213: 7513263087567039002
+    second: Entrance_19
+  - first:
+      213: -830013716497561146
+    second: Entrance_20
+  - first:
+      213: 8331723610377324767
+    second: Entrance_21
+  - first:
+      213: -7935877681943842157
+    second: Entrance_22
+  - first:
+      213: -327439327204574764
+    second: Entrance_23
+  - first:
+      213: -461664180198132714
+    second: Entrance_24
+  - first:
+      213: -25343861691990739
+    second: Entrance_25
+  - first:
+      213: -8180606105855302398
+    second: Entrance_26
+  - first:
+      213: 5894106847799724742
+    second: Entrance_27
+  - first:
+      213: 6154295425417178049
+    second: Entrance_28
+  - first:
+      213: 7808010904795061449
+    second: Entrance_29
+  - first:
+      213: 7008591289349863921
+    second: Entrance_30
+  - first:
+      213: 1441451412454779843
+    second: Entrance_31
+  - first:
+      213: -3838571150732002208
+    second: Entrance_32
+  - first:
+      213: -955182773217056776
+    second: Entrance_33
+  - first:
+      213: -4786881154399017042
+    second: Entrance_34
+  - first:
+      213: -1869976831618131347
+    second: Entrance_35
+  - first:
+      213: -9105032018855546432
+    second: Entrance_36
+  - first:
+      213: 6342156695571012423
+    second: Entrance_37
+  - first:
+      213: 3083267483284827844
+    second: Entrance_38
+  - first:
+      213: 1359422647388060131
+    second: Entrance_39
+  - first:
+      213: -3110231782413421580
+    second: Entrance_40
+  - first:
+      213: 4976965915736105311
+    second: Entrance_41
+  - first:
+      213: 7519924959137012422
+    second: Entrance_42
+  - first:
+      213: 5409697902516316969
+    second: Entrance_43
+  - first:
+      213: -4173699591420833055
+    second: Entrance_44
+  - first:
+      213: -912036331364137308
+    second: Entrance_45
+  - first:
+      213: 2632959203740316891
+    second: Entrance_46
+  - first:
+      213: -7792321712919809840
+    second: Entrance_47
+  - first:
+      213: -2379889895175074935
+    second: Entrance_48
+  - first:
+      213: -3241251179259549940
+    second: Entrance_49
+  - first:
+      213: 8482602343099497220
+    second: Entrance_50
+  - first:
+      213: 1448619177900461695
+    second: Entrance_51
+  - first:
+      213: 514916744757253262
+    second: Entrance_52
+  - first:
+      213: 2562672869321804441
+    second: Entrance_53
+  - first:
+      213: 930285248361150524
+    second: Entrance_54
+  - first:
+      213: -1771962119531695144
+    second: Entrance_55
+  - first:
+      213: 4880562780881296510
+    second: Entrance_56
+  - first:
+      213: -5230451934638648288
+    second: Entrance_57
+  - first:
+      213: -163284510908296709
+    second: Entrance_58
+  - first:
+      213: -1560259958008464938
+    second: Entrance_59
+  - first:
+      213: -967389809935963823
+    second: Entrance_60
+  - first:
+      213: -886341429943637897
+    second: Entrance_61
+  - first:
+      213: -7125659283625477434
+    second: Entrance_62
+  - first:
+      213: 1144447338636441304
+    second: Entrance_63
+  - first:
+      213: -8346504264792431146
+    second: Entrance_64
+  - first:
+      213: 3056966845359939999
+    second: Entrance_65
+  - first:
+      213: -4041010907757767505
+    second: Entrance_66
+  - first:
+      213: 7676412622679087931
+    second: Entrance_67
+  - first:
+      213: 7881809249902538223
+    second: Entrance_68
+  - first:
+      213: 4996824164159035371
+    second: Entrance_69
+  - first:
+      213: -4122759251195835141
+    second: Entrance_70
+  - first:
+      213: 3274509922915723787
+    second: Entrance_71
+  - first:
+      213: 4508519947784348295
+    second: Entrance_72
+  - first:
+      213: -2351269928506824626
+    second: Entrance_73
+  - first:
+      213: 4811967115363438466
+    second: Entrance_74
+  - first:
+      213: -8175541699340866651
+    second: Entrance_75
+  - first:
+      213: 7018930479615499352
+    second: Entrance_76
+  - first:
+      213: -7724204422592200527
+    second: Entrance_77
+  - first:
+      213: 5001191182583181519
+    second: Entrance_78
+  - first:
+      213: 6170112642638106455
+    second: Entrance_79
+  - first:
+      213: -6397709849325639969
+    second: Entrance_80
+  - first:
+      213: -3459270442845192856
+    second: Entrance_81
+  - first:
+      213: 5240734641849390421
+    second: Entrance_82
+  - first:
+      213: -6167026903665880837
+    second: Entrance_83
+  - first:
+      213: -7067969282673728174
+    second: Entrance_84
+  - first:
+      213: -7273567666498263726
+    second: Entrance_85
+  - first:
+      213: -3623547663162146820
+    second: Entrance_86
+  - first:
+      213: -3542474135741416051
+    second: Entrance_87
+  - first:
+      213: 7313471114784245604
+    second: Entrance_88
+  - first:
+      213: 68324483518473671
+    second: Entrance_89
+  - first:
+      213: -7238200723057805673
+    second: Entrance_90
+  - first:
+      213: -8161623948870818321
+    second: Entrance_91
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 1
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Entrance_0
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 595
+        width: 143
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 479b1b0bcb79bd7e0800000000000000
+      internalID: -1739629994374481548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_1
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 730
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c17ac85c91099020800000000000000
+      internalID: 2348910451666612673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_2
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 599
+        width: 108
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef2f67519445f5ab0800000000000000
+      internalID: -5017198786997980418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_3
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 574
+        width: 53
+        height: 180
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 290d44407a4df8d70800000000000000
+      internalID: 9047683990206861458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_4
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 572
+        width: 149
+        height: 163
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11622fefa9bdca9c0800000000000000
+      internalID: -3914512517343074799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_5
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 599
+        width: 61
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e6342eece6a61160800000000000000
+      internalID: 6995962607704487651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_6
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 576
+        width: 56
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b1ac2144804435a0800000000000000
+      internalID: -6542533421889183305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_7
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 407
+        width: 229
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce1c0cf35a3c50400800000000000000
+      internalID: 289852865541882348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_8
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 380
+        width: 168
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37a5f36249d275670800000000000000
+      internalID: 8527334533769419379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_9
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 381
+        width: 167
+        height: 169
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c724e244e7d9d96c0800000000000000
+      internalID: -4134975717220924804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_10
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 408
+        width: 145
+        height: 123
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e31baa02fd20549b0800000000000000
+      internalID: -5096664245950828226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_11
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 429
+        width: 168
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef336527bbb7aae0800000000000000
+      internalID: -1538054352443064347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_13
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 402
+        width: 91
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9eb5bc8a818b5100800000000000000
+      internalID: 97814248984788635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_14
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 354
+        width: 107
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aafc451be0e418b0800000000000000
+      internalID: -5182269970917295453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_28
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 374
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cb6dc22513786550800000000000000
+      internalID: 6154295425417178049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_29
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 376
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cc9fae9c80ab5c60800000000000000
+      internalID: 7808010904795061449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_30
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 378
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9789105a4834160800000000000000
+      internalID: 7008591289349863921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_34
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 219
+        width: 189
+        height: 153
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea7e80ab3f4919db0800000000000000
+      internalID: -4786881154399017042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_35
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 251
+        width: 92
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6ad03daaf18c06e0800000000000000
+      internalID: -1869976831618131347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_36
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 251
+        width: 73
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1be8f8e9d64a180800000000000000
+      internalID: -9105032018855546432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_37
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 231
+        width: 27
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b106599edd30850800000000000000
+      internalID: 6342156695571012423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_38
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 252
+        width: 153
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ce64b0b077f9ca20800000000000000
+      internalID: 3083267483284827844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_40
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 247
+        width: 165
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f33e103cac36d4d0800000000000000
+      internalID: -3110231782413421580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_41
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 218
+        width: 130
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f516daa912cb11540800000000000000
+      internalID: 4976965915736105311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_42
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 219
+        width: 130
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ca94f678e32c5860800000000000000
+      internalID: 7519924959137012422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_57
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 86
+        width: 183
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 024db157da3b967b0800000000000000
+      internalID: -5230451934638648288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_58
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 110
+        width: 128
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf1dcf93a95ebbdf0800000000000000
+      internalID: -163284510908296709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_59
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 109
+        width: 130
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d9b3a5b5d7d85ae0800000000000000
+      internalID: -1560259958008464938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_60
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 109
+        width: 136
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1592f63e7142392f0800000000000000
+      internalID: -967389809935963823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_61
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 121
+        width: 44
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7786f7e5a2513b3f0800000000000000
+      internalID: -886341429943637897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_62
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 120
+        width: 49
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6caf90982a29c1d90800000000000000
+      internalID: -7125659283625477434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_63
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 121
+        width: 50
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d6f09b7ac4e1ef00800000000000000
+      internalID: 1144447338636441304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_64
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 108
+        width: 185
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d5a3c4c7924b2c80800000000000000
+      internalID: -8346504264792431146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_65
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 113
+        width: 80
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9163db36278c6a20800000000000000
+      internalID: 3056966845359939999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_66
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 0
+        width: 177
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa49e955df17be7c0800000000000000
+      internalID: -4041010907757767505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_69
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 70
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be799cd5a19485540800000000000000
+      internalID: 4996824164159035371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_70
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 41
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfc440aed4409c6c0800000000000000
+      internalID: -4122759251195835141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_71
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 36
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0a22e00d65617d20800000000000000
+      internalID: 3274509922915723787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_72
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 8
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 782e27e510b719e30800000000000000
+      internalID: 4508519947784348295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_73
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 15
+        width: 71
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e48ea44257c9e5fd0800000000000000
+      internalID: -2351269928506824626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_74
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 10
+        width: 62
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28f4916b89a87c240800000000000000
+      internalID: 4811967115363438466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_75
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 10
+        width: 51
+        height: 73
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5abe46ce324aa8e80800000000000000
+      internalID: -8175541699340866651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_76
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 16
+        width: 59
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85cd4a45510486160800000000000000
+      internalID: 7018930479615499352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_77
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 0
+        width: 87
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b004e2900d1ec490800000000000000
+      internalID: -7724204422592200527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_78
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 5
+        width: 71
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc0bfa312ecc76540800000000000000
+      internalID: 5001191182583181519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_79
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 17
+        width: 80
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75f479002c4a0a550800000000000000
+      internalID: 6170112642638106455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_80
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 0
+        width: 77
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd66deed9c4c637a0800000000000000
+      internalID: -6397709849325639969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_81
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 7
+        width: 49
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d34383cd33effc0800000000000000
+      internalID: -3459270442845192856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_82
+      rect:
+        serializedVersion: 2
+        x: 1106
+        y: 0
+        width: 61
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5555481e364dab840800000000000000
+      internalID: 5240734641849390421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_83
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 0
+        width: 65
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf0d7b694b15a6aa0800000000000000
+      internalID: -6167026903665880837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_84
+      rect:
+        serializedVersion: 2
+        x: 1281
+        y: 14
+        width: 44
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2552cd6926789ed90800000000000000
+      internalID: -7067969282673728174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_85
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 22
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 255aa9c8eb81f0b90800000000000000
+      internalID: -7273567666498263726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_86
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 15
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfff586499296bdc0800000000000000
+      internalID: -3623547663162146820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_87
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 0
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8dbf19da8a96dec0800000000000000
+      internalID: -3542474135741416051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_88
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 16
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4678bcffa3bae7560800000000000000
+      internalID: 7313471114784245604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_89
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 0
+        width: 8
+        height: 5
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c5a49971ccb2f000800000000000000
+      internalID: 68324483518473671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_90
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 5
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796f921cacebc8b90800000000000000
+      internalID: -7238200723057805673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Entrance_91
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe5eb39b2461cbe80800000000000000
+      internalID: -8161623948870818321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1844189831ca1da429ae9a6839b2791b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Entrance_0: -1739629994374481548
+      Entrance_1: 2348910451666612673
+      Entrance_10: -5096664245950828226
+      Entrance_11: -1538054352443064347
+      Entrance_12: -2135342237960585700
+      Entrance_13: 97814248984788635
+      Entrance_14: -5182269970917295453
+      Entrance_15: 1223738019968134664
+      Entrance_16: -1158686491358930248
+      Entrance_17: -9218404271524458022
+      Entrance_18: 5858891203389264914
+      Entrance_19: 7513263087567039002
+      Entrance_2: -5017198786997980418
+      Entrance_20: -830013716497561146
+      Entrance_21: 8331723610377324767
+      Entrance_22: -7935877681943842157
+      Entrance_23: -327439327204574764
+      Entrance_24: -461664180198132714
+      Entrance_25: -25343861691990739
+      Entrance_26: -8180606105855302398
+      Entrance_27: 5894106847799724742
+      Entrance_28: 6154295425417178049
+      Entrance_29: 7808010904795061449
+      Entrance_3: 9047683990206861458
+      Entrance_30: 7008591289349863921
+      Entrance_31: 1441451412454779843
+      Entrance_32: -3838571150732002208
+      Entrance_33: -955182773217056776
+      Entrance_34: -4786881154399017042
+      Entrance_35: -1869976831618131347
+      Entrance_36: -9105032018855546432
+      Entrance_37: 6342156695571012423
+      Entrance_38: 3083267483284827844
+      Entrance_39: 1359422647388060131
+      Entrance_4: -3914512517343074799
+      Entrance_40: -3110231782413421580
+      Entrance_41: 4976965915736105311
+      Entrance_42: 7519924959137012422
+      Entrance_43: 5409697902516316969
+      Entrance_44: -4173699591420833055
+      Entrance_45: -912036331364137308
+      Entrance_46: 2632959203740316891
+      Entrance_47: -7792321712919809840
+      Entrance_48: -2379889895175074935
+      Entrance_49: -3241251179259549940
+      Entrance_5: 6995962607704487651
+      Entrance_50: 8482602343099497220
+      Entrance_51: 1448619177900461695
+      Entrance_52: 514916744757253262
+      Entrance_53: 2562672869321804441
+      Entrance_54: 930285248361150524
+      Entrance_55: -1771962119531695144
+      Entrance_56: 4880562780881296510
+      Entrance_57: -5230451934638648288
+      Entrance_58: -163284510908296709
+      Entrance_59: -1560259958008464938
+      Entrance_6: -6542533421889183305
+      Entrance_60: -967389809935963823
+      Entrance_61: -886341429943637897
+      Entrance_62: -7125659283625477434
+      Entrance_63: 1144447338636441304
+      Entrance_64: -8346504264792431146
+      Entrance_65: 3056966845359939999
+      Entrance_66: -4041010907757767505
+      Entrance_67: 7676412622679087931
+      Entrance_68: 7881809249902538223
+      Entrance_69: 4996824164159035371
+      Entrance_7: 289852865541882348
+      Entrance_70: -4122759251195835141
+      Entrance_71: 3274509922915723787
+      Entrance_72: 4508519947784348295
+      Entrance_73: -2351269928506824626
+      Entrance_74: 4811967115363438466
+      Entrance_75: -8175541699340866651
+      Entrance_76: 7018930479615499352
+      Entrance_77: -7724204422592200527
+      Entrance_78: 5001191182583181519
+      Entrance_79: 6170112642638106455
+      Entrance_8: 8527334533769419379
+      Entrance_80: -6397709849325639969
+      Entrance_81: -3459270442845192856
+      Entrance_82: 5240734641849390421
+      Entrance_83: -6167026903665880837
+      Entrance_84: -7067969282673728174
+      Entrance_85: -7273567666498263726
+      Entrance_86: -3623547663162146820
+      Entrance_87: -3542474135741416051
+      Entrance_88: 7313471114784245604
+      Entrance_89: 68324483518473671
+      Entrance_9: -4134975717220924804
+      Entrance_90: -7238200723057805673
+      Entrance_91: -8161623948870818321
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

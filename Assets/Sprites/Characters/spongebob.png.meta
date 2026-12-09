@@ -1,0 +1,1248 @@
+fileFormatVersion: 2
+guid: 1ff845635bfebdc4a9999b34a8a86a2c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9081539020117970224
+    second: spongebob_0
+  - first:
+      213: -7709188689207978931
+    second: spongebob_1
+  - first:
+      213: -4962691585396655688
+    second: spongebob_2
+  - first:
+      213: 165172005438976615
+    second: spongebob_3
+  - first:
+      213: 9019836224313608278
+    second: spongebob_4
+  - first:
+      213: -475692408518233415
+    second: spongebob_5
+  - first:
+      213: -569033950238255360
+    second: spongebob_6
+  - first:
+      213: -5295173595397065626
+    second: spongebob_7
+  - first:
+      213: 2864627345454169607
+    second: spongebob_8
+  - first:
+      213: 3549391452404842895
+    second: spongebob_9
+  - first:
+      213: 8585019127871019105
+    second: spongebob_10
+  - first:
+      213: 901158916625467507
+    second: spongebob_11
+  - first:
+      213: -4553324667838941179
+    second: spongebob_12
+  - first:
+      213: -8732323775464400014
+    second: spongebob_13
+  - first:
+      213: 8573027024279234586
+    second: spongebob_14
+  - first:
+      213: 5680666481219962567
+    second: spongebob_15
+  - first:
+      213: 8171960893867989029
+    second: spongebob_16
+  - first:
+      213: -765614056089875905
+    second: spongebob_17
+  - first:
+      213: 8962650346656402871
+    second: spongebob_18
+  - first:
+      213: 6988865818662233188
+    second: spongebob_19
+  - first:
+      213: 5460071159461705432
+    second: spongebob_20
+  - first:
+      213: 8586754427432299901
+    second: spongebob_21
+  - first:
+      213: 2391105188014960462
+    second: spongebob_22
+  - first:
+      213: 2983129299686997364
+    second: spongebob_23
+  - first:
+      213: 4754473339704202230
+    second: spongebob_24
+  - first:
+      213: 961703767534509975
+    second: spongebob_25
+  - first:
+      213: -6914995128532095894
+    second: spongebob_26
+  - first:
+      213: 3223318865752089381
+    second: spongebob_27
+  - first:
+      213: -7195514924920897090
+    second: spongebob_28
+  - first:
+      213: 7647726612654581873
+    second: spongebob_29
+  - first:
+      213: -1691940034964268777
+    second: spongebob_30
+  - first:
+      213: 5432179069821083761
+    second: spongebob_31
+  - first:
+      213: 2289726720713568996
+    second: spongebob_32
+  - first:
+      213: -7196083067012688873
+    second: spongebob_33
+  - first:
+      213: 2283390111603124718
+    second: spongebob_34
+  - first:
+      213: -1833468788841056574
+    second: spongebob_35
+  - first:
+      213: 950158736211765102
+    second: spongebob_36
+  - first:
+      213: -2252577734180629539
+    second: spongebob_37
+  - first:
+      213: -7097393108500362430
+    second: spongebob_38
+  - first:
+      213: 7084425362437921735
+    second: spongebob_39
+  - first:
+      213: -209008979278049536
+    second: spongebob_40
+  - first:
+      213: 4759562780475799674
+    second: spongebob_41
+  - first:
+      213: 187065081484365343
+    second: spongebob_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spongebob_0
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 610
+        width: 102
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03d0bfb6f9b180e70800000000000000
+      internalID: 9081539020117970224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_1
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 611
+        width: 93
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d449c417bb5730590800000000000000
+      internalID: -7709188689207978931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_2
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 608
+        width: 57
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9bc9aeb4af02bb0800000000000000
+      internalID: -4962691585396655688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_3
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 0
+        width: 776
+        height: 756
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7627707501fca4200800000000000000
+      internalID: 165172005438976615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_4
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 457
+        width: 74
+        height: 134
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 658c962c145ec2d70800000000000000
+      internalID: 9019836224313608278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_5
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 459
+        width: 74
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b2bbe756400669f0800000000000000
+      internalID: -475692408518233415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 455
+        width: 71
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00759ea13a26a18f0800000000000000
+      internalID: -569033950238255360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_7
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 460
+        width: 77
+        height: 131
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66474568ba3c386b0800000000000000
+      internalID: -5295173595397065626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_8
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 304
+        width: 76
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70e7aaba46331c720800000000000000
+      internalID: 2864627345454169607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_9
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 306
+        width: 74
+        height: 133
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f81066178b8f14130800000000000000
+      internalID: 3549391452404842895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_10
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 301
+        width: 72
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1689fa2596d142770800000000000000
+      internalID: 8585019127871019105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_11
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 308
+        width: 80
+        height: 131
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37803a7924f818c00800000000000000
+      internalID: 901158916625467507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_12
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 156
+        width: 92
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 508bf62d6575fc0c0800000000000000
+      internalID: -4553324667838941179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_13
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 153
+        width: 94
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b1fb3cacd80d680800000000000000
+      internalID: -8732323775464400014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_14
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 153
+        width: 108
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a18ecff18a289f670800000000000000
+      internalID: 8573027024279234586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_15
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 154
+        width: 91
+        height: 129
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c685943118c5de40800000000000000
+      internalID: 5680666481219962567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_16
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 6
+        width: 103
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5289265d223a86170800000000000000
+      internalID: 8171960893867989029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_17
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 6
+        width: 91
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3a87b7821eff55f0800000000000000
+      internalID: -765614056089875905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_18
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 5
+        width: 92
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bd8c7e010bb16c70800000000000000
+      internalID: 8962650346656402871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_19
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 6
+        width: 92
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4646b38fe607df060800000000000000
+      internalID: 6988865818662233188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_20
+      rect:
+        serializedVersion: 2
+        x: 1241
+        y: 127
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d6f1147ac116cb40800000000000000
+      internalID: 5460071159461705432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_21
+      rect:
+        serializedVersion: 2
+        x: 1295
+        y: 117
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7d6d9c38a74a2770800000000000000
+      internalID: 8586754427432299901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_22
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 102
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4fa938ff79ee2120800000000000000
+      internalID: 2391105188014960462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_23
+      rect:
+        serializedVersion: 2
+        x: 1283
+        y: 84
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47d37e2fa44366920800000000000000
+      internalID: 2983129299686997364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_24
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 71
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f3522bef484bf140800000000000000
+      internalID: 4754473339704202230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_25
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 65
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79f9c033b78a85d00800000000000000
+      internalID: 961703767534509975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_26
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 67
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6ca94c51900900a0800000000000000
+      internalID: -6914995128532095894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_27
+      rect:
+        serializedVersion: 2
+        x: 1309
+        y: 70
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 523e7f63e678bbc20800000000000000
+      internalID: 3223318865752089381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_28
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 61
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb1811c9c45642c90800000000000000
+      internalID: -7195514924920897090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_29
+      rect:
+        serializedVersion: 2
+        x: 1203
+        y: 32
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178e396b5de222a60800000000000000
+      internalID: 7647726612654581873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_30
+      rect:
+        serializedVersion: 2
+        x: 1241
+        y: 34
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71951b2a0850588e0800000000000000
+      internalID: -1691940034964268777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_31
+      rect:
+        serializedVersion: 2
+        x: 1249
+        y: 34
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1706ff4451af26b40800000000000000
+      internalID: 5432179069821083761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_32
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 43
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e23adc225eb6cf10800000000000000
+      internalID: 2289726720713568996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_33
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 39
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7145188b390622c90800000000000000
+      internalID: -7196083067012688873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_34
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 42
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee96eb5653b30bf10800000000000000
+      internalID: 2283390111603124718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_35
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 39
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c6fc56c9d53e86e0800000000000000
+      internalID: -1833468788841056574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_36
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 41
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e67e2202654af2d00800000000000000
+      internalID: 950158736211765102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_37
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 26
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd395354c7c3db0e0800000000000000
+      internalID: -2252577734180629539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_38
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 32
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24bc788429ef08d90800000000000000
+      internalID: -7097393108500362430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_39
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 30
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cb51ed055fe05260800000000000000
+      internalID: 7084425362437921735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_40
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 15
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00fc343d073791df0800000000000000
+      internalID: -209008979278049536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_41
+      rect:
+        serializedVersion: 2
+        x: 1259
+        y: 16
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a783e60b12d5d0240800000000000000
+      internalID: 4759562780475799674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spongebob_42
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e41c353b6989200800000000000000
+      internalID: 187065081484365343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 99295997e83a52b428f747adeca25320
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      spongebob_0: 9081539020117970224
+      spongebob_1: -7709188689207978931
+      spongebob_10: 8585019127871019105
+      spongebob_11: 901158916625467507
+      spongebob_12: -4553324667838941179
+      spongebob_13: -8732323775464400014
+      spongebob_14: 8573027024279234586
+      spongebob_15: 5680666481219962567
+      spongebob_16: 8171960893867989029
+      spongebob_17: -765614056089875905
+      spongebob_18: 8962650346656402871
+      spongebob_19: 6988865818662233188
+      spongebob_2: -4962691585396655688
+      spongebob_20: 5460071159461705432
+      spongebob_21: 8586754427432299901
+      spongebob_22: 2391105188014960462
+      spongebob_23: 2983129299686997364
+      spongebob_24: 4754473339704202230
+      spongebob_25: 961703767534509975
+      spongebob_26: -6914995128532095894
+      spongebob_27: 3223318865752089381
+      spongebob_28: -7195514924920897090
+      spongebob_29: 7647726612654581873
+      spongebob_3: 165172005438976615
+      spongebob_30: -1691940034964268777
+      spongebob_31: 5432179069821083761
+      spongebob_32: 2289726720713568996
+      spongebob_33: -7196083067012688873
+      spongebob_34: 2283390111603124718
+      spongebob_35: -1833468788841056574
+      spongebob_36: 950158736211765102
+      spongebob_37: -2252577734180629539
+      spongebob_38: -7097393108500362430
+      spongebob_39: 7084425362437921735
+      spongebob_4: 9019836224313608278
+      spongebob_40: -209008979278049536
+      spongebob_41: 4759562780475799674
+      spongebob_42: 187065081484365343
+      spongebob_5: -475692408518233415
+      spongebob_6: -569033950238255360
+      spongebob_7: -5295173595397065626
+      spongebob_8: 2864627345454169607
+      spongebob_9: 3549391452404842895
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

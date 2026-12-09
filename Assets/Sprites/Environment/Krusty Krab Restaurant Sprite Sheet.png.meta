@@ -1,0 +1,501 @@
+fileFormatVersion: 2
+guid: ecc03b00975756b4c88ef13d46de8966
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4846225531372564510
+    second: Krusty Krab Restaurant Sprite Sheet_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 863
+        width: 308
+        height: 142
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 12, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ef0c1d3e8fbebcb0800000000000000
+      internalID: -4846225531372564510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 863
+        width: 247
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9f9c967fd640e7479cf7d897034b900
+      internalID: -1102880340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 863
+        width: 333
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d244eda42522a50438cb29b5ef0cadac
+      internalID: 1257303250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 435
+        width: 340
+        height: 225
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b519c7ab8a92104690d429619a6ffc4
+      internalID: -466913842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 635
+        width: 231
+        height: 218
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5290965cb640e3045b2a658f481d885a
+      internalID: -920085041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 646
+        width: 209
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91c4ab61bf760764ab65a55b01e335a2
+      internalID: -1097211140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 640
+        width: 156
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bad66e855f1d51f4a9796c93f777f394
+      internalID: 2016501655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 715
+        width: 279
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3f892114c8b16542ba8f4c18e6dd2c1
+      internalID: 1214381159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 315
+        width: 129
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0223325aa4099e4a944b544d5926723
+      internalID: 1272148804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 317
+        width: 110
+        height: 129
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d6181f986ee12f4bbf2a56b047754c0
+      internalID: -1947421541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 465
+        width: 143
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39f5182f60310344791934154fa78265
+      internalID: 1318725334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 667
+        width: 104
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07b0b81e85c1f814ea6812e2767c28f3
+      internalID: -472257463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 803
+        width: 104
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04c34ebcf35f14f43b94d9c146e1af0f
+      internalID: 1867393060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 667
+        width: 105
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc66b27d461dd8c40ba664f5e91cc1c3
+      internalID: -2119314085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 666
+        width: 316
+        height: 172
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90f7eb66d9614f844b376c583d09f5b0
+      internalID: 516649503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 361
+        width: 269
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f755a0ac5b1d5944d951601993f2b4b1
+      internalID: -1914625714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 81329d174945b3b43b2d8db0f2f07a90
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Krusty Krab Restaurant Sprite Sheet_0: -4846225531372564510
+      Krusty Krab Restaurant Sprite Sheet_1: -1102880340
+      Krusty Krab Restaurant Sprite Sheet_10: 1318725334
+      Krusty Krab Restaurant Sprite Sheet_11: -472257463
+      Krusty Krab Restaurant Sprite Sheet_12: 1867393060
+      Krusty Krab Restaurant Sprite Sheet_13: -2119314085
+      Krusty Krab Restaurant Sprite Sheet_14: 516649503
+      Krusty Krab Restaurant Sprite Sheet_15: -1914625714
+      Krusty Krab Restaurant Sprite Sheet_2: 1257303250
+      Krusty Krab Restaurant Sprite Sheet_3: -466913842
+      Krusty Krab Restaurant Sprite Sheet_4: -920085041
+      Krusty Krab Restaurant Sprite Sheet_5: -1097211140
+      Krusty Krab Restaurant Sprite Sheet_6: 2016501655
+      Krusty Krab Restaurant Sprite Sheet_7: 1214381159
+      Krusty Krab Restaurant Sprite Sheet_8: 1272148804
+      Krusty Krab Restaurant Sprite Sheet_9: -1947421541
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

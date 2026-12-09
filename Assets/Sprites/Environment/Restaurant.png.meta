@@ -1,0 +1,2464 @@
+fileFormatVersion: 2
+guid: cabd8e3e52adb3f46821a692417dd3cd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3206198842441005096
+    second: Restaurant_0
+  - first:
+      213: -7911702709115327230
+    second: Restaurant_1
+  - first:
+      213: 1936943819902341638
+    second: Restaurant_2
+  - first:
+      213: -3197784702525290245
+    second: Restaurant_3
+  - first:
+      213: -2636415810077310628
+    second: Restaurant_4
+  - first:
+      213: -611646714362668465
+    second: Restaurant_5
+  - first:
+      213: 2071567940902160558
+    second: Restaurant_6
+  - first:
+      213: 3047212363038042788
+    second: Restaurant_7
+  - first:
+      213: 1920902249969284678
+    second: Restaurant_8
+  - first:
+      213: 8418941490606431085
+    second: Restaurant_9
+  - first:
+      213: -6024724565605655751
+    second: Restaurant_10
+  - first:
+      213: 409287042047426542
+    second: Restaurant_11
+  - first:
+      213: -4828933503650881342
+    second: Restaurant_12
+  - first:
+      213: 4051447887214983202
+    second: Restaurant_13
+  - first:
+      213: -6546021256130335098
+    second: Restaurant_14
+  - first:
+      213: 7430256787462713606
+    second: Restaurant_15
+  - first:
+      213: -5206928674417333508
+    second: Restaurant_16
+  - first:
+      213: -2472192467469289801
+    second: Restaurant_17
+  - first:
+      213: -4777302013544542028
+    second: Restaurant_18
+  - first:
+      213: -774066907127462612
+    second: Restaurant_19
+  - first:
+      213: 221721616253678607
+    second: Restaurant_20
+  - first:
+      213: -5443222687271059407
+    second: Restaurant_21
+  - first:
+      213: 6104144156157588291
+    second: Restaurant_22
+  - first:
+      213: 2812732032519234156
+    second: Restaurant_23
+  - first:
+      213: 4610600507504301500
+    second: Restaurant_24
+  - first:
+      213: -2664088326195319136
+    second: Restaurant_25
+  - first:
+      213: -6262207976019552694
+    second: Restaurant_26
+  - first:
+      213: -584533266170934105
+    second: Restaurant_27
+  - first:
+      213: 6145726060654142049
+    second: Restaurant_28
+  - first:
+      213: 2562663756031112144
+    second: Restaurant_29
+  - first:
+      213: -2167945291008617862
+    second: Restaurant_30
+  - first:
+      213: 1770946099351320410
+    second: Restaurant_31
+  - first:
+      213: 715053729612287021
+    second: Restaurant_32
+  - first:
+      213: 8494751972991136337
+    second: Restaurant_33
+  - first:
+      213: 119367587166761995
+    second: Restaurant_34
+  - first:
+      213: 811110322686340235
+    second: Restaurant_35
+  - first:
+      213: -674175161954443940
+    second: Restaurant_36
+  - first:
+      213: -1386546291657821984
+    second: Restaurant_37
+  - first:
+      213: 4708351532976269555
+    second: Restaurant_38
+  - first:
+      213: -4824162051181656270
+    second: Restaurant_39
+  - first:
+      213: 202658805428098175
+    second: Restaurant_40
+  - first:
+      213: -7805952433244886059
+    second: Restaurant_41
+  - first:
+      213: -4226638580549490841
+    second: Restaurant_42
+  - first:
+      213: 4424878552321186403
+    second: Restaurant_43
+  - first:
+      213: 1920082647119633363
+    second: Restaurant_44
+  - first:
+      213: 2066635557466452095
+    second: Restaurant_45
+  - first:
+      213: 4688743548404521171
+    second: Restaurant_46
+  - first:
+      213: 7387950045875952620
+    second: Restaurant_47
+  - first:
+      213: -931480322034827430
+    second: Restaurant_48
+  - first:
+      213: 3612561355929020715
+    second: Restaurant_49
+  - first:
+      213: -4903528080289597715
+    second: Restaurant_50
+  - first:
+      213: -2289491833876485403
+    second: Restaurant_51
+  - first:
+      213: 3106481266992538011
+    second: Restaurant_52
+  - first:
+      213: -3783952448152458479
+    second: Restaurant_53
+  - first:
+      213: 7016813368546575949
+    second: Restaurant_54
+  - first:
+      213: -2115785222746386354
+    second: Restaurant_55
+  - first:
+      213: -6573942133852721489
+    second: Restaurant_56
+  - first:
+      213: 1922136529897389684
+    second: Restaurant_57
+  - first:
+      213: 4313469716361727298
+    second: Restaurant_58
+  - first:
+      213: 7892411065615039809
+    second: Restaurant_59
+  - first:
+      213: -2740177710300218560
+    second: Restaurant_60
+  - first:
+      213: 6707661687136127007
+    second: Restaurant_61
+  - first:
+      213: 8094428085073907275
+    second: Restaurant_62
+  - first:
+      213: 2070293627033661050
+    second: Restaurant_63
+  - first:
+      213: 7947546517120287805
+    second: Restaurant_64
+  - first:
+      213: -4800960465821244104
+    second: Restaurant_65
+  - first:
+      213: 4911715122158237004
+    second: Restaurant_66
+  - first:
+      213: 3294525595526689585
+    second: Restaurant_67
+  - first:
+      213: 6629732332526691681
+    second: Restaurant_68
+  - first:
+      213: 9060743203135007691
+    second: Restaurant_69
+  - first:
+      213: 6506705453267453756
+    second: Restaurant_70
+  - first:
+      213: 2604887040269749598
+    second: Restaurant_71
+  - first:
+      213: 5990125093492561458
+    second: Restaurant_72
+  - first:
+      213: -8294692993477871416
+    second: Restaurant_73
+  - first:
+      213: -6088712002006814025
+    second: Restaurant_74
+  - first:
+      213: 8744167890725350148
+    second: Restaurant_75
+  - first:
+      213: 530747479106413445
+    second: Restaurant_76
+  - first:
+      213: 856645331522144135
+    second: Restaurant_77
+  - first:
+      213: -8845242487535657188
+    second: Restaurant_78
+  - first:
+      213: -7380751068795037778
+    second: Restaurant_79
+  - first:
+      213: 7791893200306497727
+    second: Restaurant_80
+  - first:
+      213: -7281867341129732394
+    second: Restaurant_81
+  - first:
+      213: -5836605185164082727
+    second: Restaurant_82
+  - first:
+      213: 8480028559019562648
+    second: Restaurant_83
+  - first:
+      213: -2447746370058187928
+    second: Restaurant_84
+  - first:
+      213: -5763630446792853789
+    second: Restaurant_85
+  - first:
+      213: -9193496643691027259
+    second: Restaurant_86
+  - first:
+      213: -4680813170627186075
+    second: Restaurant_87
+  - first:
+      213: 7232446330181017029
+    second: Restaurant_88
+  - first:
+      213: -8839442858376028566
+    second: Restaurant_89
+  - first:
+      213: -89625398771435880
+    second: Restaurant_90
+  - first:
+      213: -8286933882270880600
+    second: Restaurant_91
+  - first:
+      213: -6736031157804095528
+    second: Restaurant_92
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Restaurant_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 623
+        width: 126
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d70905d32b4183d0800000000000000
+      internalID: -3206198842441005096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_1
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 624
+        width: 127
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20d6fa6dd4cf33290800000000000000
+      internalID: -7911702709115327230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_2
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 689
+        width: 64
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 602da2f442861ea10800000000000000
+      internalID: 1936943819902341638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_3
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 689
+        width: 64
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf84dc171cf2f93d0800000000000000
+      internalID: -3197784702525290245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_4
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 689
+        width: 64
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c514e100ac1996bd0800000000000000
+      internalID: -2636415810077310628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_5
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 694
+        width: 59
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4ad06ecd8ef287f0800000000000000
+      internalID: -611646714362668465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_6
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 695
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea88f8d0110bfbc10800000000000000
+      internalID: 2071567940902160558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_7
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 696
+        width: 61
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aaaf06df7fd94a20800000000000000
+      internalID: 3047212363038042788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_8
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 692
+        width: 60
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 646faa14b6a68aa10800000000000000
+      internalID: 1920902249969284678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_9
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 620
+        width: 132
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6bd4642ea616d470800000000000000
+      internalID: 8418941490606431085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_10
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 620
+        width: 135
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b518d8de0e36ca0800000000000000
+      internalID: -6024724565605655751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_11
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 620
+        width: 135
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eef386075641ea500800000000000000
+      internalID: 409287042047426542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_12
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 620
+        width: 132
+        height: 134
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c028ee209e2cfcb0800000000000000
+      internalID: -4828933503650881342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_13
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 620
+        width: 66
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 228b47f4362a93830800000000000000
+      internalID: 4051447887214983202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_14
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 620
+        width: 69
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ee130995cd725a0800000000000000
+      internalID: -6546021256130335098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_15
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 620
+        width: 64
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60176a65e239d1760800000000000000
+      internalID: 7430256787462713606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_16
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 620
+        width: 62
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfa2f8645f54db7b0800000000000000
+      internalID: -5206928674417333508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_17
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 620
+        width: 62
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b6b8109c0201bdd0800000000000000
+      internalID: -2472192467469289801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_18
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 620
+        width: 63
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b05be1412d93bdb0800000000000000
+      internalID: -4777302013544542028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_19
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 479
+        width: 135
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c254848cf36f145f0800000000000000
+      internalID: -774066907127462612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_20
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 619
+        width: 61
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0473df92a6b31300800000000000000
+      internalID: 221721616253678607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 474
+        width: 134
+        height: 134
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1308cdb2ec9c574b0800000000000000
+      internalID: -5443222687271059407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 352
+        width: 131
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 343bc85d4c646b450800000000000000
+      internalID: 6104144156157588291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_23
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 352
+        width: 128
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62ebae81e4d80720800000000000000
+      internalID: 2812732032519234156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_24
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 688
+        width: 66
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb5970bcbb42cff30800000000000000
+      internalID: 4610600507504301500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_25
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 352
+        width: 132
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aeecd248c1470bd0800000000000000
+      internalID: -2664088326195319136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_26
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 350
+        width: 129
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a469cbf360b2819a0800000000000000
+      internalID: -6262207976019552694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_27
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 484
+        width: 125
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ac8b76671253e7f0800000000000000
+      internalID: -584533266170934105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_28
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 483
+        width: 138
+        height: 123
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162a62c6a410a4550800000000000000
+      internalID: 6145726060654142049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_29
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 352
+        width: 129
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d3b009cb19609320800000000000000
+      internalID: 2562663756031112144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_30
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 492
+        width: 66
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7253fc7e39e9e1e0800000000000000
+      internalID: -2167945291008617862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_31
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 352
+        width: 131
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a57f230381aa39810800000000000000
+      internalID: 1770946099351320410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_32
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 487
+        width: 135
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2ccbdc14916ce900800000000000000
+      internalID: 715053729612287021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_33
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 459
+        width: 132
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1527f2d89eb63e570800000000000000
+      internalID: 8494751972991136337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_34
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 380
+        width: 63
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0435c6203418a100800000000000000
+      internalID: 119367587166761995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_35
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 380
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c2f518a84a14b00800000000000000
+      internalID: 811110322686340235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_36
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 373
+        width: 60
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5d505b1349d4a6f0800000000000000
+      internalID: -674175161954443940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_37
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 373
+        width: 59
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e0b9157e7ff1cce0800000000000000
+      internalID: -1386546291657821984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_38
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 373
+        width: 64
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f867b8f5cc675140800000000000000
+      internalID: 4708351532976269555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_39
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 357
+        width: 54
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 237c5688c222d0db0800000000000000
+      internalID: -4824162051181656270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_40
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 374
+        width: 58
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f74952c1c1dffc200800000000000000
+      internalID: 202658805428098175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 215
+        width: 268
+        height: 115
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dba7d2ae9faba390800000000000000
+      internalID: -7805952433244886059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_42
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 205
+        width: 88
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767e26cca96f755c0800000000000000
+      internalID: -4226638580549490841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_43
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 186
+        width: 266
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36a595d6993586d30800000000000000
+      internalID: 4424878552321186403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_44
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 203
+        width: 130
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3db15f89ef085aa10800000000000000
+      internalID: 1920082647119633363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_45
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 223
+        width: 104
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f70bafa071a2eac10800000000000000
+      internalID: 2066635557466452095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_46
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 226
+        width: 140
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d85e8d4a63c11140800000000000000
+      internalID: 4688743548404521171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_47
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 226
+        width: 129
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb54c67c65478660800000000000000
+      internalID: 7387950045875952620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_48
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 232
+        width: 129
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5ff8d11597b213f0800000000000000
+      internalID: -931480322034827430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_49
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 95
+        width: 55
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b29e37db965622230800000000000000
+      internalID: 3612561355929020715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_50
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 97
+        width: 52
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de67f24e03b23fbb0800000000000000
+      internalID: -4903528080289597715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_56
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 86
+        width: 114
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fae2cb1a57aa4c4a0800000000000000
+      internalID: -6573942133852721489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_57
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 95
+        width: 143
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ef5527dfcccaa10800000000000000
+      internalID: 1922136529897389684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_60
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 92
+        width: 68
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04bbc1cf3eee8f9d0800000000000000
+      internalID: -2740177710300218560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_61
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 92
+        width: 59
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f180f3704c6661d50800000000000000
+      internalID: 6707661687136127007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_62
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 91
+        width: 120
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e86ce057f255070800000000000000
+      internalID: 8094428085073907275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_63
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 104
+        width: 62
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ea81cb5192bbc10800000000000000
+      internalID: 2070293627033661050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_64
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 104
+        width: 67
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3409dc037b5b4e60800000000000000
+      internalID: 7947546517120287805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_65
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 103
+        width: 134
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 835e70694ef8f5db0800000000000000
+      internalID: -4800960465821244104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_66
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 101
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c45f72651eae92440800000000000000
+      internalID: 4911715122158237004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_67
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 92
+        width: 55
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 133fcc0f29188bd20800000000000000
+      internalID: 3294525595526689585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_69
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 93
+        width: 61
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcba5e7ffe93ebd70800000000000000
+      internalID: 9060743203135007691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_70
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 92
+        width: 123
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c378a10c2267c4a50800000000000000
+      internalID: 6506705453267453756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_71
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 92
+        width: 54
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5d0c4b36fa662420800000000000000
+      internalID: 2604887040269749598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 62
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23617c51903312350800000000000000
+      internalID: 5990125093492561458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_73
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 57
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c874da6ba453ec80800000000000000
+      internalID: -8294692993477871416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_74
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 0
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b2f9bc81bc808ba0800000000000000
+      internalID: -6088712002006814025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_76
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 0
+        width: 55
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 583629d25089d5700800000000000000
+      internalID: 530747479106413445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_77
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 14
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 787cfdbe36a63eb00800000000000000
+      internalID: 856645331522144135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_78
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 14
+        width: 32
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1f9e3a52d26f3580800000000000000
+      internalID: -8845242487535657188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_79
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 14
+        width: 33
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea713e0020e429990800000000000000
+      internalID: -7380751068795037778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_80
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 13
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb8ec0c159d522c60800000000000000
+      internalID: 7791893200306497727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_81
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 13
+        width: 45
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dea176fb3c91fa90800000000000000
+      internalID: -7281867341129732394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_82
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 11
+        width: 56
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d1871cf186300fa0800000000000000
+      internalID: -5836605185164082727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_83
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 20
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89657899b0d1fa570800000000000000
+      internalID: 8480028559019562648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_84
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 20
+        width: 65
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b0e6825abd70ed0800000000000000
+      internalID: -2447746370058187928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_85
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 0
+        width: 56
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e6394a45a87300b0800000000000000
+      internalID: -5763630446792853789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_86
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 0
+        width: 58
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c4ec0503832a6080800000000000000
+      internalID: -9193496643691027259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_87
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 0
+        width: 68
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 562fbc8a8396a0fb0800000000000000
+      internalID: -4680813170627186075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_88
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 1
+        width: 54
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd548f3e9fce5460800000000000000
+      internalID: 7232446330181017029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_89
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 17
+        width: 56
+        height: 47
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6e122ebd8df35580800000000000000
+      internalID: -8839442858376028566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_90
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 16
+        width: 53
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8963067bc2691cef0800000000000000
+      internalID: -89625398771435880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_91
+      rect:
+        serializedVersion: 2
+        x: 1217
+        y: 17
+        width: 52
+        height: 47
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ac68164a85eefc80800000000000000
+      internalID: -8286933882270880600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_92
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 13
+        width: 56
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7af1bd95fc482a0800000000000000
+      internalID: -6736031157804095528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_93
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 619
+        width: 67
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dac0c25f880d0140953b771c4a54603
+      internalID: -419960174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_94
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 485
+        width: 134
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9f57b5e88149324ca7c85baf5406681
+      internalID: -1830415352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_95
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 482
+        width: 134
+        height: 129
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27a4b55c040a0ca4094103462b9ac50e
+      internalID: 1417334744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_96
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 483
+        width: 42
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a39740958eb6fd4198df5f078a94873
+      internalID: 191346630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Restaurant_51
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 477
+        width: 127
+        height: 133
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15f03bd6ad82b97458591924534f8ea7
+      internalID: -2289491833876485403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9761d956a9e0b5d459798c443300996c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Restaurant_0: -3206198842441005096
+      Restaurant_1: -7911702709115327230
+      Restaurant_10: -6024724565605655751
+      Restaurant_11: 409287042047426542
+      Restaurant_12: -4828933503650881342
+      Restaurant_13: 4051447887214983202
+      Restaurant_14: -6546021256130335098
+      Restaurant_15: 7430256787462713606
+      Restaurant_16: -5206928674417333508
+      Restaurant_17: -2472192467469289801
+      Restaurant_18: -4777302013544542028
+      Restaurant_19: -774066907127462612
+      Restaurant_2: 1936943819902341638
+      Restaurant_20: 221721616253678607
+      Restaurant_21: -5443222687271059407
+      Restaurant_22: 6104144156157588291
+      Restaurant_23: 2812732032519234156
+      Restaurant_24: 4610600507504301500
+      Restaurant_25: -2664088326195319136
+      Restaurant_26: -6262207976019552694
+      Restaurant_27: -584533266170934105
+      Restaurant_28: 6145726060654142049
+      Restaurant_29: 2562663756031112144
+      Restaurant_3: -3197784702525290245
+      Restaurant_30: -2167945291008617862
+      Restaurant_31: 1770946099351320410
+      Restaurant_32: 715053729612287021
+      Restaurant_33: 8494751972991136337
+      Restaurant_34: 119367587166761995
+      Restaurant_35: 811110322686340235
+      Restaurant_36: -674175161954443940
+      Restaurant_37: -1386546291657821984
+      Restaurant_38: 4708351532976269555
+      Restaurant_39: -4824162051181656270
+      Restaurant_4: -2636415810077310628
+      Restaurant_40: 202658805428098175
+      Restaurant_41: -7805952433244886059
+      Restaurant_42: -4226638580549490841
+      Restaurant_43: 4424878552321186403
+      Restaurant_44: 1920082647119633363
+      Restaurant_45: 2066635557466452095
+      Restaurant_46: 4688743548404521171
+      Restaurant_47: 7387950045875952620
+      Restaurant_48: -931480322034827430
+      Restaurant_49: 3612561355929020715
+      Restaurant_5: -611646714362668465
+      Restaurant_50: -4903528080289597715
+      Restaurant_51: -2289491833876485403
+      Restaurant_52: 3106481266992538011
+      Restaurant_53: -3783952448152458479
+      Restaurant_54: 7016813368546575949
+      Restaurant_55: -2115785222746386354
+      Restaurant_56: -6573942133852721489
+      Restaurant_57: 1922136529897389684
+      Restaurant_58: 4313469716361727298
+      Restaurant_59: 7892411065615039809
+      Restaurant_6: 2071567940902160558
+      Restaurant_60: -2740177710300218560
+      Restaurant_61: 6707661687136127007
+      Restaurant_62: 8094428085073907275
+      Restaurant_63: 2070293627033661050
+      Restaurant_64: 7947546517120287805
+      Restaurant_65: -4800960465821244104
+      Restaurant_66: 4911715122158237004
+      Restaurant_67: 3294525595526689585
+      Restaurant_68: 6629732332526691681
+      Restaurant_69: 9060743203135007691
+      Restaurant_7: 3047212363038042788
+      Restaurant_70: 6506705453267453756
+      Restaurant_71: 2604887040269749598
+      Restaurant_72: 5990125093492561458
+      Restaurant_73: -8294692993477871416
+      Restaurant_74: -6088712002006814025
+      Restaurant_75: 8744167890725350148
+      Restaurant_76: 530747479106413445
+      Restaurant_77: 856645331522144135
+      Restaurant_78: -8845242487535657188
+      Restaurant_79: -7380751068795037778
+      Restaurant_8: 1920902249969284678
+      Restaurant_80: 7791893200306497727
+      Restaurant_81: -7281867341129732394
+      Restaurant_82: -5836605185164082727
+      Restaurant_83: 8480028559019562648
+      Restaurant_84: -2447746370058187928
+      Restaurant_85: -5763630446792853789
+      Restaurant_86: -9193496643691027259
+      Restaurant_87: -4680813170627186075
+      Restaurant_88: 7232446330181017029
+      Restaurant_89: -8839442858376028566
+      Restaurant_9: 8418941490606431085
+      Restaurant_90: -89625398771435880
+      Restaurant_91: -8286933882270880600
+      Restaurant_92: -6736031157804095528
+      Restaurant_93: -419960174
+      Restaurant_94: -1830415352
+      Restaurant_95: 1417334744
+      Restaurant_96: 191346630
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1354 @@
+fileFormatVersion: 2
+guid: ab6e19a5b6065084d953b2ae8e0ceee6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6958460920357807163
+    second: counter_0
+  - first:
+      213: 7575413593295440178
+    second: counter_1
+  - first:
+      213: 7766158156574033543
+    second: counter_2
+  - first:
+      213: 3352917157917956084
+    second: counter_3
+  - first:
+      213: 8910636331523042971
+    second: counter_4
+  - first:
+      213: 1061072078340475226
+    second: counter_5
+  - first:
+      213: 6285056629571650654
+    second: counter_6
+  - first:
+      213: -1360093371890235940
+    second: counter_7
+  - first:
+      213: -4903365085118443796
+    second: counter_8
+  - first:
+      213: 161024907317684961
+    second: counter_9
+  - first:
+      213: -5519530762947150561
+    second: counter_10
+  - first:
+      213: -8417891481641373112
+    second: counter_11
+  - first:
+      213: 5562078130182820495
+    second: counter_12
+  - first:
+      213: 3067546745218398537
+    second: counter_13
+  - first:
+      213: -8526605149941480403
+    second: counter_14
+  - first:
+      213: 4406392265892251254
+    second: counter_15
+  - first:
+      213: 5329270840871141528
+    second: counter_16
+  - first:
+      213: -5715715677937839116
+    second: counter_17
+  - first:
+      213: -9027736049260951753
+    second: counter_18
+  - first:
+      213: 118659971290738552
+    second: counter_19
+  - first:
+      213: 544814166712771643
+    second: counter_20
+  - first:
+      213: -8262834446774388314
+    second: counter_21
+  - first:
+      213: 4423633398102765444
+    second: counter_22
+  - first:
+      213: 3296247912895539958
+    second: counter_23
+  - first:
+      213: 7657592656199304022
+    second: counter_24
+  - first:
+      213: 3922095285921369476
+    second: counter_25
+  - first:
+      213: 809885283050331321
+    second: counter_26
+  - first:
+      213: 8942024614950984249
+    second: counter_27
+  - first:
+      213: -3959688051762698664
+    second: counter_28
+  - first:
+      213: 8899657250165280229
+    second: counter_29
+  - first:
+      213: 976306481242891571
+    second: counter_30
+  - first:
+      213: 2951518204909835717
+    second: counter_31
+  - first:
+      213: 3839434176395624293
+    second: counter_32
+  - first:
+      213: -8498600171136896865
+    second: counter_33
+  - first:
+      213: -5392012136506998283
+    second: counter_34
+  - first:
+      213: 3444452650927568319
+    second: counter_35
+  - first:
+      213: 768366759438441638
+    second: counter_36
+  - first:
+      213: -2761802302432933751
+    second: counter_37
+  - first:
+      213: 5202931368051010777
+    second: counter_38
+  - first:
+      213: -5444686558111954741
+    second: counter_39
+  - first:
+      213: -2252919645774636377
+    second: counter_40
+  - first:
+      213: -3050368798459561843
+    second: counter_41
+  - first:
+      213: 1005807605234839708
+    second: counter_42
+  - first:
+      213: -8884864412665084917
+    second: counter_43
+  - first:
+      213: -3962696356580353409
+    second: counter_44
+  - first:
+      213: 4306139679552416508
+    second: counter_45
+  - first:
+      213: -3504477981670634038
+    second: counter_46
+  - first:
+      213: 6978394146254013227
+    second: counter_47
+  - first:
+      213: -5149609586843259001
+    second: counter_48
+  - first:
+      213: 4243390387389583788
+    second: counter_49
+  - first:
+      213: -1552768161163924817
+    second: counter_50
+  - first:
+      213: 2680612333222678038
+    second: counter_51
+  - first:
+      213: 135489585683884020
+    second: counter_52
+  - first:
+      213: 8531703620858384607
+    second: counter_53
+  - first:
+      213: 4194397741184065871
+    second: counter_54
+  - first:
+      213: 7687725018593581257
+    second: counter_55
+  - first:
+      213: -3293844695520956805
+    second: counter_56
+  - first:
+      213: 283490229871533915
+    second: counter_57
+  - first:
+      213: -4474836887796780804
+    second: counter_58
+  - first:
+      213: -9133967644150360670
+    second: counter_59
+  - first:
+      213: 6627377293156097350
+    second: counter_60
+  - first:
+      213: -5204034919188184303
+    second: counter_61
+  - first:
+      213: 4972435046217284381
+    second: counter_62
+  - first:
+      213: -8783342048147061700
+    second: counter_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: counter_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 578
+        width: 100
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b346d5de65b619060800000000000000
+      internalID: 6958460920357807163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_1
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 576
+        width: 170
+        height: 180
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2394a0fd686412960800000000000000
+      internalID: 7575413593295440178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_4
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 577
+        width: 156
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9eee1f6880f8ab70800000000000000
+      internalID: 8910636331523042971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_5
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 582
+        width: 102
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a59c196fe6fa9be00800000000000000
+      internalID: 1061072078340475226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_6
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 573
+        width: 100
+        height: 167
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5405d674b1093750800000000000000
+      internalID: 6285056629571650654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_7
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 578
+        width: 98
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd58e1bc84aff1de0800000000000000
+      internalID: -1360093371890235940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_8
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 576
+        width: 98
+        height: 161
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee46792f6fb3fbb0800000000000000
+      internalID: -4903365085118443796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_16
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 473
+        width: 58
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 890c8f5189f55f940800000000000000
+      internalID: 5329270840871141528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_17
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 475
+        width: 58
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f35263cfd2bda0b0800000000000000
+      internalID: -5715715677937839116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_18
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 466
+        width: 73
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73700d9e4e907b280800000000000000
+      internalID: -9027736049260951753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_19
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 483
+        width: 48
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87fa7dd7d9095a100800000000000000
+      internalID: 118659971290738552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_20
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 420
+        width: 138
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b34e38b19919f8700800000000000000
+      internalID: 544814166712771643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_21
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 475
+        width: 69
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9b62a59d3845d80800000000000000
+      internalID: -8262834446774388314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_22
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 472
+        width: 40
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48f287e5327e36d30800000000000000
+      internalID: 4423633398102765444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_23
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 467
+        width: 69
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fae2c33300aebd20800000000000000
+      internalID: 3296247912895539958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_24
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 476
+        width: 46
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 653466bf2fb354a60800000000000000
+      internalID: 7657592656199304022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_26
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 386
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc180dbf5a4d3b00800000000000000
+      internalID: 809885283050331321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_27
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 382
+        width: 73
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93ad3faa204781c70800000000000000
+      internalID: 8942024614950984249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_28
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 387
+        width: 50
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 856635d32bc5c09c0800000000000000
+      internalID: -3959688051762698664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_29
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 403
+        width: 67
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5edc4dadd1fe18b70800000000000000
+      internalID: 8899657250165280229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_30
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 391
+        width: 68
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 335e46e62998c8d00800000000000000
+      internalID: 976306481242891571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_31
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 397
+        width: 76
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c5dfb76b26e5f820800000000000000
+      internalID: 2951518204909835717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_32
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 384
+        width: 73
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f3e8e8a09684530800000000000000
+      internalID: 3839434176395624293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 210
+        width: 179
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f90bf4ffb28ee0a80800000000000000
+      internalID: -8498600171136896865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_38
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 209
+        width: 66
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dcea6f4386843840800000000000000
+      internalID: 5202931368051010777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_39
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 210
+        width: 162
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc8846e2c669074b0800000000000000
+      internalID: -5444686558111954741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_40
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 185
+        width: 224
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aa9a16c4850cb0e0800000000000000
+      internalID: -2252919645774636377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_41
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 210
+        width: 103
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d88f1e54db9eaa5d0800000000000000
+      internalID: -3050368798459561843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_42
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 209
+        width: 44
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c90b86e10b855fd00800000000000000
+      internalID: 1005807605234839708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_43
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 205
+        width: 38
+        height: 153
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b04869504ee92b480800000000000000
+      internalID: -8884864412665084917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_44
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 244
+        width: 150
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a1b41b8aca109c0800000000000000
+      internalID: -3962696356580353409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_45
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 352
+        height: 189
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfaafe0493b72cb30800000000000000
+      internalID: 4306139679552416508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_46
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 0
+        width: 170
+        height: 171
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acd085bd7d79d5fc0800000000000000
+      internalID: -3504477981670634038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_47
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 100
+        width: 162
+        height: 71
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b23c22eb08c38d060800000000000000
+      internalID: 6978394146254013227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_48
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 101
+        width: 90
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78fe2445d59e888b0800000000000000
+      internalID: -5149609586843259001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_49
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 103
+        width: 56
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca1d9ab231d83ea30800000000000000
+      internalID: 4243390387389583788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_53
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 12
+        width: 110
+        height: 137
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd09d228d33b66670800000000000000
+      internalID: 8531703620858384607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_54
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 0
+        width: 178
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f412af1d58e753a30800000000000000
+      internalID: 4194397741184065871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_55
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 13
+        width: 97
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c857205c2940ba60800000000000000
+      internalID: 7687725018593581257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_56
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 0
+        width: 159
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e2b2273b9e942d0800000000000000
+      internalID: -3293844695520956805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_57
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 0
+        width: 78
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5f59c0bcd82fe300800000000000000
+      internalID: 283490229871533915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_58
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 74
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf0fe0b2f8f26e1c0800000000000000
+      internalID: -4474836887796780804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_59
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 12
+        width: 60
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5918c42d0ad3180800000000000000
+      internalID: -9133967644150360670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: counter_63
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 0
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c34417f71fc4b1680800000000000000
+      internalID: -8783342048147061700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 31f8b900c00ae8d46ba0ef90682137b1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      counter_0: 6958460920357807163
+      counter_1: 7575413593295440178
+      counter_10: -5519530762947150561
+      counter_11: -8417891481641373112
+      counter_12: 5562078130182820495
+      counter_13: 3067546745218398537
+      counter_14: -8526605149941480403
+      counter_15: 4406392265892251254
+      counter_16: 5329270840871141528
+      counter_17: -5715715677937839116
+      counter_18: -9027736049260951753
+      counter_19: 118659971290738552
+      counter_2: 7766158156574033543
+      counter_20: 544814166712771643
+      counter_21: -8262834446774388314
+      counter_22: 4423633398102765444
+      counter_23: 3296247912895539958
+      counter_24: 7657592656199304022
+      counter_25: 3922095285921369476
+      counter_26: 809885283050331321
+      counter_27: 8942024614950984249
+      counter_28: -3959688051762698664
+      counter_29: 8899657250165280229
+      counter_3: 3352917157917956084
+      counter_30: 976306481242891571
+      counter_31: 2951518204909835717
+      counter_32: 3839434176395624293
+      counter_33: -8498600171136896865
+      counter_34: -5392012136506998283
+      counter_35: 3444452650927568319
+      counter_36: 768366759438441638
+      counter_37: -2761802302432933751
+      counter_38: 5202931368051010777
+      counter_39: -5444686558111954741
+      counter_4: 8910636331523042971
+      counter_40: -2252919645774636377
+      counter_41: -3050368798459561843
+      counter_42: 1005807605234839708
+      counter_43: -8884864412665084917
+      counter_44: -3962696356580353409
+      counter_45: 4306139679552416508
+      counter_46: -3504477981670634038
+      counter_47: 6978394146254013227
+      counter_48: -5149609586843259001
+      counter_49: 4243390387389583788
+      counter_5: 1061072078340475226
+      counter_50: -1552768161163924817
+      counter_51: 2680612333222678038
+      counter_52: 135489585683884020
+      counter_53: 8531703620858384607
+      counter_54: 4194397741184065871
+      counter_55: 7687725018593581257
+      counter_56: -3293844695520956805
+      counter_57: 283490229871533915
+      counter_58: -4474836887796780804
+      counter_59: -9133967644150360670
+      counter_6: 6285056629571650654
+      counter_60: 6627377293156097350
+      counter_61: -5204034919188184303
+      counter_62: 4972435046217284381
+      counter_63: -8783342048147061700
+      counter_7: -1360093371890235940
+      counter_8: -4903365085118443796
+      counter_9: 161024907317684961
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -507,6 +507,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Colorful Cartoon Burger Sprite Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 122
+        width: 348
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dae151cb0b166b580800000000000000
+      internalID: -8811748209206157651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []

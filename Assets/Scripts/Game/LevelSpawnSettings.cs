@@ -14,4 +14,6 @@ public class LevelSpawnSettings
     [Min(5f)] public float patienceSeconds = 120f;
     [Tooltip("Patience while seated waiting for SpongeBob to register the order.")]
     [Min(5f)] public float registrationPatienceSeconds = 90f;
+    [Tooltip("Player carry capacity for this level. 0 = use default formula 10 + (level-1)*3.")]
+    [Min(0)] public int carryCapacity = 0;
 }

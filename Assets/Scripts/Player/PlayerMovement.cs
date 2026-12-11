@@ -15,8 +15,30 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        // Dynamic so the physics solver stops the player at walls, counters and customers;
+        // kinematic bodies ignore collision response.
+        rb.bodyType = RigidbodyType2D.Dynamic;
+        rb.gravityScale = 0f;
+        rb.freezeRotation = true;
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
 
-        animator = GetComponentInChildren<Animator>();
+        Transform visual = transform.Find("Visual");
+
+        if (visual == null)
+        {
+            Debug.LogError("Visual child not found!");
+            enabled = false;
+            return;
+        }
+
+        animator = visual.GetComponent<Animator>();
+
+        if (animator == null)
+        {
+            Debug.LogError("Animator is missing on Visual!");
+            enabled = false;
+        }
     }
 
     private void Update()
@@ -36,48 +58,34 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.MovePosition(
-            rb.position + movement * moveSpeed * Time.fixedDeltaTime
-        );
+        rb.linearVelocity = movement * moveSpeed;
     }
 
     private Vector2 GetFacingDirection(Vector2 direction)
     {
         if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
-        {
             return direction.x > 0 ? Vector2.right : Vector2.left;
-        }
 
         return direction.y > 0 ? Vector2.up : Vector2.down;
     }
 
     private void UpdateAnimation()
     {
-        if (movement == Vector2.zero)
-        {
-            animator.SetInteger("AnimState", GetIdleState());
-        }
-        else
-        {
-            animator.SetInteger("AnimState", GetWalkState());
-        }
+        if (animator == null) return;
+
+        // 0 = Idle, 1 = Walk (controller: velocity < 1 Idle, velocity >= 1 Walk)
+        float velocity = movement.sqrMagnitude > 0f ? 1f : 0f;
+
+        animator.SetFloat("velocity", velocity);
+        animator.SetInteger("Direction", GetDirectionIndex());
     }
 
-    private int GetIdleState()
+    private int GetDirectionIndex()
     {
         if (lastDirection == Vector2.up) return 1;
         if (lastDirection == Vector2.left) return 2;
         if (lastDirection == Vector2.right) return 3;
 
         return 0;
-    }
-
-    private int GetWalkState()
-    {
-        if (lastDirection == Vector2.up) return 5;
-        if (lastDirection == Vector2.left) return 6;
-        if (lastDirection == Vector2.right) return 7;
-
-        return 4;
     }
 }

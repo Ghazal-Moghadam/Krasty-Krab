@@ -206,7 +206,7 @@ TextureImporter:
         serializedVersion: 2
         x: 567
         y: 635
-        width: 231
+        width: 213
         height: 218
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -451,7 +451,7 @@ TextureImporter:
         width: 269
         height: 110
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -460,6 +460,72 @@ TextureImporter:
       bones: []
       spriteID: f755a0ac5b1d5944d951601993f2b4b1
       internalID: -1914625714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Food_KrabbyPatty
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 25
+        width: 122
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26b3c61f5f8ee1f488983dee4dda0b30
+      internalID: -1868975333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Food_SeafoamSoda
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 28
+        width: 68
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91d684f21e964d64fb0d4be3b43a720f
+      internalID: 1673631140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Food_CoralFries
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 29
+        width: 93
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40d365e20c9085145a2307a1d5e0e66b
+      internalID: -577354992
       vertices: []
       indices: 
       edges: []
@@ -478,6 +544,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Food_CoralFries: -577354992
+      Food_KrabbyPatty: -1868975333
+      Food_SeafoamSoda: 1673631140
       Krusty Krab Restaurant Sprite Sheet_0: -4846225531372564510
       Krusty Krab Restaurant Sprite Sheet_1: -1102880340
       Krusty Krab Restaurant Sprite Sheet_10: 1318725334

@@ -17,3 +17,9 @@ UserSettings/
 *.pdb
 .DS_Store
 Thumbs.db
+
+# Temporary screenshots and sprite previews
+/Assets/Screenshots/
+/Assets/Screenshots.meta
+/Assets/TempCharPreview/
+/Assets/TempCharPreview.meta

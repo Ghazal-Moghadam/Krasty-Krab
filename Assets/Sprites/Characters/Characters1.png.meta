@@ -967,9 +967,9 @@ TextureImporter:
       name: Characters1_34
       rect:
         serializedVersion: 2
-        x: 0
+        x: 10
         y: 252
-        width: 102
+        width: 92
         height: 122
       alignment: 0
       pivot: {x: 0.5, y: 0.5}

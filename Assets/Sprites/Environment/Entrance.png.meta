@@ -785,10 +785,10 @@ TextureImporter:
       name: Entrance_35
       rect:
         serializedVersion: 2
-        x: 996
+        x: 1004
         y: 251
-        width: 92
-        height: 118
+        width: 68
+        height: 112
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

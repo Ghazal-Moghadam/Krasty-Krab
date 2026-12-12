@@ -1,8 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// Proximity detection for process stations, burger assembly, disposal, and used-plate pickups.
-/// Opens StationActionPanel using the same touch conventions as storage collection.
+/// Proximity detection for process stations, burger assembly, disposal, used-plate pickups,
+/// and dirty restaurant tables. Opens StationActionPanel using the same touch conventions.
 /// </summary>
 public class PlayerPrepInteractor : MonoBehaviour
 {
@@ -14,6 +14,7 @@ public class PlayerPrepInteractor : MonoBehaviour
     private BurgerAssemblyStation currentAssembly;
     private DisposalStation currentDisposal;
     private UsedPlatePickup currentPlate;
+    private DirtyTableSpot currentDirtyTable;
     private bool lastProcessBusy;
     private bool lastProcessOutputReady;
 
@@ -23,10 +24,22 @@ public class PlayerPrepInteractor : MonoBehaviour
         Process,
         Assembly,
         Disposal,
-        UsedPlate
+        UsedPlate,
+        DirtyTable
     }
 
     private Focus focus;
+
+    public ProcessStation CurrentProcessStation => currentProcess;
+
+    public static bool IsPlayerUsingStation(ProcessStation station)
+    {
+        if (station == null)
+            return false;
+
+        PlayerPrepInteractor interactor = FindFirstObjectByType<PlayerPrepInteractor>();
+        return interactor != null && interactor.currentProcess == station;
+    }
 
     private void Update()
     {
@@ -45,7 +58,8 @@ public class PlayerPrepInteractor : MonoBehaviour
         BurgerAssemblyStation assembly;
         DisposalStation disposal;
         UsedPlatePickup plate;
-        FindNearest(out process, out assembly, out disposal, out plate);
+        DirtyTableSpot dirtyTable;
+        FindNearest(out process, out assembly, out disposal, out plate, out dirtyTable);
 
         if (plate != null)
         {
@@ -56,8 +70,26 @@ public class PlayerPrepInteractor : MonoBehaviour
                 currentProcess = null;
                 currentAssembly = null;
                 currentDisposal = null;
+                currentDirtyTable = null;
                 if (StationActionPanel.Instance != null)
                     StationActionPanel.Instance.ShowUsedPlate(plate);
+            }
+
+            return;
+        }
+
+        if (dirtyTable != null)
+        {
+            if (focus != Focus.DirtyTable || currentDirtyTable != dirtyTable)
+            {
+                focus = Focus.DirtyTable;
+                currentDirtyTable = dirtyTable;
+                currentProcess = null;
+                currentAssembly = null;
+                currentDisposal = null;
+                currentPlate = null;
+                if (StationActionPanel.Instance != null)
+                    StationActionPanel.Instance.ShowDirtyTable(dirtyTable);
             }
 
             return;
@@ -73,6 +105,7 @@ public class PlayerPrepInteractor : MonoBehaviour
                 currentAssembly = null;
                 currentDisposal = null;
                 currentPlate = null;
+                currentDirtyTable = null;
                 lastProcessBusy = process.IsBusy;
                 lastProcessOutputReady = process.HasOutputReady;
                 if (StationActionPanel.Instance != null)
@@ -91,6 +124,7 @@ public class PlayerPrepInteractor : MonoBehaviour
                 currentProcess = null;
                 currentDisposal = null;
                 currentPlate = null;
+                currentDirtyTable = null;
                 if (StationActionPanel.Instance != null)
                     StationActionPanel.Instance.ShowAssembly(assembly);
             }
@@ -107,6 +141,7 @@ public class PlayerPrepInteractor : MonoBehaviour
                 currentProcess = null;
                 currentAssembly = null;
                 currentPlate = null;
+                currentDirtyTable = null;
                 if (StationActionPanel.Instance != null)
                     StationActionPanel.Instance.ShowDisposal(disposal);
             }
@@ -125,6 +160,7 @@ public class PlayerPrepInteractor : MonoBehaviour
         currentAssembly = null;
         currentDisposal = null;
         currentPlate = null;
+        currentDirtyTable = null;
         if (StationActionPanel.Instance != null)
             StationActionPanel.Instance.Hide();
     }
@@ -148,12 +184,14 @@ public class PlayerPrepInteractor : MonoBehaviour
         out ProcessStation process,
         out BurgerAssemblyStation assembly,
         out DisposalStation disposal,
-        out UsedPlatePickup plate)
+        out UsedPlatePickup plate,
+        out DirtyTableSpot dirtyTable)
     {
         process = null;
         assembly = null;
         disposal = null;
         plate = null;
+        dirtyTable = null;
 
         Vector2 origin = transform.position;
         ContactFilter2D filter = new ContactFilter2D();
@@ -165,6 +203,7 @@ public class PlayerPrepInteractor : MonoBehaviour
         float bestAssembly = float.MaxValue;
         float bestDisposal = float.MaxValue;
         float bestPlate = float.MaxValue;
+        float bestDirty = float.MaxValue;
 
         for (int i = 0; i < count; i++)
         {
@@ -181,6 +220,16 @@ public class PlayerPrepInteractor : MonoBehaviour
                 {
                     bestPlate = dist;
                     plate = pickup;
+                }
+            }
+
+            DirtyTableSpot dirty = hit.GetComponentInParent<DirtyTableSpot>();
+            if (dirty != null && dirty.isActiveAndEnabled && dist <= Mathf.Max(reach, dirty.InteractRadius))
+            {
+                if (dist < bestDirty)
+                {
+                    bestDirty = dist;
+                    dirtyTable = dirty;
                 }
             }
 

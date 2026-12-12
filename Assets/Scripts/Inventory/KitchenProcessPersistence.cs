@@ -21,6 +21,17 @@ public class KitchenProcessPersistence : MonoBehaviour
         public float StartGameplayTime;
         public float Duration;
         public bool OutputReady;
+        /// <summary>True after the burn countdown expired and the food became burnt.</summary>
+        public bool IsBurnt;
+        /// <summary>GameplayTime when cooking finished and the burn countdown began.</summary>
+        public float BurnStartGameplayTime;
+        public float BurnDuration;
+        /// <summary>
+        /// True when the process was started from the player carry.
+        /// False when started from an assistant carry. Used to restore wash/chop output ownership
+        /// after Kitchen scene reloads (carry object references do not survive station recreate).
+        /// </summary>
+        public bool OwnerIsPlayerCarry = true;
     }
 
     private readonly List<ProcessRecord> records = new List<ProcessRecord>();

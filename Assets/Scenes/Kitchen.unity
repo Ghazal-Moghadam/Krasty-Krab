@@ -3580,7 +3580,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   interactRadius: 1.2
   previewOffset: {x: 0, y: 0.9, z: 0}
-  previewScale: {x: 0.4, y: 0.4, z: 0.4}
+  previewScale: {x: 0.14, y: 0.14, z: 0.14}
 --- !u!1 &422583498
 GameObject:
   m_ObjectHideFlags: 0
@@ -7406,12 +7406,18 @@ MonoBehaviour:
     OutputState: 3
     CookingSprite: {fileID: 4910739054213483364, guid: e4e2f3be0e6a105448a941935547fd1f, type: 3}
   durationSeconds: 4
+  burnDurationSeconds: 12
+  warningFlashTarget: {fileID: 0}
+  flashInterval: 0.35
+  flashIntensity: 0.55
+  flashColor: {r: 1, g: 0.15, b: 0.1, a: 1}
   progressBarOffset: {x: 0, y: 1.2, z: 0}
   playerProgressBarOffset: {x: 0, y: 1.35, z: 0}
   progressBarSize: {x: 1.1, y: 0.14}
   contentOffset: {x: 0, y: 0.4, z: 0}
   contentScale: {x: 0.14, y: 0.14, z: 0.14}
   potatoContentScale: {x: 0.3, y: 0.3, z: 0.3}
+  chopIconYNudge: -0.18
   keepContentUpright: 1
   interactRadius: 1.2
 --- !u!1 &791318087
@@ -9851,7 +9857,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1111748804
 Transform:
   m_ObjectHideFlags: 0
@@ -10758,12 +10764,18 @@ MonoBehaviour:
     OutputState: 2
     CookingSprite: {fileID: 0}
   durationSeconds: 2.5
+  burnDurationSeconds: 12
+  warningFlashTarget: {fileID: 0}
+  flashInterval: 0.35
+  flashIntensity: 0.55
+  flashColor: {r: 1, g: 0.15, b: 0.1, a: 1}
   progressBarOffset: {x: 0, y: 1.1, z: 0}
   playerProgressBarOffset: {x: 0, y: 1.35, z: 0}
   progressBarSize: {x: 1.1, y: 0.14}
   contentOffset: {x: 0, y: 0.35, z: 0}
   contentScale: {x: 0.18, y: 0.18, z: 0.18}
   potatoContentScale: {x: 0.48, y: 0.48, z: 0.48}
+  chopIconYNudge: -0.18
   keepContentUpright: 1
   interactRadius: 1.2
 --- !u!1 &1154027660
@@ -12790,7 +12802,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1381371157
 Transform:
   m_ObjectHideFlags: 0
@@ -14239,7 +14251,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1542596660
 Transform:
   m_ObjectHideFlags: 0
@@ -16276,12 +16288,18 @@ MonoBehaviour:
     OutputState: 3
     CookingSprite: {fileID: -8811748209206157651, guid: e4e2f3be0e6a105448a941935547fd1f, type: 3}
   durationSeconds: 4
+  burnDurationSeconds: 12
+  warningFlashTarget: {fileID: 0}
+  flashInterval: 0.35
+  flashIntensity: 0.55
+  flashColor: {r: 1, g: 0.15, b: 0.1, a: 1}
   progressBarOffset: {x: 0, y: 1.25, z: 0}
   playerProgressBarOffset: {x: 0, y: 1.35, z: 0}
   progressBarSize: {x: 1.1, y: 0.14}
   contentOffset: {x: 0, y: 0.45, z: 0}
   contentScale: {x: 0.28, y: 0.28, z: 0.28}
   potatoContentScale: {x: 0.3, y: 0.3, z: 0.3}
+  chopIconYNudge: -0.18
   keepContentUpright: 1
   interactRadius: 1.2
 --- !u!1 &1680184677
@@ -18545,6 +18563,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1315e7e8f2cf28e4299664f4c5ec43ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  acceptAnyCarriedItem: 1
   acceptedItems:
   - Id: 5
     State: 4
@@ -19287,12 +19306,18 @@ MonoBehaviour:
     OutputState: 1
     CookingSprite: {fileID: 0}
   durationSeconds: 2.5
+  burnDurationSeconds: 12
+  warningFlashTarget: {fileID: 0}
+  flashInterval: 0.35
+  flashIntensity: 0.55
+  flashColor: {r: 1, g: 0.15, b: 0.1, a: 1}
   progressBarOffset: {x: 0, y: 1.35, z: 0}
   playerProgressBarOffset: {x: 0, y: 1.35, z: 0}
   progressBarSize: {x: 1.1, y: 0.14}
   contentOffset: {x: 0, y: 0.35, z: 0}
   contentScale: {x: 0.18, y: 0.18, z: 0.18}
   potatoContentScale: {x: 0.48, y: 0.48, z: 0.48}
+  chopIconYNudge: -0.18
   keepContentUpright: 1
   interactRadius: 1.25
 --- !u!1 &2020788263

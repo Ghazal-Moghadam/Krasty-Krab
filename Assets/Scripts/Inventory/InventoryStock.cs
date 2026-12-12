@@ -114,6 +114,48 @@ public class InventoryStock : MonoBehaviour
         return true;
     }
 
+    public enum RestockResult
+    {
+        Restocked,
+        AlreadyFull,
+        CannotAfford,
+        Invalid
+    }
+
+    /// <summary>
+    /// Buys one restock batch using IngredientData.RestockCost / RestockQuantity.
+    /// Stock is capped at StartingStock. Deducts money only on success.
+    /// </summary>
+    public RestockResult TryRestock(IngredientId id)
+    {
+        IngredientData data = GetData(id);
+        if (data == null)
+            return RestockResult.Invalid;
+
+        int max = Mathf.Max(0, data.StartingStock);
+        int current = GetQuantity(id);
+        if (current >= max)
+            return RestockResult.AlreadyFull;
+
+        int amount = Mathf.Min(Mathf.Max(1, data.RestockQuantity), max - current);
+        if (amount <= 0)
+            return RestockResult.AlreadyFull;
+
+        int cost = Mathf.Max(0, data.RestockCost);
+        GameSession session = GameSession.EnsureExists();
+        if (cost > 0 && !session.TrySpendMoney(cost))
+            return RestockResult.CannotAfford;
+
+        Add(id, amount);
+        return RestockResult.Restocked;
+    }
+
+    public int GetMaxStock(IngredientId id)
+    {
+        IngredientData data = GetData(id);
+        return data != null ? Mathf.Max(0, data.StartingStock) : 0;
+    }
+
     public void ResetToStartingStock()
     {
         quantities.Clear();

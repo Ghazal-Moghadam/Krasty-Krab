@@ -23,7 +23,7 @@ MonoBehaviour:
     Icon: {fileID: -3103520136531512878, guid: 24ac2f3c309447841b8cbede67f1e4d6, type: 3}
     Tint: {r: 1, g: 1, b: 1, a: 1}
   - State: 2
-    Icon: {fileID: 4910739054213483364, guid: e4e2f3be0e6a105448a941935547fd1f, type: 3}
+    Icon: {fileID: 530747479106413445, guid: cabd8e3e52adb3f46821a692417dd3cd, type: 3}
     Tint: {r: 1, g: 1, b: 1, a: 1}
   startingStock: 10
   requiresWashing: 1

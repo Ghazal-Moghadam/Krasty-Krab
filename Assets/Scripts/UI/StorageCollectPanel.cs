@@ -134,16 +134,49 @@ public class StorageCollectPanel : MonoBehaviour
         lastCollectFrame = Time.frameCount;
         nextCollectTime = Time.unscaledTime + collectCooldown;
 
+        InventoryStock stock = InventoryStock.EnsureExists();
+        if (stock.GetQuantity(id) <= 0)
+        {
+            TryRestock(id);
+            return;
+        }
+
         int collected;
         StorageStation.CollectResult result = station.TryCollect(id, out collected);
         switch (result)
         {
+            case StorageStation.CollectResult.Collected:
+                ShowMessage("Collected " + GetName(id));
+                break;
             case StorageStation.CollectResult.CarryFull:
-                PlayerCarryInventory carry = InventoryStock.EnsureExists().Carry;
+                PlayerCarryInventory carry = stock.Carry;
                 ShowMessage("Hands full! (" + carry.TotalUnits + "/" + carry.MaxCapacity + ")");
                 break;
             case StorageStation.CollectResult.OutOfStock:
-                ShowMessage(GetName(id) + " is out of stock");
+                TryRestock(id);
+                break;
+        }
+    }
+
+    private void TryRestock(IngredientId id)
+    {
+        IngredientData data = InventoryStock.EnsureExists().GetData(id);
+        int cost = data != null ? data.RestockCost : 0;
+        InventoryStock.RestockResult result = InventoryStock.EnsureExists().TryRestock(id);
+        switch (result)
+        {
+            case InventoryStock.RestockResult.Restocked:
+                ShowMessage("Restocked " + GetName(id) + " (-$" + cost + ")");
+                Refresh();
+                break;
+            case InventoryStock.RestockResult.CannotAfford:
+                ShowMessage("Need $" + cost + " to restock " + GetName(id));
+                break;
+            case InventoryStock.RestockResult.AlreadyFull:
+                ShowMessage(GetName(id) + " is already full");
+                break;
+            default:
+                ShowMessage("Cannot restock " + GetName(id));
                 break;
         }
     }
@@ -195,7 +228,37 @@ public class StorageCollectPanel : MonoBehaviour
         if (hintLabel != null && carry != null)
         {
             shownCapacity = carry.MaxCapacity;
-            hintLabel.text = "Tap to collect  -  Carry " + carry.TotalUnits + "/" + shownCapacity;
+            bool anyEmpty = false;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                if (stock.GetQuantity(entries[i].Id) <= 0)
+                {
+                    anyEmpty = true;
+                    break;
+                }
+            }
+
+            if (anyEmpty)
+            {
+                IngredientData emptyData = null;
+                for (int i = 0; i < entries.Count; i++)
+                {
+                    if (stock.GetQuantity(entries[i].Id) <= 0)
+                    {
+                        emptyData = stock.GetData(entries[i].Id);
+                        break;
+                    }
+                }
+
+                string emptyName = emptyData != null ? emptyData.DisplayName : "ingredient";
+                int emptyCost = emptyData != null ? emptyData.RestockCost : 0;
+                hintLabel.text = "Restock " + emptyName + " $" + emptyCost
+                    + "  -  Carry " + carry.TotalUnits + "/" + shownCapacity;
+            }
+            else
+            {
+                hintLabel.text = "Tap to collect  -  Carry " + carry.TotalUnits + "/" + shownCapacity;
+            }
         }
     }
 

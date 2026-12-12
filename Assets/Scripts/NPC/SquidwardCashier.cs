@@ -86,6 +86,19 @@ public class SquidwardCashier : MonoBehaviour
         phaseTimer = 0f;
     }
 
+    /// <summary>
+    /// Short register animation while a customer pays after eating.
+    /// </summary>
+    public void BeginPaymentService(CustomerOrder order)
+    {
+        if (phase != Phase.Idle)
+            return;
+
+        activeOrder = order;
+        phase = Phase.ToA;
+        phaseTimer = 0f;
+    }
+
     public void DebugTick(float dt)
     {
         if (dt <= 0f)

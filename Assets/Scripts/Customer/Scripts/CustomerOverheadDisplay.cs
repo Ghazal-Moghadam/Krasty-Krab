@@ -110,6 +110,7 @@ public class CustomerOverheadDisplay : MonoBehaviour
                 continue;
             hash = hash * 31 + line.Item.ItemId.GetHashCode();
             hash = hash * 31 + line.Quantity;
+            hash = hash * 31 + line.DeliveredQuantity;
         }
 
         if (order.OrderNumber == lastBubbleOrderNumber && hash == lastBubbleLineHash && bubbleEntries.Count > 0)
@@ -138,6 +139,8 @@ public class CustomerOverheadDisplay : MonoBehaviour
             OrderLine line = order.Lines[i];
             if (line == null || line.Item == null || line.Item.Icon == null)
                 continue;
+            if (line.RemainingQuantity <= 0)
+                continue;
             visible++;
         }
 
@@ -155,6 +158,8 @@ public class CustomerOverheadDisplay : MonoBehaviour
             OrderLine line = order.Lines[i];
             if (line == null || line.Item == null || line.Item.Icon == null)
                 continue;
+            if (line.RemainingQuantity <= 0)
+                continue;
 
             float x = -totalWidth * 0.5f + spacing * 0.5f + spacing * index + 0.1f;
             GameObject entry = new GameObject("Food_" + line.Item.ItemId);
@@ -171,7 +176,7 @@ public class CustomerOverheadDisplay : MonoBehaviour
             qtyGo.transform.SetParent(entry.transform, false);
             qtyGo.transform.localPosition = new Vector3(0.28f, -0.34f, 0f);
             TextMesh qty = qtyGo.AddComponent<TextMesh>();
-            qty.text = "x" + line.Quantity;
+            qty.text = "x" + line.RemainingQuantity;
             qty.characterSize = 0.1f;
             qty.fontSize = 64;
             qty.anchor = TextAnchor.MiddleCenter;

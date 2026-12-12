@@ -26,6 +26,12 @@ public class WorldProgressBar : MonoBehaviour
         ApplyVisual();
     }
 
+    public void SetDepleting(bool isDepleting)
+    {
+        depleting = isDepleting;
+        ApplyVisual();
+    }
+
     public void SetAmount(float value)
     {
         amount = Mathf.Clamp01(value);

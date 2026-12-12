@@ -12,9 +12,11 @@ public enum IngredientId
     BurgerPatty = 5,
     Soda = 6,
     FrenchFries = 7,
+    /// <summary>Removed from gameplay; enum value retained for serialization stability.</summary>
     Ketchup = 8,
+    /// <summary>Removed from gameplay; enum value retained for serialization stability.</summary>
     Mustard = 9,
     Plate = 10,
-    /// <summary>Fully assembled Krabby Patty (bun, cooked patty, cheese, lettuce, chopped tomato, plate).</summary>
+    /// <summary>Fully assembled Krabby Patty (bun, cooked patty, cheese, lettuce, chopped tomato).</summary>
     AssembledBurger = 11
 }

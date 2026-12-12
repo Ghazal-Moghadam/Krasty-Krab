@@ -15,6 +15,10 @@ public class InventoryStockHud : MonoBehaviour
     [SerializeField] private float iconSize = 36f;
     [SerializeField] private Color emptyTint = new Color(0.28f, 0.28f, 0.28f, 0.9f);
 
+    [Header("Panel Visuals")]
+    [Tooltip("Optional background sprite for InventoryStockSection. Leave empty until assigned.")]
+    [SerializeField] private Sprite panelBackgroundSprite;
+
     private const float SlotSpacing = 6f;
 
     private RectTransform section;
@@ -29,7 +33,11 @@ public class InventoryStockHud : MonoBehaviour
         public IngredientId Id;
         public Image Icon;
         public TextMeshProUGUI Qty;
+        public Button Button;
     }
+
+    private float nextRestockTime;
+    private int lastRestockFrame = -1;
 
     private void Awake()
     {
@@ -124,6 +132,7 @@ public class InventoryStockHud : MonoBehaviour
             anchoredPosition,
             panelSize,
             new Color(0.06f, 0.1f, 0.16f, 0.88f));
+        ApplyPanelBackground(section, panelBackgroundSprite);
 
         TextMeshProUGUI header = CreateLabel(section, "Header", "Stock", 16f);
         RectTransform headerRt = header.rectTransform;
@@ -170,8 +179,11 @@ public class InventoryStockHud : MonoBehaviour
             IngredientData data = ingredients[i];
             if (data == null)
                 continue;
-            // Stock HUD shows pantry ingredients only, not prepared products.
-            if (data.Id == IngredientId.FrenchFries || data.Id == IngredientId.AssembledBurger)
+            // Stock HUD shows pantry ingredients only, not prepared products or removed sauces.
+            if (data.Id == IngredientId.FrenchFries
+                || data.Id == IngredientId.AssembledBurger
+                || data.Id == IngredientId.Ketchup
+                || data.Id == IngredientId.Mustard)
                 continue;
 
             slots.Add(CreateSlot(data));
@@ -183,13 +195,19 @@ public class InventoryStockHud : MonoBehaviour
 
     private Slot CreateSlot(IngredientData data)
     {
-        GameObject slotGo = new GameObject(data.Id + "Slot", typeof(RectTransform), typeof(LayoutElement));
+        GameObject slotGo = new GameObject(data.Id + "Slot", typeof(RectTransform), typeof(LayoutElement), typeof(Image), typeof(Button));
         slotGo.transform.SetParent(listRoot, false);
         RectTransform slotRt = slotGo.GetComponent<RectTransform>();
         slotRt.sizeDelta = new Vector2(iconSize + 8f, iconSize + 18f);
         LayoutElement le = slotGo.GetComponent<LayoutElement>();
         le.preferredWidth = iconSize + 8f;
         le.preferredHeight = iconSize + 18f;
+        Image slotBg = slotGo.GetComponent<Image>();
+        slotBg.color = new Color(1f, 1f, 1f, 0.01f);
+        slotBg.raycastTarget = true;
+        Button button = slotGo.GetComponent<Button>();
+        IngredientId id = data.Id;
+        button.onClick.AddListener(() => RequestRestock(id));
 
         GameObject iconGo = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
         iconGo.transform.SetParent(slotGo.transform, false);
@@ -219,7 +237,34 @@ public class InventoryStockHud : MonoBehaviour
         qty.raycastTarget = false;
         qty.text = "0";
 
-        return new Slot { Id = data.Id, Icon = icon, Qty = qty };
+        return new Slot { Id = data.Id, Icon = icon, Qty = qty, Button = button };
+    }
+
+    private void RequestRestock(IngredientId id)
+    {
+        if (Time.frameCount == lastRestockFrame || Time.unscaledTime < nextRestockTime)
+            return;
+        lastRestockFrame = Time.frameCount;
+        nextRestockTime = Time.unscaledTime + 0.2f;
+
+        InventoryStock.RestockResult result = InventoryStock.EnsureExists().TryRestock(id);
+        switch (result)
+        {
+            case InventoryStock.RestockResult.Restocked:
+                IngredientData data = InventoryStock.EnsureExists().GetData(id);
+                int cost = data != null ? data.RestockCost : 0;
+                HudToast.Show("Restocked " + (data != null ? data.DisplayName : id.ToString()) + " (-$" + cost + ")");
+                break;
+            case InventoryStock.RestockResult.AlreadyFull:
+                HudToast.Show("Storage full");
+                break;
+            case InventoryStock.RestockResult.CannotAfford:
+                HudToast.Show("Not enough money");
+                break;
+            default:
+                HudToast.Show("Cannot restock");
+                break;
+        }
     }
 
     private void Refresh()
@@ -263,6 +308,19 @@ public class InventoryStockHud : MonoBehaviour
         Transform existing = parent.Find(childName);
         if (existing != null)
             DestroyImmediate(existing.gameObject);
+    }
+
+    private static void ApplyPanelBackground(RectTransform panel, Sprite sprite)
+    {
+        if (panel == null || sprite == null)
+            return;
+        Image image = panel.GetComponent<Image>();
+        if (image == null)
+            return;
+        image.sprite = sprite;
+        image.color = Color.white;
+        image.type = Image.Type.Sliced;
+        image.preserveAspect = false;
     }
 
     private static RectTransform CreatePanel(

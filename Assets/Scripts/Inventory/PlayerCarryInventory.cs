@@ -25,6 +25,8 @@ public class PlayerCarryInventory : MonoBehaviour
 
     [SerializeField, Min(1)] private int baseCapacity = 10;
     [SerializeField, Min(0)] private int capacityPerLevel = 3;
+    [Tooltip("When > 0, overrides level-based capacity (used by Squidward assistant).")]
+    [SerializeField, Min(0)] private int fixedCapacityOverride;
 
     private readonly List<CarryStack> stacks = new List<CarryStack>(8);
 
@@ -47,6 +49,9 @@ public class PlayerCarryInventory : MonoBehaviour
 
     public int ResolveMaxCapacity()
     {
+        if (fixedCapacityOverride > 0)
+            return fixedCapacityOverride;
+
         int level = 1;
         if (GameSession.Instance != null)
             level = Mathf.Max(1, GameSession.Instance.CurrentLevel);
@@ -57,6 +62,11 @@ public class PlayerCarryInventory : MonoBehaviour
             return settings.carryCapacity;
 
         return baseCapacity + (level - 1) * capacityPerLevel;
+    }
+
+    public void SetFixedCapacityOverride(int capacity)
+    {
+        fixedCapacityOverride = Mathf.Max(0, capacity);
     }
 
     public int GetQuantity(IngredientId id, IngredientState state = IngredientState.Raw)

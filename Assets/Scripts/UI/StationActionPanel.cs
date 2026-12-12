@@ -17,7 +17,9 @@ public class StationActionPanel : MonoBehaviour
         Process = 1,
         Disposal = 2,
         UsedPlate = 3,
-        Assembly = 4
+        Assembly = 4,
+        Deliver = 5,
+        DirtyTable = 6
     }
 
     [SerializeField] private Vector2 anchoredPosition = new Vector2(0f, 16f);
@@ -47,6 +49,8 @@ public class StationActionPanel : MonoBehaviour
     private BurgerAssemblyStation assemblyStation;
     private DisposalStation disposalStation;
     private UsedPlatePickup usedPlate;
+    private CustomerController deliverCustomer;
+    private DirtyTableSpot dirtyTable;
     private float nextActionTime;
     private int lastActionFrame = -1;
     private float messageHideTime;
@@ -98,6 +102,10 @@ public class StationActionPanel : MonoBehaviour
             Hide();
         else if (mode == Mode.UsedPlate && usedPlate == null)
             Hide();
+        else if (mode == Mode.Deliver && (deliverCustomer == null || !deliverCustomer.IsWaitingForFood))
+            Hide();
+        else if (mode == Mode.DirtyTable && dirtyTable == null)
+            Hide();
         else if (IsOpen)
             RefreshProcessHint();
     }
@@ -110,6 +118,8 @@ public class StationActionPanel : MonoBehaviour
         assemblyStation = null;
         disposalStation = null;
         usedPlate = null;
+        deliverCustomer = null;
+        dirtyTable = null;
         if (StorageCollectPanel.Instance != null)
             StorageCollectPanel.Instance.Hide();
         RebuildProcessEntries();
@@ -125,6 +135,8 @@ public class StationActionPanel : MonoBehaviour
         processStation = null;
         disposalStation = null;
         usedPlate = null;
+        deliverCustomer = null;
+        dirtyTable = null;
         if (StorageCollectPanel.Instance != null)
             StorageCollectPanel.Instance.Hide();
         RebuildAssemblyEntries();
@@ -140,6 +152,8 @@ public class StationActionPanel : MonoBehaviour
         processStation = null;
         assemblyStation = null;
         usedPlate = null;
+        deliverCustomer = null;
+        dirtyTable = null;
         if (StorageCollectPanel.Instance != null)
             StorageCollectPanel.Instance.Hide();
         RebuildDisposalEntries();
@@ -155,9 +169,45 @@ public class StationActionPanel : MonoBehaviour
         processStation = null;
         assemblyStation = null;
         disposalStation = null;
+        deliverCustomer = null;
+        dirtyTable = null;
         if (StorageCollectPanel.Instance != null)
             StorageCollectPanel.Instance.Hide();
         RebuildUsedPlateEntries();
+        section.gameObject.SetActive(true);
+        Refresh();
+    }
+
+    public void ShowDeliver(CustomerController customer)
+    {
+        EnsureLayout();
+        mode = Mode.Deliver;
+        deliverCustomer = customer;
+        processStation = null;
+        assemblyStation = null;
+        disposalStation = null;
+        usedPlate = null;
+        dirtyTable = null;
+        if (StorageCollectPanel.Instance != null)
+            StorageCollectPanel.Instance.Hide();
+        RebuildDeliverEntries();
+        section.gameObject.SetActive(true);
+        Refresh();
+    }
+
+    public void ShowDirtyTable(DirtyTableSpot spot)
+    {
+        EnsureLayout();
+        mode = Mode.DirtyTable;
+        dirtyTable = spot;
+        processStation = null;
+        assemblyStation = null;
+        disposalStation = null;
+        usedPlate = null;
+        deliverCustomer = null;
+        if (StorageCollectPanel.Instance != null)
+            StorageCollectPanel.Instance.Hide();
+        RebuildDirtyTableEntries();
         section.gameObject.SetActive(true);
         Refresh();
     }
@@ -169,6 +219,8 @@ public class StationActionPanel : MonoBehaviour
         assemblyStation = null;
         disposalStation = null;
         usedPlate = null;
+        deliverCustomer = null;
+        dirtyTable = null;
         if (section != null)
             section.gameObject.SetActive(false);
     }
@@ -191,6 +243,12 @@ public class StationActionPanel : MonoBehaviour
                 break;
             case Mode.UsedPlate:
                 RequestUsedPlate();
+                break;
+            case Mode.Deliver:
+                RequestDeliver(index);
+                break;
+            case Mode.DirtyTable:
+                RequestCleanTable();
                 break;
         }
     }
@@ -245,10 +303,8 @@ public class StationActionPanel : MonoBehaviour
         if (assemblyStation == null)
             return;
 
-        bool ketchup = index == 1;
-        bool mustard = index == 2;
         string missing;
-        BurgerAssemblyStation.AssembleResult result = assemblyStation.TryAssemble(ketchup, mustard, out missing);
+        BurgerAssemblyStation.AssembleResult result = assemblyStation.TryAssemble(out missing);
         switch (result)
         {
             case BurgerAssemblyStation.AssembleResult.Assembled:
@@ -304,6 +360,58 @@ public class StationActionPanel : MonoBehaviour
         }
 
         Hide();
+    }
+
+    private void RequestDeliver(int index)
+    {
+        if (deliverCustomer == null)
+            return;
+
+        OrderManager orders = OrderManager.Instance;
+        if (orders == null)
+        {
+            ShowMessage("Orders unavailable");
+            return;
+        }
+
+        if (index < 0 || index >= entries.Count)
+            return;
+
+        IngredientId itemId = entries[index].Id;
+        if (!orders.TryDeliverItemToCustomer(deliverCustomer, itemId))
+            return;
+
+        if (deliverCustomer == null || !deliverCustomer.IsWaitingForFood)
+        {
+            Hide();
+            return;
+        }
+
+        RebuildDeliverEntries();
+        Refresh();
+    }
+
+    private void RequestCleanTable()
+    {
+        if (dirtyTable == null)
+            return;
+
+        DirtyTableSpot.CleanResult result = dirtyTable.TryBeginClean();
+        switch (result)
+        {
+            case DirtyTableSpot.CleanResult.Started:
+                Hide();
+                break;
+            case DirtyTableSpot.CleanResult.CarryFull:
+                ShowMessage("Hands full! Cannot take dirty plate");
+                break;
+            case DirtyTableSpot.CleanResult.AlreadyClean:
+                ShowMessage("Table already clean");
+                Hide();
+                break;
+            case DirtyTableSpot.CleanResult.Busy:
+                break;
+        }
     }
 
     private bool CanAct()
@@ -364,9 +472,26 @@ public class StationActionPanel : MonoBehaviour
             entries[i].Qty.text = mode == Mode.Assembly ? "" : qty.ToString();
             IngredientData data = InventoryStock.EnsureExists().GetData(entries[i].Id);
             Color tint = data != null ? data.GetIconTint(entries[i].State) : Color.white;
-            if (mode != Mode.Assembly && qty <= 0)
+            bool notReady = mode != Mode.Assembly && qty <= 0;
+            if (mode == Mode.Deliver && entries[i].Id == IngredientId.AssembledBurger)
+            {
+                int plates = carry != null
+                    ? carry.GetQuantity(IngredientId.Plate, IngredientState.Raw)
+                      + carry.GetQuantity(IngredientId.Plate, IngredientState.Washed)
+                    : 0;
+                if (plates <= 0)
+                    notReady = true;
+            }
+
+            if (notReady)
                 tint = new Color(0.28f, 0.28f, 0.28f, 0.9f);
             entries[i].Icon.color = tint;
+
+            Button btn = entries[i].Icon != null
+                ? entries[i].Icon.GetComponentInParent<Button>()
+                : null;
+            if (btn != null && mode == Mode.Deliver)
+                btn.interactable = !notReady;
         }
 
         RefreshProcessHint();
@@ -383,7 +508,14 @@ public class StationActionPanel : MonoBehaviour
         if (mode == Mode.Process && processStation != null)
         {
             if (processStation.HasOutputReady)
-                hintLabel.text = "Tap to take  -  Carry " + carryText;
+            {
+                if (processStation.IsBurnt)
+                    hintLabel.text = "Burnt! Tap to take  -  Carry " + carryText;
+                else if (processStation.IsBurnCountdownActive)
+                    hintLabel.text = "Ready! Collect before it burns  -  Carry " + carryText;
+                else
+                    hintLabel.text = "Tap to take  -  Carry " + carryText;
+            }
             else if (processStation.IsBusy)
                 hintLabel.text = VerbFor(processStation.Kind) + "ing...  -  Carry " + carryText;
             else
@@ -395,6 +527,10 @@ public class StationActionPanel : MonoBehaviour
             hintLabel.text = "Dispose $1 each  -  Carry " + carryText;
         else if (mode == Mode.UsedPlate)
             hintLabel.text = "Tap to collect used plate  -  Carry " + carryText;
+        else if (mode == Mode.Deliver)
+            hintLabel.text = "Tap to deliver order  -  Carry " + carryText;
+        else if (mode == Mode.DirtyTable)
+            hintLabel.text = "Tap to clean dirty table  -  Carry " + carryText;
     }
 
     private void RebuildProcessEntries()
@@ -406,7 +542,8 @@ public class StationActionPanel : MonoBehaviour
         if (processStation.HasOutputReady)
         {
             ProcessStation.Recipe recipe = processStation.ActiveRecipe;
-            entries.Add(CreateButton(recipe.OutputId, recipe.OutputState, -1, "Take"));
+            IngredientState takeState = processStation.IsBurnt ? IngredientState.Burnt : recipe.OutputState;
+            entries.Add(CreateButton(recipe.OutputId, takeState, -1, processStation.IsBurnt ? "Burnt" : "Take"));
             section.sizeDelta = panelSize;
             return;
         }
@@ -460,9 +597,38 @@ public class StationActionPanel : MonoBehaviour
     private void RebuildAssemblyEntries()
     {
         ClearEntries();
-        entries.Add(CreateButton(IngredientId.AssembledBurger, IngredientState.Cooked, 0, "No sauce"));
-        entries.Add(CreateButton(IngredientId.Ketchup, IngredientState.Raw, 1, "Ketchup"));
-        entries.Add(CreateButton(IngredientId.Mustard, IngredientState.Raw, 2, "Mustard"));
+        entries.Add(CreateButton(IngredientId.AssembledBurger, IngredientState.Cooked, 0, "Assemble"));
+        section.sizeDelta = panelSize;
+    }
+
+    private void RebuildDeliverEntries()
+    {
+        ClearEntries();
+        if (deliverCustomer == null)
+            return;
+
+        OrderManager orders = OrderManager.Instance;
+        CustomerOrder order = orders != null ? orders.GetOrderForCustomerId(deliverCustomer.CustomerId) : null;
+        if (order == null)
+            return;
+
+        // Show one delivery button per outstanding menu item type (burger / soda / fries).
+        if (order.GetOutstandingQuantity("krabby_patty") > 0)
+            entries.Add(CreateButton(IngredientId.AssembledBurger, IngredientState.Cooked, 0, "Deliver"));
+        if (order.GetOutstandingQuantity("seafoam_soda") > 0)
+            entries.Add(CreateButton(IngredientId.Soda, IngredientState.Raw, 1, "Deliver"));
+        if (order.GetOutstandingQuantity("coral_fries") > 0)
+            entries.Add(CreateButton(IngredientId.FrenchFries, IngredientState.Cooked, 2, "Deliver"));
+
+        // Widen the panel slightly when multiple delivery buttons are shown.
+        float width = Mathf.Max(panelSize.x, 24f + entries.Count * (buttonSize + buttonSpacing));
+        section.sizeDelta = new Vector2(width, panelSize.y);
+    }
+
+    private void RebuildDirtyTableEntries()
+    {
+        ClearEntries();
+        entries.Add(CreateButton(IngredientId.Plate, IngredientState.Dirty, 0, "Clean"));
         section.sizeDelta = panelSize;
     }
 

@@ -72,6 +72,11 @@ public class StorageStation : MonoBehaviour
     /// </summary>
     public CollectResult TryCollect(IngredientId id, out int collected)
     {
+        return TryCollect(id, InventoryStock.EnsureExists().Carry, out collected);
+    }
+
+    public CollectResult TryCollect(IngredientId id, PlayerCarryInventory carry, out int collected)
+    {
         collected = 0;
         if (!collectable)
             return CollectResult.NotCollectable;
@@ -79,7 +84,6 @@ public class StorageStation : MonoBehaviour
             return CollectResult.NotStored;
 
         InventoryStock stock = InventoryStock.EnsureExists();
-        PlayerCarryInventory carry = stock.Carry;
 
         int available = stock.GetQuantity(id);
         if (available <= 0)

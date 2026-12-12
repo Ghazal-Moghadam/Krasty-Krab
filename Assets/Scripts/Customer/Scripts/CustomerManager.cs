@@ -130,6 +130,7 @@ public class CustomerManager : MonoBehaviour
             return;
 
         record.State = controller.State;
+        record.SkinId = controller.SkinId;
         record.Position = controller.transform.position;
         record.IsSitting = controller.GetComponent<CustomerMovement>() != null
             && controller.GetComponent<CustomerMovement>().IsSitting;
@@ -137,6 +138,9 @@ public class CustomerManager : MonoBehaviour
         record.SeatName = controller.ReservedSeat != null ? controller.ReservedSeat.name : record.SeatName;
         record.TableLabel = controller.TableLabel;
         record.HasRegisteredOrder = controller.HasRegisteredOrder;
+        record.HasReceivedFood = controller.HasReceivedFood;
+        record.HasPaid = controller.HasPaid;
+        record.DirtySeatIndex = controller.DirtySeatIndex;
         record.MaxPatienceSeconds = controller.MaxPatience;
         record.PatienceDeadlineGameplay = controller.PatienceDeadlineGameplay;
         record.MaxRegistrationPatienceSeconds = controller.MaxRegistrationPatience;
@@ -156,7 +160,8 @@ public class CustomerManager : MonoBehaviour
                 record.OrderLines.Add(new OrderLineSnapshot
                 {
                     ItemId = line.Item.ItemId,
-                    Quantity = line.Quantity
+                    Quantity = line.Quantity,
+                    DeliveredQuantity = line.DeliveredQuantity
                 });
             }
         }
@@ -179,6 +184,21 @@ public class CustomerManager : MonoBehaviour
     public int CountLiveOrPending()
     {
         return records.Count;
+    }
+
+    public void ClearAllForNewGame()
+    {
+        List<CustomerController> live = new List<CustomerController>(liveControllers.Values);
+        for (int i = 0; i < live.Count; i++)
+        {
+            if (live[i] != null)
+                Destroy(live[i].gameObject);
+        }
+
+        liveControllers.Clear();
+        records.Clear();
+        nextCustomerId = 1;
+        NotifyChanged();
     }
 
     public bool IsSeatIndexReserved(int seatIndex)
@@ -223,6 +243,9 @@ public class CustomerManager : MonoBehaviour
                 if (r.State != CustomerState.Leaving
                     && r.State != CustomerState.Dissatisfied
                     && r.State != CustomerState.ReceivingFood
+                    && r.State != CustomerState.Eating
+                    && r.State != CustomerState.WalkingToCashier
+                    && r.State != CustomerState.WaitingAtCashier
                     && r.State != CustomerState.Paying)
                     list.Add(r);
             }

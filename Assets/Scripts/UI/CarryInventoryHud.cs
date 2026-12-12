@@ -13,6 +13,10 @@ public class CarryInventoryHud : MonoBehaviour
     [SerializeField] private Vector2 panelSize = new Vector2(280f, 96f);
     [SerializeField] private float iconSize = 40f;
 
+    [Header("Panel Visuals")]
+    [Tooltip("Optional background sprite for CarryInventorySection. Leave empty until assigned.")]
+    [SerializeField] private Sprite panelBackgroundSprite;
+
     private RectTransform section;
     private RectTransform listRoot;
     private TextMeshProUGUI capacityLabel;
@@ -124,6 +128,7 @@ public class CarryInventoryHud : MonoBehaviour
             anchoredPosition,
             panelSize,
             new Color(0.12f, 0.08f, 0.04f, 0.9f));
+        ApplyPanelBackground(section, panelBackgroundSprite);
 
         capacityLabel = CreateLabel(section, "Capacity", "Carry 0/10", 15f);
         RectTransform capRt = capacityLabel.rectTransform;
@@ -265,6 +270,19 @@ public class CarryInventoryHud : MonoBehaviour
         Transform existing = parent.Find(childName);
         if (existing != null)
             DestroyImmediate(existing.gameObject);
+    }
+
+    private static void ApplyPanelBackground(RectTransform panel, Sprite sprite)
+    {
+        if (panel == null || sprite == null)
+            return;
+        Image image = panel.GetComponent<Image>();
+        if (image == null)
+            return;
+        image.sprite = sprite;
+        image.color = Color.white;
+        image.type = Image.Type.Sliced;
+        image.preserveAspect = false;
     }
 
     private static RectTransform CreatePanel(

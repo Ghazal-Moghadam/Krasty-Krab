@@ -62,7 +62,11 @@ public class DirtyPlateTracker : MonoBehaviour
 
     public static bool TryConsumeCleanPlateFromCarry()
     {
-        PlayerCarryInventory carry = InventoryStock.EnsureExists().Carry;
+        return TryConsumeCleanPlateFromCarry(InventoryStock.EnsureExists().Carry);
+    }
+
+    public static bool TryConsumeCleanPlateFromCarry(PlayerCarryInventory carry)
+    {
         if (carry == null)
             return false;
 
@@ -79,8 +83,12 @@ public class DirtyPlateTracker : MonoBehaviour
 
     public static void RefundCleanPlateToCarry()
     {
+        RefundCleanPlateToCarry(InventoryStock.EnsureExists().Carry);
+    }
+
+    public static void RefundCleanPlateToCarry(PlayerCarryInventory carry)
+    {
         DirtyPlateTracker tracker = EnsureExists();
-        PlayerCarryInventory carry = InventoryStock.EnsureExists().Carry;
         if (carry == null)
             return;
 
@@ -105,6 +113,15 @@ public class DirtyPlateTracker : MonoBehaviour
             platesInUse--;
     }
 
+    /// <summary>
+    /// Customer left a plated meal on the table that will transfer to carry when the table is cleaned.
+    /// </summary>
+    public void NotifyPlateLeftOnTable()
+    {
+        if (platesInUse > 0)
+            platesInUse--;
+    }
+
     public void DropUsedPlate(Vector3 worldPosition, int seatIndex, string tableLabel)
     {
         if (platesInUse > 0)
@@ -121,6 +138,18 @@ public class DirtyPlateTracker : MonoBehaviour
 
         if (IsRestaurantLoaded())
             SpawnPickup(drop);
+    }
+
+    public void ClearAll()
+    {
+        drops.Clear();
+        platesInUse = 0;
+        UsedPlatePickup[] existing = FindObjectsByType<UsedPlatePickup>(FindObjectsSortMode.None);
+        for (int i = 0; i < existing.Length; i++)
+        {
+            if (existing[i] != null)
+                Destroy(existing[i].gameObject);
+        }
     }
 
     public bool TryCollectDrop(int dropId)

@@ -167,6 +167,22 @@ public class OrderManager : MonoBehaviour
 
     public bool TryDeliverToCustomer(CustomerController customer)
     {
+        return TryDeliverItemsToCustomer(customer, IngredientId.AssembledBurger, allowAllReadyItems: true);
+    }
+
+    /// <summary>
+    /// Deliver one prepared item type (burger / fries / soda) when that item is ready in carry
+    /// and still outstanding on the customer's order. When allowAllReadyItems is true, delivers
+    /// every ready matching category (legacy one-tap deliver).
+    /// </summary>
+    public bool TryDeliverItemToCustomer(CustomerController customer, IngredientId itemId)
+    {
+        return TryDeliverItemsToCustomer(customer, itemId, allowAllReadyItems: false);
+    }
+
+    private bool TryDeliverItemsToCustomer(
+        CustomerController customer, IngredientId itemId, bool allowAllReadyItems)
+    {
         if (customer == null || !customer.IsWaitingForFood)
             return false;
 
@@ -179,7 +195,347 @@ public class OrderManager : MonoBehaviour
             && order.Status != OrderStatus.ReadyToServe)
             return false;
 
-        return customer.NotifyFoodDelivered();
+        if (!order.HasOutstandingItems)
+        {
+            HudToast.Show("Order already complete!");
+            return false;
+        }
+
+        PlayerCarryInventory carry = InventoryStock.EnsureExists().Carry;
+        DeliveryConsumeResult consumed;
+        string missing;
+        if (!TryConsumeOutstandingDeliveryItems(
+                order,
+                carry,
+                out consumed,
+                out missing,
+                allowAllReadyItems ? (IngredientId?)null : itemId))
+        {
+            HudToast.Show(string.IsNullOrEmpty(missing) ? "Nothing to deliver!" : missing);
+            return false;
+        }
+
+        return CommitDeliveryAfterConsume(customer, order, carry, consumed, showPartialToast: true);
+    }
+
+    public bool CanDeliverToCustomer(CustomerController customer)
+    {
+        if (customer == null || !customer.IsWaitingForFood)
+            return false;
+
+        CustomerOrder order = GetOrderForCustomerId(customer.CustomerId);
+        if (order == null)
+            return false;
+
+        if (order.Status != OrderStatus.Placed
+            && order.Status != OrderStatus.Preparing
+            && order.Status != OrderStatus.ReadyToServe)
+            return false;
+
+        string missing;
+        DeliveryConsumeResult unused;
+        return CanConsumeOutstandingDeliveryItems(order, InventoryStock.EnsureExists().Carry, out unused, out missing);
+    }
+
+    /// <summary>Deliver using a specific carry inventory (player or assistant).</summary>
+    public bool TryDeliverToCustomer(CustomerController customer, PlayerCarryInventory carry)
+    {
+        if (customer == null || !customer.IsWaitingForFood || carry == null)
+            return false;
+
+        CustomerOrder order = GetOrderForCustomerId(customer.CustomerId);
+        if (order == null)
+            return false;
+
+        if (order.Status != OrderStatus.Placed
+            && order.Status != OrderStatus.Preparing
+            && order.Status != OrderStatus.ReadyToServe)
+            return false;
+
+        if (!order.HasOutstandingItems)
+            return false;
+
+        DeliveryConsumeResult consumed;
+        string missing;
+        if (!TryConsumeOutstandingDeliveryItems(order, carry, out consumed, out missing))
+            return false;
+
+        return CommitDeliveryAfterConsume(customer, order, carry, consumed, showPartialToast: false);
+    }
+
+    /// <summary>
+    /// Atomic post-consume commit: mark lines, accept customer when completing the order,
+    /// then notify LevelDirector. Counters are never incremented unless the hand-off succeeds.
+    /// </summary>
+    private bool CommitDeliveryAfterConsume(
+        CustomerController customer,
+        CustomerOrder order,
+        PlayerCarryInventory carry,
+        DeliveryConsumeResult consumed,
+        bool showPartialToast)
+    {
+        ApplyDeliveryMarks(order, consumed);
+
+        customer.SyncRuntimeRecord();
+        OrdersChanged?.Invoke();
+        OrderContentsChanged?.Invoke(order);
+
+        // Partial delivery: these items are already handed off; commit counters now.
+        if (order.HasOutstandingItems)
+        {
+            LevelDirector.EnsureExists().NotifyProductsDelivered(
+                consumed.Burgers, consumed.Sodas, consumed.Fries);
+            if (showPartialToast)
+                HudToast.Show("Delivered! Still need " + DescribeOutstanding(order));
+            return true;
+        }
+
+        // Completing delivery: customer acceptance must succeed before level counters commit.
+        if (!customer.NotifyFoodDelivered())
+        {
+            RefundConsumedDeliveryItems(consumed, carry);
+            RollbackDeliveryMarks(order, consumed);
+            OrdersChanged?.Invoke();
+            OrderContentsChanged?.Invoke(order);
+            return false;
+        }
+
+        LevelDirector.EnsureExists().NotifyProductsDelivered(
+            consumed.Burgers, consumed.Sodas, consumed.Fries);
+        return true;
+    }
+
+    private static void ApplyDeliveryMarks(CustomerOrder order, DeliveryConsumeResult consumed)
+    {
+        if (consumed.Burgers > 0)
+            order.TryMarkItemDelivered("krabby_patty", consumed.Burgers);
+        if (consumed.Fries > 0)
+            order.TryMarkItemDelivered("coral_fries", consumed.Fries);
+        if (consumed.Sodas > 0)
+            order.TryMarkItemDelivered("seafoam_soda", consumed.Sodas);
+    }
+
+    private static void RollbackDeliveryMarks(CustomerOrder order, DeliveryConsumeResult consumed)
+    {
+        if (consumed.Burgers > 0)
+            RollbackDeliveredMarks(order, "krabby_patty", consumed.Burgers);
+        if (consumed.Fries > 0)
+            RollbackDeliveredMarks(order, "coral_fries", consumed.Fries);
+        if (consumed.Sodas > 0)
+            RollbackDeliveredMarks(order, "seafoam_soda", consumed.Sodas);
+    }
+
+    private struct DeliveryConsumeResult
+    {
+        public int Burgers;
+        public int Fries;
+        public int Sodas;
+        public int Plates;
+    }
+
+    private static bool CanConsumeOutstandingDeliveryItems(
+        CustomerOrder order,
+        PlayerCarryInventory carry,
+        out DeliveryConsumeResult plan,
+        out string missing,
+        IngredientId? onlyItem = null)
+    {
+        plan = new DeliveryConsumeResult();
+        missing = null;
+        if (carry == null)
+            return false;
+
+        int outstandingBurgers = order.GetOutstandingQuantity("krabby_patty");
+        int outstandingFries = order.GetOutstandingQuantity("coral_fries");
+        int outstandingSodas = order.GetOutstandingQuantity("seafoam_soda");
+
+        int carryBurgers = carry.GetQuantity(IngredientId.AssembledBurger, IngredientState.Cooked);
+        int carryFries = carry.GetQuantity(IngredientId.FrenchFries, IngredientState.Cooked);
+        int carrySodas = carry.GetQuantity(IngredientId.Soda, IngredientState.Raw);
+        int cleanPlates = carry.GetQuantity(IngredientId.Plate, IngredientState.Raw)
+            + carry.GetQuantity(IngredientId.Plate, IngredientState.Washed);
+
+        bool wantBurger = onlyItem == null || onlyItem.Value == IngredientId.AssembledBurger;
+        bool wantFries = onlyItem == null || onlyItem.Value == IngredientId.FrenchFries;
+        bool wantSoda = onlyItem == null || onlyItem.Value == IngredientId.Soda;
+
+        if (wantBurger)
+        {
+            plan.Burgers = outstandingBurgers < carryBurgers ? outstandingBurgers : carryBurgers;
+            if (plan.Burgers > cleanPlates)
+                plan.Burgers = cleanPlates;
+            plan.Plates = plan.Burgers;
+        }
+
+        if (wantFries)
+            plan.Fries = outstandingFries < carryFries ? outstandingFries : carryFries;
+
+        if (wantSoda)
+            plan.Sodas = outstandingSodas < carrySodas ? outstandingSodas : carrySodas;
+
+        if (plan.Burgers + plan.Fries + plan.Sodas > 0)
+            return true;
+
+        System.Text.StringBuilder missingBuilder = new System.Text.StringBuilder();
+        if (wantBurger && outstandingBurgers > 0 && carryBurgers <= 0)
+            AppendMissingLabel(missingBuilder, "completed Krabby Patty");
+        if (wantBurger && outstandingBurgers > 0 && carryBurgers > 0 && cleanPlates <= 0)
+            AppendMissingLabel(missingBuilder, "clean plate");
+        if (wantFries && outstandingFries > 0 && carryFries <= 0)
+            AppendMissingLabel(missingBuilder, "cooked fries");
+        if (wantSoda && outstandingSodas > 0 && carrySodas <= 0)
+            AppendMissingLabel(missingBuilder, "soda");
+        if (missingBuilder.Length == 0 && order.HasOutstandingItems)
+            AppendMissingLabel(missingBuilder, "matching ordered food");
+
+        missing = missingBuilder.Length > 0 ? "Need " + missingBuilder : "Nothing to deliver";
+        return false;
+    }
+
+    private static bool TryConsumeOutstandingDeliveryItems(
+        CustomerOrder order,
+        PlayerCarryInventory carry,
+        out DeliveryConsumeResult consumed,
+        out string missing,
+        IngredientId? onlyItem = null)
+    {
+        consumed = new DeliveryConsumeResult();
+        if (!CanConsumeOutstandingDeliveryItems(order, carry, out DeliveryConsumeResult plan, out missing, onlyItem))
+            return false;
+
+        if (carry == null)
+        {
+            missing = "No carry inventory";
+            return false;
+        }
+
+        // Consume plate only with each successful burger hand-off.
+        for (int i = 0; i < plan.Burgers; i++)
+        {
+            if (!DirtyPlateTracker.TryConsumeCleanPlateFromCarry(carry))
+            {
+                RefundConsumedDeliveryItems(consumed, carry);
+                missing = "Need a clean plate!";
+                consumed = new DeliveryConsumeResult();
+                return false;
+            }
+
+            if (!carry.TryRemove(IngredientId.AssembledBurger, 1, IngredientState.Cooked))
+            {
+                DirtyPlateTracker.RefundCleanPlateToCarry(carry);
+                RefundConsumedDeliveryItems(consumed, carry);
+                missing = "Need a completed Krabby Patty!";
+                consumed = new DeliveryConsumeResult();
+                return false;
+            }
+
+            consumed.Burgers++;
+            consumed.Plates++;
+        }
+
+        for (int i = 0; i < plan.Fries; i++)
+        {
+            if (!carry.TryRemove(IngredientId.FrenchFries, 1, IngredientState.Cooked))
+            {
+                RefundConsumedDeliveryItems(consumed, carry);
+                missing = "Need cooked fries!";
+                consumed = new DeliveryConsumeResult();
+                return false;
+            }
+
+            consumed.Fries++;
+        }
+
+        for (int i = 0; i < plan.Sodas; i++)
+        {
+            if (!carry.TryRemove(IngredientId.Soda, 1, IngredientState.Raw))
+            {
+                RefundConsumedDeliveryItems(consumed, carry);
+                missing = "Need soda!";
+                consumed = new DeliveryConsumeResult();
+                return false;
+            }
+
+            consumed.Sodas++;
+        }
+
+        return consumed.Burgers + consumed.Fries + consumed.Sodas > 0;
+    }
+
+    private static void AppendMissingLabel(System.Text.StringBuilder builder, string label)
+    {
+        if (builder.Length > 0)
+            builder.Append(", ");
+        builder.Append(label);
+    }
+
+    private static void RefundConsumedDeliveryItems(DeliveryConsumeResult consumed)
+    {
+        RefundConsumedDeliveryItems(consumed, InventoryStock.EnsureExists().Carry);
+    }
+
+    private static void RefundConsumedDeliveryItems(DeliveryConsumeResult consumed, PlayerCarryInventory carry)
+    {
+        if (carry == null)
+            return;
+
+        for (int i = 0; i < consumed.Burgers; i++)
+            carry.TryAdd(IngredientId.AssembledBurger, 1, IngredientState.Cooked);
+        for (int i = 0; i < consumed.Fries; i++)
+            carry.TryAdd(IngredientId.FrenchFries, 1, IngredientState.Cooked);
+        for (int i = 0; i < consumed.Sodas; i++)
+            carry.TryAdd(IngredientId.Soda, 1, IngredientState.Raw);
+        for (int i = 0; i < consumed.Plates; i++)
+            DirtyPlateTracker.RefundCleanPlateToCarry(carry);
+    }
+
+    private static void RollbackDeliveredMarks(CustomerOrder order, string itemId, int amount)
+    {
+        if (order == null || amount <= 0)
+            return;
+
+        for (int i = 0; i < order.Lines.Count; i++)
+        {
+            OrderLine line = order.Lines[i];
+            if (line == null || line.Item == null || line.Item.ItemId != itemId)
+                continue;
+
+            int roll = amount < line.DeliveredQuantity ? amount : line.DeliveredQuantity;
+            line.SetDeliveredQuantity(line.DeliveredQuantity - roll);
+            amount -= roll;
+            if (amount <= 0)
+                return;
+        }
+    }
+
+    private static string DescribeOutstanding(CustomerOrder order)
+    {
+        System.Text.StringBuilder sb = new System.Text.StringBuilder();
+        AppendOutstandingLabel(sb, order, "krabby_patty", "Krabby Patty");
+        AppendOutstandingLabel(sb, order, "coral_fries", "fries");
+        AppendOutstandingLabel(sb, order, "seafoam_soda", "soda");
+        return sb.Length > 0 ? sb.ToString() : "more food";
+    }
+
+    private static void AppendOutstandingLabel(
+        System.Text.StringBuilder sb,
+        CustomerOrder order,
+        string itemId,
+        string label)
+    {
+        int count = order.GetOutstandingQuantity(itemId);
+        if (count <= 0)
+            return;
+        if (sb.Length > 0)
+            sb.Append(", ");
+        sb.Append(count);
+        sb.Append("× ");
+        sb.Append(label);
+    }
+
+    private static bool OrderContains(CustomerOrder order, string itemId)
+    {
+        return order != null && order.GetOutstandingQuantity(itemId) > 0;
     }
 
     public bool TryAddItemToCurrentOrder(FoodItemData item)
@@ -289,7 +645,9 @@ public class OrderManager : MonoBehaviour
             if (item == null)
                 continue;
 
-            lines.Add(new OrderLine(item, snap.Quantity));
+            OrderLine line = new OrderLine(item, snap.Quantity);
+            line.SetDeliveredQuantity(snap.DeliveredQuantity);
+            lines.Add(line);
         }
 
         return lines;
@@ -339,6 +697,10 @@ public class OrderManager : MonoBehaviour
 
     private List<OrderLine> GenerateOrderLines()
     {
+        LevelDirector director = LevelDirector.EnsureExists();
+        if (director != null && director.CurrentDefinition != null)
+            return director.TakeNextPlannedOrder();
+
         List<OrderLine> lines = new List<OrderLine>();
         if (menu == null)
         {
@@ -365,6 +727,14 @@ public class OrderManager : MonoBehaviour
         }
 
         return lines;
+    }
+
+    public void ClearAllForNewGame()
+    {
+        activeOrders.Clear();
+        orderBeingTaken = null;
+        nextOrderNumber = 1;
+        OrdersChanged?.Invoke();
     }
 
     private static OrderLine FindLine(List<OrderLine> lines, FoodItemData item)

@@ -14,6 +14,7 @@ public class CustomerMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private Animator animator;
+    private CustomerSkinApplier skinApplier;
     private readonly Queue<Vector2> waypoints = new Queue<Vector2>();
     private readonly List<Vector2> pathBuffer = new List<Vector2>();
     private bool isMoving;
@@ -46,6 +47,29 @@ public class CustomerMovement : MonoBehaviour
             blockingLayers = (1 << defaultLayer);
             if (obstacle >= 0)
                 blockingLayers |= (1 << obstacle);
+        }
+
+        skinApplier = GetComponent<CustomerSkinApplier>();
+        ResolveAnimator();
+    }
+
+    /// <summary>Rebinds the animator after a skin is applied at runtime.</summary>
+    public void RefreshAnimatorBinding()
+    {
+        if (skinApplier == null)
+            skinApplier = GetComponent<CustomerSkinApplier>();
+        ResolveAnimator();
+    }
+
+    private void ResolveAnimator()
+    {
+        if (skinApplier != null)
+            skinApplier.EnsureVisualRefs();
+
+        if (skinApplier != null && skinApplier.Animator != null)
+        {
+            animator = skinApplier.Animator;
+            return;
         }
 
         Transform visual = transform.Find("Visuals");
@@ -423,9 +447,15 @@ public class CustomerMovement : MonoBehaviour
     private void UpdateAnimation()
     {
         if (animator == null)
+            ResolveAnimator();
+        if (animator == null)
             return;
 
-        float velocity = (!isSitting && isMoving) ? 1f : 0f;
+        bool walking = !isSitting && isMoving;
+        if (skinApplier != null)
+            skinApplier.SetLocomotion(walking);
+
+        float velocity = walking ? 1f : 0f;
         animator.SetFloat("velocity", velocity);
         animator.SetInteger("Direction", GetDirectionIndex());
         SetSittingAnimator(isSitting);

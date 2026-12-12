@@ -15,4 +15,6 @@ MonoBehaviour:
   itemId: krabby_patty
   displayName: Krabby Patty
   icon: {fileID: -3451695229662618103, guid: e4e2f3be0e6a105448a941935547fd1f, type: 3}
-  price: 1.25
+  price: 10
+  unlockLevel: 1
+  qualityLinkedIngredients: 0300000005000000020000000000000001000000

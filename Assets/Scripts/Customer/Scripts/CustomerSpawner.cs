@@ -18,13 +18,19 @@ public class CustomerSpawner : MonoBehaviour
     [SerializeField] private OrderManager orderManager;
     [SerializeField] private bool useLevelProgression = true;
 
+    [Header("Customer Skins")]
+    [Tooltip("Configured customer appearances. Spawn picks one at random and keeps it for the whole visit.")]
+    [SerializeField] private CustomerSkinDefinition[] customerSkins;
+
     private readonly HashSet<Transform> occupiedSeats = new HashSet<Transform>();
     private readonly List<GameObject> activeCustomers = new List<GameObject>();
     private readonly List<CustomerController> orderQueue = new List<CustomerController>();
+    private readonly List<CustomerController> payQueue = new List<CustomerController>();
     private float spawnTimer;
     private float activeSpawnInterval;
     private int activeMaxCustomers;
     private bool restoredThisLoad;
+    private int lastPickedSkinIndex = -1;
 
     public Transform SpawnPoint => spawnPoint;
     public Transform KitchenEntrance => kitchenEntrance;
@@ -32,6 +38,7 @@ public class CustomerSpawner : MonoBehaviour
     public Transform CounterFaceTarget => counterFaceTarget;
     public OrderManager OrderManager => orderManager;
     public Transform[] SeatPoints => seatPoints;
+    public IReadOnlyList<CustomerSkinDefinition> CustomerSkins => customerSkins;
 
     private void Awake()
     {
@@ -71,6 +78,8 @@ public class CustomerSpawner : MonoBehaviour
             return;
         CustomerManager manager = CustomerManager.EnsureExists();
         RestoreFromManager(manager);
+        DirtyTableTracker.EnsureExists().RebuildVisualsInRestaurant();
+        restoredThisLoad = true;
     }
 
     private void OnDestroy()
@@ -107,6 +116,10 @@ public class CustomerSpawner : MonoBehaviour
         if (seatPoints == null || seatPoints.Length == 0)
             return;
 
+        LevelDirector director = LevelDirector.EnsureExists();
+        if (director != null && !director.CanSpawnMoreCustomers())
+            return;
+
         int pendingOrLive = CustomerManager.EnsureExists().CountLiveOrPending();
         if (pendingOrLive >= activeMaxCustomers)
             return;
@@ -124,6 +137,15 @@ public class CustomerSpawner : MonoBehaviour
 
     private void RefreshLevelSettings()
     {
+        LevelDirector director = LevelDirector.Instance;
+        if (director != null && director.CurrentDefinition != null)
+        {
+            LevelSpawnSettings settings = director.GetSpawnSettingsOrFallback();
+            activeSpawnInterval = settings.spawnInterval;
+            activeMaxCustomers = settings.maxCustomers;
+            return;
+        }
+
         if (useLevelProgression && GameSession.Instance != null)
         {
             LevelSpawnSettings settings = GameSession.Instance.GetSpawnSettings();
@@ -151,7 +173,110 @@ public class CustomerSpawner : MonoBehaviour
         if (controller == null)
             controller = customer.AddComponent<CustomerController>();
 
+        // Apply skin before the visit starts so the first rendered frame uses the chosen look.
+        ApplyRandomSkin(customer);
         controller.BeginVisit(this, orderStandPoint, counterFaceTarget);
+        controller.NotifySkinApplied();
+        LevelDirector.EnsureExists().NotifyCustomerSpawned();
+    }
+
+    public bool TryGetSkin(string skinId, out CustomerSkinDefinition skin)
+    {
+        skin = null;
+        if (string.IsNullOrEmpty(skinId) || customerSkins == null)
+            return false;
+
+        for (int i = 0; i < customerSkins.Length; i++)
+        {
+            CustomerSkinDefinition candidate = customerSkins[i];
+            if (candidate == null || !candidate.IsConfigured)
+                continue;
+            if (candidate.ResolvedId == skinId)
+            {
+                skin = candidate;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public CustomerSkinDefinition PickRandomSkin()
+    {
+        if (customerSkins == null || customerSkins.Length == 0)
+            return null;
+
+        List<int> valid = new List<int>();
+        for (int i = 0; i < customerSkins.Length; i++)
+        {
+            if (customerSkins[i] != null && customerSkins[i].IsConfigured)
+                valid.Add(i);
+        }
+
+        if (valid.Count == 0)
+            return null;
+        if (valid.Count == 1)
+        {
+            lastPickedSkinIndex = valid[0];
+            return customerSkins[valid[0]];
+        }
+
+        int pick = Random.Range(0, valid.Count);
+        int index = valid[pick];
+        if (index == lastPickedSkinIndex)
+        {
+            // Prefer a different skin than the previous spawn when possible.
+            pick = (pick + 1 + Random.Range(0, valid.Count - 1)) % valid.Count;
+            index = valid[pick];
+        }
+
+        lastPickedSkinIndex = index;
+        return customerSkins[index];
+    }
+
+    public void ApplyRandomSkin(GameObject customer)
+    {
+        if (customer == null)
+            return;
+
+        CustomerSkinDefinition skin = PickRandomSkin();
+        if (skin == null)
+            return;
+
+        CustomerSkinApplier applier = customer.GetComponent<CustomerSkinApplier>();
+        if (applier == null)
+            applier = customer.AddComponent<CustomerSkinApplier>();
+
+        applier.ApplySkin(skin);
+
+        CustomerController controller = customer.GetComponent<CustomerController>();
+        if (controller != null)
+            controller.NotifySkinApplied();
+    }
+
+    public void ApplySkinToCustomer(GameObject customer, string skinId)
+    {
+        if (customer == null)
+            return;
+
+        CustomerSkinApplier applier = customer.GetComponent<CustomerSkinApplier>();
+        if (applier == null)
+            applier = customer.AddComponent<CustomerSkinApplier>();
+
+        if (!string.IsNullOrEmpty(skinId) && applier.ApplySkinById(this, skinId))
+        {
+            CustomerController controller = customer.GetComponent<CustomerController>();
+            if (controller != null)
+            {
+                controller.NotifySkinApplied();
+                if (controller.IsEating)
+                    applier.SetEating(true);
+            }
+            return;
+        }
+
+        // Missing / unknown id — fall back to a fresh random skin.
+        ApplyRandomSkin(customer);
     }
 
     public void RestoreFromManager(CustomerManager manager)
@@ -205,6 +330,7 @@ public class CustomerSpawner : MonoBehaviour
                 controller = customer.AddComponent<CustomerController>();
 
             controller.RestoreFromRecord(this, record, seat);
+            ApplySkinToCustomer(customer, record.SkinId);
         }
     }
 
@@ -231,10 +357,13 @@ public class CustomerSpawner : MonoBehaviour
             return -1;
 
         CustomerManager manager = CustomerManager.Instance;
+        DirtyTableTracker dirtyTables = DirtyTableTracker.EnsureExists();
         for (int i = 0; i < seatPoints.Length; i++)
         {
             Transform seat = seatPoints[i];
             if (seat == null || occupiedSeats.Contains(seat))
+                continue;
+            if (dirtyTables.IsDirty(i))
                 continue;
             if (manager != null && manager.IsSeatIndexReserved(i))
                 continue;
@@ -283,6 +412,40 @@ public class CustomerSpawner : MonoBehaviour
             return;
 
         NotifyQueueChanged();
+    }
+
+    public int JoinPayQueue(CustomerController customer)
+    {
+        if (customer == null)
+            return -1;
+        if (!payQueue.Contains(customer))
+            payQueue.Add(customer);
+        return payQueue.IndexOf(customer);
+    }
+
+    public int GetPayQueueIndex(CustomerController customer)
+    {
+        return payQueue.IndexOf(customer);
+    }
+
+    public Vector2 GetPaySlotPosition(int index)
+    {
+        Transform stand = orderStandPoint != null ? orderStandPoint : spawnPoint;
+        Vector2 origin = stand != null ? (Vector2)stand.position : Vector2.zero;
+        Vector2 direction = queueDirection.sqrMagnitude > 0.0001f ? queueDirection.normalized : Vector2.right;
+        return origin + direction * queueSpacing * Mathf.Max(0, index);
+    }
+
+    public void LeavePayQueue(CustomerController customer)
+    {
+        if (!payQueue.Remove(customer))
+            return;
+
+        for (int i = 0; i < payQueue.Count; i++)
+        {
+            if (payQueue[i] != null)
+                payQueue[i].OnQueueChanged();
+        }
     }
 
     private void NotifyQueueChanged()

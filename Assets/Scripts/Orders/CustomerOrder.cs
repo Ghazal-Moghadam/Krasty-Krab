@@ -129,6 +129,69 @@ public class CustomerOrder
         return 0;
     }
 
+    public int GetOutstandingQuantity(string itemId)
+    {
+        if (string.IsNullOrEmpty(itemId))
+            return 0;
+
+        int total = 0;
+        for (int i = 0; i < lines.Count; i++)
+        {
+            OrderLine line = lines[i];
+            if (line == null || line.Item == null)
+                continue;
+            if (line.Item.ItemId == itemId)
+                total += line.RemainingQuantity;
+        }
+
+        return total;
+    }
+
+    public int GetOutstandingItemCount()
+    {
+        int total = 0;
+        for (int i = 0; i < lines.Count; i++)
+        {
+            if (lines[i] != null)
+                total += lines[i].RemainingQuantity;
+        }
+
+        return total;
+    }
+
+    public bool HasOutstandingItems => GetOutstandingItemCount() > 0;
+
+    public bool IsFullyDelivered => lines.Count > 0 && GetOutstandingItemCount() == 0;
+
+    public bool TryMarkItemDelivered(string itemId, int amount = 1)
+    {
+        if (string.IsNullOrEmpty(itemId) || amount <= 0)
+            return false;
+
+        int remaining = amount;
+        for (int i = 0; i < lines.Count; i++)
+        {
+            OrderLine line = lines[i];
+            if (line == null || line.Item == null || line.Item.ItemId != itemId)
+                continue;
+
+            int take = line.RemainingQuantity;
+            if (take > remaining)
+                take = remaining;
+            if (take <= 0)
+                continue;
+
+            if (!line.TryMarkDelivered(take))
+                return false;
+
+            remaining -= take;
+            if (remaining <= 0)
+                return true;
+        }
+
+        return remaining < amount;
+    }
+
     public void ReplaceLines(List<OrderLine> newLines)
     {
         lines.Clear();

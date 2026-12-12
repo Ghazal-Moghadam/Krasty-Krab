@@ -15,4 +15,6 @@ MonoBehaviour:
   itemId: seafoam_soda
   displayName: Seafoam Soda
   icon: {fileID: -169891533034917418, guid: e4e2f3be0e6a105448a941935547fd1f, type: 3}
-  price: 1
+  price: 2
+  unlockLevel: 1
+  qualityLinkedIngredients: 06000000

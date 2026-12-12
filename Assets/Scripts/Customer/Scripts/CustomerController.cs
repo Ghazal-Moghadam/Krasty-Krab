@@ -11,7 +11,9 @@ public class CustomerController : MonoBehaviour
     [SerializeField, Min(0.05f)] private float sitBeforeReadyDuration = 0.35f;
     [SerializeField, Min(0.25f)] private float orderRegistrationDuration = 1.4f;
     [SerializeField, Min(0.1f)] private float receiveFoodDuration = 0.8f;
-    [SerializeField, Min(0.1f)] private float payDuration = 0.6f;
+    [Tooltip("How long the customer stays seated eating after receiving food.")]
+    [SerializeField, Min(0.5f)] private float eatDuration = 5f;
+    [SerializeField, Min(0.1f)] private float payDuration = 0.85f;
     [SerializeField, Min(0.5f)] private float dissatisfactionFlashDuration = 1f;
 
     private CustomerMovement movement;
@@ -20,6 +22,7 @@ public class CustomerController : MonoBehaviour
     private Transform reservedSeat;
     private CustomerSeatReservation seatReservation;
     private CustomerOverheadDisplay overhead;
+    private CustomerSkinApplier skinApplier;
     private SpriteRenderer[] bodySprites;
 
     private CustomerState state = CustomerState.Entering;
@@ -39,9 +42,12 @@ public class CustomerController : MonoBehaviour
     private float maxRegistrationPatienceSeconds = 90f;
     private float registrationPatienceDeadlineGameplay = -1f;
     private bool hasRegisteredOrder;
+    private bool hasReceivedFood;
+    private bool hasPaid;
     private bool isRegisteringOrder;
     private float registrationProgress;
     private float registrationPatiencePausedRemaining = -1f;
+    private int dirtySeatIndex = -1;
 
     public int CustomerId => customerId;
     public CustomerState State => state;
@@ -50,6 +56,7 @@ public class CustomerController : MonoBehaviour
     public string TableLabel => tableLabel;
     public CustomerOrder Order => order;
     public bool HasRegisteredOrder => hasRegisteredOrder;
+    public bool HasReceivedFood => hasReceivedFood;
     public float MaxPatience => maxPatienceSeconds;
     public float PatienceDeadlineGameplay => patienceDeadlineGameplay;
     public float MaxRegistrationPatience => maxRegistrationPatienceSeconds;
@@ -81,9 +88,14 @@ public class CustomerController : MonoBehaviour
             : 0f;
     public bool NeedsOrderRegistration => state == CustomerState.WaitingForOrderRegistration && !hasRegisteredOrder;
     public bool IsWaitingForFood => state == CustomerState.WaitingForFood;
+    public bool IsEating => state == CustomerState.Eating;
     public bool IsRegisteringOrder => isRegisteringOrder && NeedsOrderRegistration;
+    public bool HasPaid => hasPaid;
+    public int DirtySeatIndex => dirtySeatIndex;
     public float RegistrationProgress => Mathf.Clamp01(registrationProgress);
     public float OrderRegistrationDuration => orderRegistrationDuration;
+    public float EatDuration => eatDuration;
+    public string SkinId => skinApplier != null ? skinApplier.ActiveSkinId : string.Empty;
 
     private OrderManager Orders => OrderManager.Instance != null
         ? OrderManager.Instance
@@ -95,6 +107,25 @@ public class CustomerController : MonoBehaviour
         overhead = GetComponent<CustomerOverheadDisplay>();
         if (overhead == null)
             overhead = gameObject.AddComponent<CustomerOverheadDisplay>();
+        skinApplier = GetComponent<CustomerSkinApplier>();
+        if (skinApplier == null)
+            skinApplier = gameObject.AddComponent<CustomerSkinApplier>();
+        RefreshBodySprites();
+    }
+
+    /// <summary>Called after a skin is applied so flash colors and animator bindings stay correct.</summary>
+    public void NotifySkinApplied()
+    {
+        if (skinApplier == null)
+            skinApplier = GetComponent<CustomerSkinApplier>();
+        if (movement != null)
+            movement.RefreshAnimatorBinding();
+        RefreshBodySprites();
+        SyncRecord();
+    }
+
+    private void RefreshBodySprites()
+    {
         bodySprites = GetComponentsInChildren<SpriteRenderer>(true);
         CacheSpriteColors();
     }
@@ -122,11 +153,14 @@ public class CustomerController : MonoBehaviour
         tableLabel = "";
         order = null;
         hasRegisteredOrder = false;
+        hasReceivedFood = false;
+        hasPaid = false;
         isRegisteringOrder = false;
         registrationProgress = 0f;
         leftRestaurant = false;
         preserveOnDestroy = false;
         flashingRed = false;
+        dirtySeatIndex = -1;
         patienceDeadlineGameplay = -1f;
         registrationPatienceDeadlineGameplay = -1f;
         maxPatienceSeconds = GameSession.EnsureExists().GetPatienceForCurrentLevel();
@@ -155,6 +189,9 @@ public class CustomerController : MonoBehaviour
         seatIndex = record.SeatIndex;
         tableLabel = record.TableLabel;
         hasRegisteredOrder = record.HasRegisteredOrder;
+        hasReceivedFood = record.HasReceivedFood;
+        hasPaid = record.HasPaid;
+        dirtySeatIndex = record.DirtySeatIndex;
         maxPatienceSeconds = record.MaxPatienceSeconds;
         patienceDeadlineGameplay = record.PatienceDeadlineGameplay;
         maxRegistrationPatienceSeconds = record.MaxRegistrationPatienceSeconds > 0f
@@ -192,6 +229,23 @@ public class CustomerController : MonoBehaviour
         if (restoreState == CustomerState.Dissatisfied)
             restoreState = CustomerState.Dissatisfied;
 
+        // Mid-cashier flow after a scene reload: resume walking/waiting at the register.
+        if (restoreState == CustomerState.WalkingToCashier
+            || restoreState == CustomerState.WaitingAtCashier
+            || restoreState == CustomerState.Paying)
+        {
+            SetState(restoreState);
+            if (movement != null)
+                movement.StandUp();
+            if (restoreState == CustomerState.Paying && hasPaid)
+                BeginLeavingAfterPayment();
+            else
+                ResumeCashierFlowAfterRestore();
+            RefreshOverhead();
+            SyncRecord();
+            return;
+        }
+
         SetState(restoreState);
 
         if (restoreState == CustomerState.WaitingForOrderRegistration
@@ -202,11 +256,16 @@ public class CustomerController : MonoBehaviour
                 GameSession.EnsureExists().GameplayTime + maxRegistrationPatienceSeconds;
         }
 
+        if (restoreState == CustomerState.Eating)
+            phaseTimer = 0f;
+
         if (movement != null)
         {
-            if (seat != null)
+            if (seat != null && restoreState != CustomerState.Leaving)
                 movement.SnapSitAtSeat(seat);
-            else if (record.IsSitting)
+            else if (record.IsSitting && restoreState == CustomerState.Eating)
+                movement.SnapSitAtSeat(seat);
+            else if (!record.IsSitting)
                 movement.StandUp();
         }
 
@@ -216,6 +275,10 @@ public class CustomerController : MonoBehaviour
 
     public void OnQueueChanged()
     {
+        if (state == CustomerState.WaitingAtCashier)
+            TryAdvanceCashierQueue();
+        else if (state == CustomerState.WalkingToCashier && !waitingForArrival)
+            MoveToCurrentPaySlot();
     }
 
     /// <summary>
@@ -305,6 +368,7 @@ public class CustomerController : MonoBehaviour
         if (orders == null || !orders.MarkDelivered(order))
             return false;
 
+        hasReceivedFood = true;
         patienceDeadlineGameplay = -1f;
         SetState(CustomerState.ReceivingFood);
         phaseTimer = 0f;
@@ -315,10 +379,66 @@ public class CustomerController : MonoBehaviour
 
     public void BeginLeaving()
     {
+        BeginLeavingToExit(null);
+    }
+
+    public void BeginLeaving(Vector2 exit)
+    {
+        BeginLeavingToExit(exit);
+    }
+
+    private void BeginLeavingToExit(Vector2? exitOverride)
+    {
         if (state == CustomerState.Leaving)
             return;
 
-        ReleaseSeatReservation();
+        if (spawner != null)
+            spawner.LeavePayQueue(this);
+
+        // Dissatisfied walk-outs never call BeginLeavingAfterPayment, so they must still
+        // count as a finished visit for level completion (left + abandoned, not paid).
+        bool abandoning = state == CustomerState.Dissatisfied;
+        if (abandoning)
+        {
+            LevelDirector.EnsureExists().NotifyCustomerAbandoned();
+            LevelDirector.EnsureExists().NotifyCustomerLeft();
+        }
+
+        // Dissatisfied customers that never ate still free the seat without dirtying it.
+        if (hasReceivedFood && !hasPaid)
+            LeaveTableAsDirty();
+        else
+            ReleaseSeatReservation();
+
+        if (skinApplier != null)
+            skinApplier.SetEating(false);
+
+        SetState(CustomerState.Leaving);
+        waitingForArrival = true;
+        if (movement != null)
+            movement.StandUp();
+
+        Vector2 exit = exitOverride.HasValue
+            ? exitOverride.Value
+            : (exitPoint != null
+                ? (Vector2)exitPoint.position
+                : (Vector2)transform.position + Vector2.right * 8f);
+        movement.MoveTo(exit, useAisleRouting: true);
+        RefreshOverhead();
+        SyncRecord();
+    }
+
+    private void BeginLeavingAfterPayment()
+    {
+        if (spawner != null)
+            spawner.LeavePayQueue(this);
+
+        if (state != CustomerState.Leaving)
+            LevelDirector.EnsureExists().NotifyCustomerLeft();
+
+        if (skinApplier != null)
+            skinApplier.SetEating(false);
+
         SetState(CustomerState.Leaving);
         waitingForArrival = true;
         if (movement != null)
@@ -332,19 +452,99 @@ public class CustomerController : MonoBehaviour
         SyncRecord();
     }
 
-    public void BeginLeaving(Vector2 exit)
+    /// <summary>
+    /// Customer stands up after eating: mark the table dirty, drop the used plate,
+    /// free the seat reservation, and walk to Squidward to pay.
+    /// </summary>
+    private void LeaveTableAndGoToCashier()
     {
-        if (state == CustomerState.Leaving)
-            return;
+        if (skinApplier != null)
+            skinApplier.SetEating(false);
 
-        ReleaseSeatReservation();
-        SetState(CustomerState.Leaving);
-        waitingForArrival = true;
+        LeaveTableAsDirty();
+
         if (movement != null)
             movement.StandUp();
-        movement.MoveTo(exit, useAisleRouting: true);
+
+        if (spawner != null)
+            spawner.JoinPayQueue(this);
+
+        SetState(CustomerState.WalkingToCashier);
+        waitingForArrival = true;
+        MoveToCurrentPaySlot();
         RefreshOverhead();
         SyncRecord();
+    }
+
+    private void LeaveTableAsDirty()
+    {
+        int seatForDirty = seatIndex;
+        Vector3 dropPos = reservedSeat != null
+            ? reservedSeat.position
+            : transform.position + Vector3.down * 0.35f;
+        string label = tableLabel;
+
+        bool platePending = hasReceivedFood;
+        if (hasReceivedFood)
+        {
+            // Plate stays tied to the dirty table until the player cleans it into carry.
+            DirtyPlateTracker.EnsureExists().NotifyPlateLeftOnTable();
+            hasReceivedFood = false;
+        }
+
+        if (seatForDirty >= 0)
+        {
+            dirtySeatIndex = seatForDirty;
+            DirtyTableTracker.EnsureExists().MarkDirty(seatForDirty, dropPos, label, platePending);
+        }
+
+        ReleaseSeatReservation();
+    }
+
+    private void MoveToCurrentPaySlot()
+    {
+        if (spawner == null || movement == null)
+            return;
+
+        int index = Mathf.Max(0, spawner.GetPayQueueIndex(this));
+        Vector2 slot = spawner.GetPaySlotPosition(index);
+        waitingForArrival = true;
+        movement.MoveTo(slot, useAisleRouting: true);
+    }
+
+    private void ResumeCashierFlowAfterRestore()
+    {
+        if (spawner == null)
+            return;
+
+        if (spawner.GetPayQueueIndex(this) < 0)
+            spawner.JoinPayQueue(this);
+
+        if (state == CustomerState.Paying)
+        {
+            phaseTimer = 0f;
+            return;
+        }
+
+        SetState(CustomerState.WalkingToCashier);
+        waitingForArrival = true;
+        MoveToCurrentPaySlot();
+    }
+
+    private void TryAdvanceCashierQueue()
+    {
+        if (spawner == null)
+            return;
+
+        int index = spawner.GetPayQueueIndex(this);
+        if (index > 0)
+        {
+            MoveToCurrentPaySlot();
+            return;
+        }
+
+        if (index == 0)
+            BeginCashierPayment();
     }
 
     public void MarkPreserveOnDestroy()
@@ -382,13 +582,23 @@ public class CustomerController : MonoBehaviour
             case CustomerState.ReceivingFood:
                 phaseTimer += Time.deltaTime;
                 if (phaseTimer >= receiveFoodDuration)
-                    BeginPaying();
+                    BeginEating();
+                break;
+
+            case CustomerState.Eating:
+                phaseTimer += Time.deltaTime;
+                if (phaseTimer >= eatDuration)
+                    LeaveTableAndGoToCashier();
+                break;
+
+            case CustomerState.WaitingAtCashier:
+                TryAdvanceCashierQueue();
                 break;
 
             case CustomerState.Paying:
                 phaseTimer += Time.deltaTime;
                 if (phaseTimer >= payDuration)
-                    FinishPaymentAndLeave();
+                    FinishCashierPaymentAndLeave();
                 break;
 
             case CustomerState.Dissatisfied:
@@ -507,28 +717,66 @@ public class CustomerController : MonoBehaviour
         CustomerManager.EnsureExists().NotifyChanged();
     }
 
-    private void BeginPaying()
+    private void BeginEating()
     {
-        SetState(CustomerState.Paying);
+        SetState(CustomerState.Eating);
         phaseTimer = 0f;
-        if (Orders != null && order != null)
-            Orders.MarkPaid(order);
+        if (skinApplier != null)
+            skinApplier.SetEating(true);
         RefreshOverhead();
         SyncRecord();
     }
 
-    private void FinishPaymentAndLeave()
+    private void BeginCashierPayment()
     {
-        float payment = order != null ? order.TotalPrice : 0f;
-        GameSession session = GameSession.EnsureExists();
-        session.AddMoney(payment);
-        session.AddSatisfaction(1);
+        if (hasPaid || state == CustomerState.Paying || state == CustomerState.Leaving)
+            return;
+        if (state != CustomerState.WaitingAtCashier && state != CustomerState.WalkingToCashier)
+            return;
 
-        if (Orders != null && order != null)
-            Orders.RemoveOrder(order);
-        order = null;
-        hasRegisteredOrder = false;
-        BeginLeaving();
+        SquidwardCashier cashier = FindFirstObjectByType<SquidwardCashier>();
+        if (cashier != null && cashier.IsBusy)
+        {
+            SetState(CustomerState.WaitingAtCashier);
+            RefreshOverhead();
+            SyncRecord();
+            return;
+        }
+
+        if (cashier != null)
+            cashier.BeginPaymentService(order);
+
+        SetState(CustomerState.Paying);
+        phaseTimer = 0f;
+        RefreshOverhead();
+        SyncRecord();
+    }
+
+    private void FinishCashierPaymentAndLeave()
+    {
+        if (state != CustomerState.Paying)
+            return;
+
+        if (!hasPaid)
+        {
+            float payment = order != null ? order.TotalPrice : 0f;
+            GameSession session = GameSession.EnsureExists();
+            session.AddMoney(payment);
+            session.AddSatisfaction(1);
+            hasPaid = true;
+            LevelDirector.EnsureExists().NotifyCustomerPaid();
+
+            if (Orders != null && order != null)
+            {
+                Orders.MarkPaid(order);
+                Orders.RemoveOrder(order);
+            }
+
+            order = null;
+            hasRegisteredOrder = false;
+        }
+
+        BeginLeavingAfterPayment();
     }
 
     private void HandleArrived()
@@ -544,6 +792,12 @@ public class CustomerController : MonoBehaviour
                 SetState(CustomerState.Sitting);
                 phaseTimer = 0f;
                 SyncRecord();
+                break;
+
+            case CustomerState.WalkingToCashier:
+                SetState(CustomerState.WaitingAtCashier);
+                SyncRecord();
+                TryAdvanceCashierQueue();
                 break;
 
             case CustomerState.Leaving:
@@ -630,6 +884,9 @@ public class CustomerController : MonoBehaviour
         record.SeatName = reservedSeat != null ? reservedSeat.name : record.SeatName;
         record.TableLabel = tableLabel;
         record.HasRegisteredOrder = hasRegisteredOrder;
+        record.HasReceivedFood = hasReceivedFood;
+        record.HasPaid = hasPaid;
+        record.DirtySeatIndex = dirtySeatIndex >= 0 ? dirtySeatIndex : record.DirtySeatIndex;
         record.MaxPatienceSeconds = maxPatienceSeconds;
         record.PatienceDeadlineGameplay = patienceDeadlineGameplay;
         record.MaxRegistrationPatienceSeconds = maxRegistrationPatienceSeconds;
@@ -644,6 +901,13 @@ public class CustomerController : MonoBehaviour
     private void SyncRecord()
     {
         CustomerManager.EnsureExists().UpsertFromController(this);
+    }
+
+    /// <summary>Public sync used when order line delivery progress changes without a state change.</summary>
+    public void SyncRuntimeRecord()
+    {
+        SyncRecord();
+        RefreshOverhead();
     }
 
     private void RefreshOverhead()

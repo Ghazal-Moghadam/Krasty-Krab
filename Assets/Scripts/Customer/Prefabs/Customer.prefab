@@ -127,7 +127,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.02, y: 1.22}
+    oldSize: {x: 0.92, y: 1.22}
     newSize: {x: 1.02, y: 1.22}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -191,6 +191,7 @@ GameObject:
   - component: {fileID: 4948923037472174086}
   - component: {fileID: 3511383323919741867}
   - component: {fileID: 3462694760692009371}
+  - component: {fileID: 8313437234890762765}
   m_Layer: 9
   m_Name: Customer
   m_TagString: Untagged
@@ -260,6 +261,7 @@ MonoBehaviour:
   blockingLayers:
     serializedVersion: 2
     m_Bits: 1025
+  stuckRepathTime: 1
 --- !u!114 &3462694760692009371
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -272,4 +274,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbe8bec3bec7bca498e01d874814b3f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  placeholderOrderDuration: 2
+  dissatisfactionMoneyPenalty: 5
+  dissatisfactionScorePenalty: 1
+  sitBeforeReadyDuration: 0.35
+  orderRegistrationDuration: 1.4
+  receiveFoodDuration: 0.8
+  eatDuration: 5
+  payDuration: 0.85
+  dissatisfactionFlashDuration: 1
+--- !u!114 &8313437234890762765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3735520414900233525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c25c45e7bd3c96429ff01766c54ab40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  visualsRoot: {fileID: 0}
+  bodyRenderer: {fileID: 0}
+  animator: {fileID: 0}

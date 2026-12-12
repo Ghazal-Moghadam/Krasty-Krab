@@ -14,6 +14,20 @@ public class OrderUI : MonoBehaviour
 {
     [SerializeField] private OrderManager orderManager;
 
+    [Header("Active Orders Section")]
+    [Tooltip("Background sprite for ActiveOrdersSection (Hud_25).")]
+    [SerializeField] private Sprite activeOrdersBackgroundSprite;
+    [SerializeField] private Vector2 activeOrdersAnchoredPosition = new Vector2(16f, -250f);
+    [SerializeField] private Vector2 activeOrdersSize = new Vector2(300f, 280f);
+
+    private static readonly Vector2 MinActiveOrdersSize = new Vector2(300f, 280f);
+
+    [Header("Waiting Count Section")]
+    [Tooltip("Optional background sprite for WaitingCountSection. Leave empty until assigned.")]
+    [SerializeField] private Sprite waitingCountBackgroundSprite;
+    [SerializeField] private Vector2 waitingCountAnchoredPosition = new Vector2(16f, 16f);
+    [SerializeField] private Vector2 waitingCountSize = new Vector2(260f, 48f);
+
     [Header("Legacy refs (optional)")]
     [SerializeField] private GameObject panel;
     [SerializeField] private TextMeshProUGUI titleText;
@@ -45,6 +59,10 @@ public class OrderUI : MonoBehaviour
 
     private void OnEnable()
     {
+        // Scene-local duplicate canvases are destroyed by HudPersistence; never subscribe them.
+        if (HudPersistence.Instance != null && !HudPersistence.IsDontDestroyOnLoad(gameObject))
+            return;
+
         HookEvents();
         HookScene();
         Rebuild();
@@ -57,7 +75,10 @@ public class OrderUI : MonoBehaviour
 
     private void OnDestroy()
     {
+        // Duplicate Restaurant canvases can re-subscribe via sceneLoaded after OnDisable;
+        // always clear both hooks here so destroyed instances never stay in the event lists.
         UnhookScene();
+        UnhookEvents();
     }
 
     private void Update()
@@ -105,6 +126,11 @@ public class OrderUI : MonoBehaviour
 
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        // Only the persistent HUD should rebuild. Scene-local duplicates are destroyed by
+        // HudPersistence and must not re-hook CustomerManager while dying.
+        if (!isActiveAndEnabled || !HudPersistence.IsDontDestroyOnLoad(gameObject))
+            return;
+
         HandleSceneReloaded();
     }
 
@@ -173,9 +199,33 @@ public class OrderUI : MonoBehaviour
     {
         if (built && panel != null && waitingSection != null && activeSection != null
             && waitingHeader != null && activeList != null)
+        {
+            ApplyActiveOrdersChrome();
             return;
+        }
 
         ForceRebuildLayout();
+    }
+
+    private Vector2 ResolvedActiveOrdersSize()
+    {
+        Vector2 size = activeOrdersSize;
+        if (size.y < MinActiveOrdersSize.y)
+            size.y = MinActiveOrdersSize.y;
+        if (size.x < MinActiveOrdersSize.x)
+            size.x = MinActiveOrdersSize.x;
+        return size;
+    }
+
+    private void ApplyActiveOrdersChrome()
+    {
+        if (activeSection == null)
+            return;
+
+        activeSection.sizeDelta = ResolvedActiveOrdersSize();
+        activeSection.anchoredPosition = activeOrdersAnchoredPosition;
+        ApplyActiveHeaderLayout(activeHeader != null ? activeHeader.rectTransform : null);
+        ApplyActiveListScrollLayout(activeList != null ? activeList.parent as RectTransform : null);
     }
 
     private void ForceRebuildLayout()
@@ -242,13 +292,15 @@ public class OrderUI : MonoBehaviour
             new Vector2(0f, 1f),
             new Vector2(0f, 1f),
             new Vector2(0f, 1f),
-            new Vector2(16f, -112f),
-            new Vector2(280f, 150f),
-            new Color(0.05f, 0.14f, 0.07f, 0.88f));
+            activeOrdersAnchoredPosition,
+            ResolvedActiveOrdersSize(),
+            new Color(0.05f, 0.14f, 0.07f, 0.88f),
+            activeOrdersBackgroundSprite);
 
         activeHeader = CreateHeader(activeSection, "ActiveHeader", "Active Orders");
         activeHeader.alignment = TextAlignmentOptions.Left;
         activeList = CreateIconList(activeSection, "ActiveList");
+        ApplyActiveOrdersChrome();
 
         // Waiting for Order — bottom-left count only.
         waitingSection = CreateCornerPanel(
@@ -257,9 +309,10 @@ public class OrderUI : MonoBehaviour
             new Vector2(0f, 0f),
             new Vector2(0f, 0f),
             new Vector2(0f, 0f),
-            new Vector2(16f, 16f),
-            new Vector2(260f, 48f),
-            new Color(0.26f, 0.14f, 0.05f, 0.88f));
+            waitingCountAnchoredPosition,
+            waitingCountSize,
+            new Color(0.26f, 0.14f, 0.05f, 0.88f),
+            waitingCountBackgroundSprite);
 
         waitingHeader = CreateHeader(waitingSection, "WaitingCount", "0 Customers Waiting");
         waitingHeader.fontSize = 18f;
@@ -303,7 +356,8 @@ public class OrderUI : MonoBehaviour
         Vector2 pivot,
         Vector2 anchoredPosition,
         Vector2 sizeDelta,
-        Color tint)
+        Color tint,
+        Sprite backgroundSprite)
     {
         GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image));
         go.transform.SetParent(parent, false);
@@ -314,9 +368,53 @@ public class OrderUI : MonoBehaviour
         rt.anchoredPosition = anchoredPosition;
         rt.sizeDelta = sizeDelta;
         Image img = go.GetComponent<Image>();
-        img.color = tint;
         img.raycastTarget = false;
+        if (backgroundSprite != null)
+        {
+            img.sprite = backgroundSprite;
+            img.color = Color.white;
+            img.type = Image.Type.Sliced;
+            img.preserveAspect = false;
+        }
+        else
+        {
+            img.sprite = null;
+            img.color = tint;
+        }
         return rt;
+    }
+
+    private static void ApplyActiveHeaderLayout(RectTransform rt)
+    {
+        if (rt == null)
+            return;
+
+        // Left 80, Right -27, Pos Y -79, Height 28 (stretch X, top-anchored Y).
+        const float left = 80f;
+        const float right = -27f;
+        rt.anchorMin = new Vector2(0f, 1f);
+        rt.anchorMax = new Vector2(1f, 1f);
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition3D = new Vector3((left - right) * 0.5f, -79f, 0f);
+        rt.sizeDelta = new Vector2(-(left + right), 28f);
+    }
+
+    private static void ApplyActiveListScrollLayout(RectTransform scrollRt)
+    {
+        if (scrollRt == null)
+            return;
+
+        // Fill the panel below the header so the viewport (not only content) is tall.
+        const float left = 12f;
+        const float right = 12f;
+        const float bottom = 10f;
+        const float top = 100f; // leave room for ActiveHeader at Pos Y -79
+        scrollRt.anchorMin = Vector2.zero;
+        scrollRt.anchorMax = Vector2.one;
+        scrollRt.pivot = new Vector2(0.5f, 0.5f);
+        scrollRt.offsetMin = new Vector2(left, bottom);
+        scrollRt.offsetMax = new Vector2(-right, -top);
+        scrollRt.sizeDelta = Vector2.zero;
     }
 
     private static TextMeshProUGUI CreateHeader(RectTransform parent, string name, string text)
@@ -433,6 +531,10 @@ public class OrderUI : MonoBehaviour
                 if (snap == null || string.IsNullOrEmpty(snap.ItemId) || snap.Quantity <= 0)
                     continue;
 
+                int remaining = snap.Quantity - snap.DeliveredQuantity;
+                if (remaining <= 0)
+                    continue;
+
                 FoodItemData item = null;
                 if (orderManager != null && orderManager.Menu != null)
                     item = orderManager.Menu.GetItemById(snap.ItemId);
@@ -450,7 +552,7 @@ public class OrderUI : MonoBehaviour
                     orderKeys.Add(snap.ItemId);
                 }
 
-                agg.Quantity += snap.Quantity;
+                agg.Quantity += remaining;
                 if (agg.Icon == null && item != null)
                     agg.Icon = item.Icon;
             }

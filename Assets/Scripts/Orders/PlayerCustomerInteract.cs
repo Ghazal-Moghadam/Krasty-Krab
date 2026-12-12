@@ -5,7 +5,7 @@ using UnityEngine;
 /// - Automatically registers a seated customer's order while SpongeBob stays in range (progress bar).
 /// - Leaving the radius cancels registration progress.
 /// - Only one registration runs at a time.
-/// - E-key delivery remains available for waiting customers.
+/// - Touch "Deliver" panel (and E-key) delivers to waiting customers.
 /// </summary>
 public class PlayerCustomerInteract : MonoBehaviour
 {
@@ -15,9 +15,23 @@ public class PlayerCustomerInteract : MonoBehaviour
     [SerializeField] private OrderManager orderManager;
 
     private CustomerController activeRegistration;
+    private CustomerController activeDelivery;
 
     public float InteractRadius => interactRadius;
     public CustomerController ActiveRegistration => activeRegistration;
+    public CustomerController ActiveDelivery => activeDelivery;
+
+    public static bool IsPlayerBusyWithCustomer(CustomerController customer)
+    {
+        if (customer == null)
+            return false;
+
+        PlayerCustomerInteract interact = FindFirstObjectByType<PlayerCustomerInteract>();
+        if (interact == null)
+            return false;
+
+        return interact.activeRegistration == customer || interact.activeDelivery == customer;
+    }
 
     private void Update()
     {
@@ -25,6 +39,7 @@ public class PlayerCustomerInteract : MonoBehaviour
             orderManager = OrderManager.Instance;
 
         UpdateAutomaticRegistration();
+        UpdateDeliveryTarget();
         UpdateDeliveryKey();
     }
 
@@ -51,12 +66,37 @@ public class PlayerCustomerInteract : MonoBehaviour
             activeRegistration = null;
     }
 
+    private void UpdateDeliveryTarget()
+    {
+        CustomerController nearest = FindNearestWaitingForFood();
+        if (nearest == activeDelivery)
+        {
+            if (activeDelivery != null && StationActionPanel.Instance != null && !StationActionPanel.Instance.IsOpen)
+                StationActionPanel.Instance.ShowDeliver(activeDelivery);
+            return;
+        }
+
+        CustomerController previous = activeDelivery;
+        activeDelivery = nearest;
+        if (activeDelivery == null)
+        {
+            if (previous != null && StationActionPanel.Instance != null)
+                StationActionPanel.Instance.Hide();
+            return;
+        }
+
+        if (StationActionPanel.Instance != null)
+            StationActionPanel.Instance.ShowDeliver(activeDelivery);
+    }
+
     private void UpdateDeliveryKey()
     {
         if (!Input.GetKeyDown(deliverKey) || orderManager == null)
             return;
 
-        CustomerController deliverTarget = FindNearestWaitingForFood();
+        CustomerController deliverTarget = activeDelivery != null
+            ? activeDelivery
+            : FindNearestWaitingForFood();
         if (deliverTarget != null)
             orderManager.TryDeliverToCustomer(deliverTarget);
     }

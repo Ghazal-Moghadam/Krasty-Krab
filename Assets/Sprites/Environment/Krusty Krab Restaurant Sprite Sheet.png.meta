@@ -530,6 +530,72 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 169
+        width: 119
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 130290dc7702cd84c89f1c8eaf89963c
+      internalID: 1419907276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 141
+        width: 141
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16da45ad894e6ce49abe3b45da2a17bb
+      internalID: 322848725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krusty Krab Restaurant Sprite Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 142
+        width: 190
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 065cacc88c6b64446b144aef4e728a21
+      internalID: 1444527426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -555,6 +621,9 @@ TextureImporter:
       Krusty Krab Restaurant Sprite Sheet_13: -2119314085
       Krusty Krab Restaurant Sprite Sheet_14: 516649503
       Krusty Krab Restaurant Sprite Sheet_15: -1914625714
+      Krusty Krab Restaurant Sprite Sheet_16: 1419907276
+      Krusty Krab Restaurant Sprite Sheet_17: 322848725
+      Krusty Krab Restaurant Sprite Sheet_18: 1444527426
       Krusty Krab Restaurant Sprite Sheet_2: 1257303250
       Krusty Krab Restaurant Sprite Sheet_3: -466913842
       Krusty Krab Restaurant Sprite Sheet_4: -920085041

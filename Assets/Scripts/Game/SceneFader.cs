@@ -128,10 +128,25 @@ public class SceneFader : MonoBehaviour
         if (GameSession.Instance != null)
             GameSession.Instance.SetGameplayClockSuspended(true);
 
+        // Request the scene immediately so a stalled frame-driven fade-out cannot
+        // block LoadSceneAsync from ever starting. Load progresses concurrently
+        // with the fade-out on subsequent player-loop frames.
+        AsyncOperation load = SceneManager.LoadSceneAsync(sceneName);
+        if (load == null)
+        {
+            Debug.LogError("SceneFader: LoadSceneAsync failed for '" + sceneName + "'.");
+            pendingSpawnId = null;
+            if (GameSession.Instance != null)
+                GameSession.Instance.SetGameplayClockSuspended(false);
+            SetAlpha(0f);
+            isTransitioning = false;
+            transitionStartedRealtime = -1f;
+            yield break;
+        }
+
         yield return Fade(0f, 1f);
 
-        AsyncOperation load = SceneManager.LoadSceneAsync(sceneName);
-        while (load != null && !load.isDone)
+        while (!load.isDone)
             yield return null;
 
         yield return null;

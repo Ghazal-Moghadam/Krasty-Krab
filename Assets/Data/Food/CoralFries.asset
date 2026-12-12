@@ -15,5 +15,6 @@ MonoBehaviour:
   itemId: coral_fries
   displayName: Coral Fries
   icon: {fileID: 4910739054213483364, guid: e4e2f3be0e6a105448a941935547fd1f, type: 3}
-  price: 1
-  unlockLevel: 3
+  price: 5
+  unlockLevel: 1
+  qualityLinkedIngredients: 04000000

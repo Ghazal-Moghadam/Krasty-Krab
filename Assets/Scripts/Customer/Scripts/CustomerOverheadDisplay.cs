@@ -42,14 +42,16 @@ public class CustomerOverheadDisplay : MonoBehaviour
         // Keep bar above bang even if this display was built with older offsets.
         EnsureMarkerLayout();
 
+        bool patienceDisabled = CustomerController.IsPatienceDisabledForLevel();
         bool showBang = customer.NeedsOrderRegistration && !customer.IsRegisteringOrder;
-        bool showRegistrationPatience = customer.NeedsOrderRegistration;
+        bool showRegistrationPatience = customer.NeedsOrderRegistration && !patienceDisabled;
         bool showRegister = customer.IsRegisteringOrder;
         bool showBubble = customer.HasRegisteredOrder
             && customer.Order != null
             && customer.IsWaitingForFood
             && HasRenderableFoodIcons(customer.Order);
-        bool showFoodPatience = customer.HasRegisteredOrder
+        bool showFoodPatience = !patienceDisabled
+            && customer.HasRegisteredOrder
             && customer.Order != null
             && customer.IsWaitingForFood;
 
@@ -60,7 +62,10 @@ public class CustomerOverheadDisplay : MonoBehaviour
         {
             registrationPatienceBar.SetVisible(showRegistrationPatience);
             if (showRegistrationPatience)
+            {
                 registrationPatienceBar.SetAmount(customer.RegistrationPatienceNormalized);
+                registrationPatienceBar.SetUrgentBlink(customer.IsRegistrationLate);
+            }
         }
 
         if (registerBar != null)
@@ -80,7 +85,10 @@ public class CustomerOverheadDisplay : MonoBehaviour
         {
             patienceBar.SetVisible(showFoodPatience);
             if (showFoodPatience)
+            {
                 patienceBar.SetAmount(customer.PatienceNormalized);
+                patienceBar.SetUrgentBlink(customer.IsOrderLate);
+            }
         }
     }
 

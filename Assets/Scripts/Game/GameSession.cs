@@ -12,9 +12,10 @@ public class GameSession : MonoBehaviour
     [SerializeField] private LevelProgressionData levelProgression;
     [SerializeField] private LevelCatalog levelCatalog;
     [Tooltip("Money granted once when a new game starts. Not reset on scene or level changes.")]
-    [SerializeField] private float startingMoney = 20f;
+    [SerializeField] private float startingMoney = 10f;
 
     private int currentLevel = 1;
+    private int highestUnlockedLevel = 1;
     private float money;
     private int satisfactionScore;
     private int dissatisfiedCount;
@@ -22,14 +23,21 @@ public class GameSession : MonoBehaviour
     private float lastRealtime = -1f;
     private bool suspendGameplayClock;
     private bool newGameInitialized;
+    private float levelRevenueEarned;
+    private float levelMoneySpent;
+    /// <summary>Money at the start of the active level. Used by Retry so bankruptcy can recover.</summary>
+    private float levelStartMoney;
 
     public int CurrentLevel => currentLevel;
+    public int HighestUnlockedLevel => highestUnlockedLevel;
     public LevelProgressionData LevelProgression => levelProgression;
     public LevelCatalog LevelCatalog => levelCatalog;
     public float Money => money;
     public float StartingMoney => startingMoney;
     public int SatisfactionScore => satisfactionScore;
     public int DissatisfiedCount => dissatisfiedCount;
+    public float LevelRevenueEarned => levelRevenueEarned;
+    public float LevelMoneySpent => levelMoneySpent;
     /// <summary>Elapsed unpaused gameplay seconds. Used for patience deadlines.</summary>
     public float GameplayTime => gameplayTime;
 
@@ -43,6 +51,7 @@ public class GameSession : MonoBehaviour
 
         Instance = this;
         currentLevel = Mathf.Max(1, startingLevel);
+        highestUnlockedLevel = Mathf.Max(1, startingLevel);
         if (!newGameInitialized)
         {
             money = startingMoney;
@@ -52,11 +61,18 @@ public class GameSession : MonoBehaviour
         GamePauseController.EnsureExists();
         LevelDirector.EnsureExists();
         AudioSettingsManager.EnsureExists();
+        LocalizationManager.EnsureExists();
+        IngredientQualityService.EnsureExists();
+        PlayerUpgradeService.EnsureExists();
+        GameSaveSystem.LoadIntoCache();
+        if (GameSaveSystem.Current.HasCampaignProgress)
+            GameSaveSystem.ApplyToRuntime();
     }
 
     /// <summary>
     /// Resets economy/satisfaction for an explicit new game only.
     /// Does not run on Restaurant/Kitchen transitions or Continue-to-next-level.
+    /// Keeps save-file history; clears active campaign upgrade purchases.
     /// </summary>
     public void ResetForNewGame()
     {
@@ -66,7 +82,49 @@ public class GameSession : MonoBehaviour
         dissatisfiedCount = 0;
         gameplayTime = 0f;
         lastRealtime = -1f;
+        levelRevenueEarned = 0f;
+        levelMoneySpent = 0f;
         newGameInitialized = true;
+        IngredientQualityService.EnsureExists()?.ResetAll();
+        PlayerUpgradeService.EnsureExists()?.ResetAll();
+        GameSaveSystem.BeginNewCampaignRuntime();
+    }
+
+    public void BeginLevelEconomyTracking()
+    {
+        levelRevenueEarned = 0f;
+        levelMoneySpent = 0f;
+        levelStartMoney = money;
+    }
+
+    /// <summary>
+    /// Restores money to the snapshot taken when the current level began.
+    /// Used by Game Over Retry so a bankrupt ($0) failure does not instantly re-fail.
+    /// Does not reset campaign upgrades, unlocked levels, or satisfaction.
+    /// </summary>
+    public void RestoreMoneyForLevelRestart()
+    {
+        // Prefer the BeginLevel snapshot. If it was never set (0) while a campaign
+        // somehow failed, fall back to startingMoney so Retry cannot soft-lock at $0.
+        float restoreTo = levelStartMoney > 0f ? levelStartMoney : startingMoney;
+        money = Mathf.Max(0f, restoreTo);
+        levelRevenueEarned = 0f;
+        levelMoneySpent = 0f;
+    }
+
+    public void ApplyLoadedSave(int level, float loadedMoney, int satisfaction, int dissatisfied, int highestUnlocked)
+    {
+        currentLevel = Mathf.Max(1, level);
+        money = Mathf.Max(0f, loadedMoney);
+        satisfactionScore = Mathf.Max(0, satisfaction);
+        dissatisfiedCount = Mathf.Max(0, dissatisfied);
+        highestUnlockedLevel = Mathf.Max(1, highestUnlocked);
+        newGameInitialized = true;
+    }
+
+    public void NotifyLevelUnlocked(int levelNumber)
+    {
+        highestUnlockedLevel = Mathf.Max(highestUnlockedLevel, Mathf.Max(1, levelNumber));
     }
 
     private void Update()
@@ -107,6 +165,10 @@ public class GameSession : MonoBehaviour
         if (amount <= 0f)
             return;
         money += amount;
+        levelRevenueEarned += amount;
+        LevelDirector director = LevelDirector.Instance;
+        if (director != null)
+            director.NotifyEconomyChanged();
     }
 
     public bool TrySpendMoney(float amount)
@@ -116,21 +178,35 @@ public class GameSession : MonoBehaviour
         if (money < amount)
             return false;
         money -= amount;
+        levelMoneySpent += amount;
+        LevelDirector director = LevelDirector.Instance;
+        if (director != null)
+            director.NotifyEconomyChanged();
         return true;
     }
 
     public void AddSatisfaction(int amount)
     {
+        LevelDirector director = LevelDirector.Instance;
+        if (director != null && !director.AllowsGameplay)
+            return;
         satisfactionScore += amount;
     }
 
     public void ApplyDissatisfactionPenalty(float moneyPenalty, int scorePenalty)
     {
+        LevelDirector director = LevelDirector.Instance;
+        if (director != null && !director.AllowsGameplay)
+            return;
+
         dissatisfiedCount++;
         if (moneyPenalty > 0f)
             money = Mathf.Max(0f, money - moneyPenalty);
         if (scorePenalty > 0)
             satisfactionScore = Mathf.Max(0, satisfactionScore - scorePenalty);
+
+        if (director != null)
+            director.NotifyEconomyChanged();
     }
 
     public float GetPatienceForCurrentLevel()
@@ -170,8 +246,17 @@ public class GameSession : MonoBehaviour
         return director != null ? director.CurrentDefinition : null;
     }
 
+    /// <summary>
+    /// Spawn/patience/carry settings for the active campaign level.
+    /// Authoritative source: LevelCatalog LevelDefinition (via LevelDirector).
+    /// LevelProgressionData is fallback only when no LevelDefinition is active.
+    /// </summary>
     public LevelSpawnSettings GetSpawnSettings()
     {
+        LevelDefinition definition = TryGetActiveLevelDefinition();
+        if (definition != null)
+            return definition.ToSpawnSettings();
+
         if (levelProgression != null)
             return levelProgression.GetSettings(currentLevel);
 
@@ -181,7 +266,8 @@ public class GameSession : MonoBehaviour
             spawnInterval = 8f,
             maxCustomers = 3,
             patienceSeconds = 120f,
-            registrationPatienceSeconds = 90f
+            registrationPatienceSeconds = 90f,
+            carryCapacity = 10
         };
     }
 

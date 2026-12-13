@@ -548,9 +548,9 @@ TextureImporter:
       name: Costumers2_12
       rect:
         serializedVersion: 2
-        x: 0
+        x: 21
         y: 384
-        width: 93
+        width: 72
         height: 165
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -724,9 +724,9 @@ TextureImporter:
       name: Costumers2_20
       rect:
         serializedVersion: 2
-        x: 909
+        x: 914
         y: 385
-        width: 78
+        width: 73
         height: 163
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -812,9 +812,9 @@ TextureImporter:
       name: Costumers2_24
       rect:
         serializedVersion: 2
-        x: 0
+        x: 17
         y: 192
-        width: 99
+        width: 82
         height: 162
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -1076,10 +1076,10 @@ TextureImporter:
       name: Costumers2_38
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 94
-        height: 178
+        x: 18
+        y: 7
+        width: 76
+        height: 171
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1187,9 +1187,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 577
-        y: 0
-        width: 87
-        height: 180
+        y: 7
+        width: 77
+        height: 173
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1208,10 +1208,10 @@ TextureImporter:
       name: Costumers2_44
       rect:
         serializedVersion: 2
-        x: 673
-        y: 0
-        width: 93
-        height: 191
+        x: 692
+        y: 14
+        width: 74
+        height: 167
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1274,9 +1274,9 @@ TextureImporter:
       name: Costumers2_47
       rect:
         serializedVersion: 2
-        x: 1026
+        x: 1023
         y: 8
-        width: 85
+        width: 88
         height: 163
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -1318,10 +1318,10 @@ TextureImporter:
       name: Costumers2_50
       rect:
         serializedVersion: 2
-        x: 1236
-        y: 0
-        width: 108
-        height: 174
+        x: 1239
+        y: 11
+        width: 86
+        height: 163
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

@@ -1,13 +1,21 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 /// <summary>
-/// Top-level HUD for money, satisfaction, pause, SFX, and retry.
+/// Top-level HUD for money, satisfaction, pause, music, and retry.
 /// Sprite fields are Inspector-assignable — do not hardcode asset references at runtime beyond Apply.
 /// </summary>
 public class GameplayHud : MonoBehaviour
 {
+    private const string MainMenuSceneName = "MainMenu";
+    private const string HudSpriteSheetPath = "Assets/Sprites/Environment/Hud.png";
+    private const string MusicButtonSpriteName = "Hud_16";
+    private const string MoneyIconSpriteName = "Hud_45";
+
     [Header("Labels")]
     [SerializeField] private TextMeshProUGUI moneyText;
     [SerializeField] private TextMeshProUGUI satisfactionText;
@@ -28,6 +36,9 @@ public class GameplayHud : MonoBehaviour
     [SerializeField] private Image moneyTextBackgroundImage;
     [Tooltip("Background sprite for MoneyText (Hud_50).")]
     [SerializeField] private Sprite moneyTextBackgroundSprite;
+    [SerializeField] private Image moneyIconImage;
+    [Tooltip("Currency icon left of MoneyText (Hud_45).")]
+    [SerializeField] private Sprite moneyIconSprite;
 
     [Header("Button Sprites")]
     [Tooltip("PauseButton sprite (Hud_8).")]
@@ -36,20 +47,16 @@ public class GameplayHud : MonoBehaviour
     [SerializeField] private Sprite resumeButtonSprite;
     [Tooltip("RetryButton sprite (Hud_13).")]
     [SerializeField] private Sprite retryButtonSprite;
-    [Tooltip("Music button enabled sprite (Hud_7).")]
+    [Tooltip("Music button enabled sprite (Hud_16).")]
     [SerializeField] private Sprite musicOnSprite;
     [Tooltip("Optional Music Off sprite. Leave empty to reuse Music On with dimmed color.")]
     [SerializeField] private Sprite musicOffSprite;
-    [Tooltip("Sound button enabled sprite (Hud_16).")]
-    [SerializeField] private Sprite soundOnSprite;
-    [Tooltip("Optional Sound Off sprite. Leave empty to reuse Sound On with dimmed color.")]
-    [SerializeField] private Sprite soundOffSprite;
 
     [Header("Buttons")]
     [SerializeField] private Button pauseButton;
     [SerializeField] private Image pauseButtonImage;
-    [SerializeField] private Button soundButton;
-    [SerializeField] private Image soundButtonImage;
+    [SerializeField] private Button musicButton;
+    [SerializeField] private Image musicButtonImage;
     [SerializeField] private Button retryButton;
     [SerializeField] private Image retryButtonImage;
 
@@ -63,11 +70,29 @@ public class GameplayHud : MonoBehaviour
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private AudioSource sfxSource;
 
+    private TextMeshProUGUI pauseTitleLabel;
+    private TextMeshProUGUI soundHeaderLabel;
+    private TextMeshProUGUI resumeLabel;
+    private TextMeshProUGUI pauseRetryLabel;
+    private TextMeshProUGUI musicToggleLabel;
+    private TextMeshProUGUI mainMenuLabel;
+    private Button pauseRetryButton;
+    private Button musicToggleButton;
+    private Button mainMenuButton;
+
     private bool listenersBound;
+    private bool audioHooked;
     private static readonly Color DimmedButtonColor = new Color(1f, 1f, 1f, 0.45f);
+    private static readonly Color PanelColor = new Color(0.07f, 0.22f, 0.34f, 0.96f);
+    private static readonly Color AccentColor = new Color(0.95f, 0.72f, 0.18f, 1f);
+    private static readonly Color SecondaryColor = new Color(0.14f, 0.38f, 0.48f, 1f);
 
     private void Awake()
     {
+        LocalizationManager.EnsureExists();
+        AudioSettingsManager.EnsureExists();
+        KitchenCustomerPatienceHud.EnsureExists();
+        MobileTouchControls.EnsureExists();
         EnsureStatusBar();
         DisableMoneyBackground();
         RemoveSatisfactionBackground();
@@ -76,17 +101,20 @@ public class GameplayHud : MonoBehaviour
         EnsureControlsBuilt();
         EnsureLevelLabel();
         EnsureOnboardingHint();
-        RemoveMusicButton();
+        EnsureMoneyCurrencyIcon();
         IngredientUpgradePanel.EnsureExists(transform);
         ApplyLayout();
         ApplyStaticSprites();
         BindListeners();
+        HookAudioSettings();
+        RefreshEnglishLabels();
         SyncControlVisuals();
     }
 
     private void OnEnable()
     {
         BindListeners();
+        HookAudioSettings();
         DisableMoneyBackground();
         RemoveSatisfactionBackground();
         EnsureCustomerCountLabel();
@@ -94,16 +122,18 @@ public class GameplayHud : MonoBehaviour
         EnsureControlsBuilt();
         EnsureLevelLabel();
         EnsureOnboardingHint();
-        RemoveMusicButton();
+        EnsureMoneyCurrencyIcon();
         IngredientUpgradePanel.EnsureExists(transform);
         ApplyLayout();
         ApplyStaticSprites();
+        RefreshEnglishLabels();
         SyncControlVisuals();
     }
 
     private void OnDestroy()
     {
         UnbindListeners();
+        UnhookAudioSettings();
     }
 
 #if UNITY_EDITOR
@@ -117,12 +147,13 @@ public class GameplayHud : MonoBehaviour
     private void Update()
     {
         GameSession session = GameSession.Instance;
+        LocalizationManager fonts = LocalizationManager.EnsureExists();
         if (session != null)
         {
             if (moneyText != null)
-                moneyText.text = "$" + session.Money.ToString("0.00");
+                fonts.ApplyText(moneyText, "$" + session.Money.ToString("0.00"));
             if (satisfactionText != null)
-                satisfactionText.text = "Happy: " + session.SatisfactionScore;
+                fonts.ApplyText(satisfactionText, "Happy: " + session.SatisfactionScore);
         }
 
         RefreshCustomerCount();
@@ -143,10 +174,12 @@ public class GameplayHud : MonoBehaviour
         if (customerCountText == null)
             return;
 
+        LocalizationManager fonts = LocalizationManager.EnsureExists();
+
         LevelDirector director = LevelDirector.Instance;
         if (director == null || !director.LevelActive || director.TotalCustomersThisLevel <= 0)
         {
-            customerCountText.text = "Customers: -/ -";
+            fonts.ApplyText(customerCountText, "Customers: -/ -");
             return;
         }
 
@@ -154,15 +187,23 @@ public class GameplayHud : MonoBehaviour
         int total = director.TotalCustomersThisLevel;
         int onTheWay = director.RemainingCustomersToSpawn;
         if (onTheWay > 0)
-            customerCountText.text = "Customers: " + arrived + "/" + total + "  (" + onTheWay + " on the way)";
+        {
+            fonts.ApplyText(
+                customerCountText,
+                "Customers: " + arrived + "/" + total + "  (" + onTheWay + " on the way)");
+        }
         else
-            customerCountText.text = "Customers: " + arrived + "/" + total;
+        {
+            fonts.ApplyText(customerCountText, "Customers: " + arrived + "/" + total);
+        }
     }
 
     private void RefreshLevelLabel()
     {
         if (levelLabelText == null)
             return;
+
+        LocalizationManager fonts = LocalizationManager.EnsureExists();
 
         int levelNumber = 0;
         LevelDirector director = LevelDirector.Instance;
@@ -173,11 +214,11 @@ public class GameplayHud : MonoBehaviour
 
         if (levelNumber <= 0)
         {
-            levelLabelText.text = "";
+            fonts.ApplyText(levelLabelText, "");
             return;
         }
 
-        levelLabelText.text = "LEVEL " + levelNumber;
+        fonts.ApplyText(levelLabelText, "LEVEL " + levelNumber);
     }
 
     private void EnsureCustomerCountLabel()
@@ -233,19 +274,6 @@ public class GameplayHud : MonoBehaviour
             if (existing != null)
                 Destroy(existing.gameObject);
         }
-
-        // Clear obsolete serialized reference without touching completion logic.
-    }
-
-    private void RemoveMusicButton()
-    {
-        Transform stripTransform = transform.Find("HudControls");
-        if (stripTransform != null)
-        {
-            Transform music = stripTransform.Find("MusicButton");
-            if (music != null)
-                Destroy(music.gameObject);
-        }
     }
 
     private void EnsureLevelLabel()
@@ -286,7 +314,7 @@ public class GameplayHud : MonoBehaviour
         labelRt.anchorMin = new Vector2(1f, 1f);
         labelRt.anchorMax = new Vector2(1f, 1f);
         labelRt.pivot = new Vector2(0.5f, 0.5f);
-        labelRt.anchoredPosition3D = new Vector3(-490f, -100f, 0f);
+        labelRt.anchoredPosition3D = new Vector3(-470f, -100f, 0f);
         labelRt.sizeDelta = new Vector2(160f, 36f);
     }
 
@@ -317,9 +345,8 @@ public class GameplayHud : MonoBehaviour
         rt.anchorMin = new Vector2(0.5f, 0f);
         rt.anchorMax = new Vector2(0.5f, 0f);
         rt.pivot = new Vector2(0.5f, 0f);
-        // Sit above StationActionPanel (anchored near y=16, height ~144).
-        rt.anchoredPosition3D = new Vector3(0f, 170f, 0f);
-        rt.sizeDelta = new Vector2(720f, 40f);
+        rt.anchoredPosition = new Vector2(0f, 28f);
+        rt.sizeDelta = new Vector2(900f, 48f);
     }
 
     private void RefreshOnboardingHint()
@@ -327,141 +354,216 @@ public class GameplayHud : MonoBehaviour
         if (onboardingHintText == null)
             return;
 
+        LocalizationManager fonts = LocalizationManager.EnsureExists();
+
         LevelDirector director = LevelDirector.Instance;
         if (director == null)
         {
-            onboardingHintText.text = "";
+            fonts.ApplyText(onboardingHintText, "");
             return;
         }
 
-        onboardingHintText.text = director.BuildOnboardingHint();
+        fonts.ApplyText(onboardingHintText, director.BuildOnboardingHint());
     }
 
     private void EnsureStatusBar()
     {
-        if (statusBar == null && moneyText != null)
-        {
-            Transform parent = moneyText.transform.parent;
-            if (parent != null && parent.name == "StatusBar")
-                statusBar = parent as RectTransform;
-        }
-
-        if (statusBar == null)
+        if (statusBar != null)
             return;
 
-        if (statusBarBackgroundImage == null)
-            statusBarBackgroundImage = statusBar.GetComponent<Image>();
-        if (statusBarBackgroundImage == null)
-            statusBarBackgroundImage = statusBar.gameObject.AddComponent<Image>();
+        Transform existing = transform.Find("StatusBar");
+        if (existing == null)
+        {
+            // Prefab may nest StatusBar under SafeArea.
+            RectTransform[] rts = GetComponentsInChildren<RectTransform>(true);
+            for (int i = 0; i < rts.Length; i++)
+            {
+                if (rts[i] != null && rts[i].name == "StatusBar")
+                {
+                    existing = rts[i];
+                    break;
+                }
+            }
+        }
 
+        if (existing != null)
+        {
+            statusBar = existing as RectTransform;
+            statusBarBackgroundImage = existing.GetComponent<Image>();
+            return;
+        }
+
+        GameObject go = new GameObject("StatusBar", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        go.transform.SetParent(transform, false);
+        statusBar = go.GetComponent<RectTransform>();
+        statusBarBackgroundImage = go.GetComponent<Image>();
+        statusBarBackgroundImage.color = new Color(0.05f, 0.12f, 0.18f, 0.85f);
         statusBarBackgroundImage.raycastTarget = false;
-        statusBarBackgroundImage.preserveAspect = false;
-        statusBarBackgroundImage.type = Image.Type.Sliced;
-        statusBarBackgroundImage.color = Color.white;
     }
 
     private void DisableMoneyBackground()
     {
-        if (moneyText == null)
-            return;
-
-        // Keep the TMP label; strip/disable any background visual on or under MoneyText.
-        Image selfImage = moneyText.GetComponent<Image>();
-        if (selfImage != null)
-            selfImage.enabled = false;
-
-        Transform existing = moneyText.transform.Find("TextBackground");
-        if (existing != null)
-        {
-            moneyTextBackgroundImage = existing.GetComponent<Image>();
-            if (moneyTextBackgroundImage != null)
-                moneyTextBackgroundImage.enabled = false;
-            existing.gameObject.SetActive(false);
-        }
-        else if (moneyTextBackgroundImage != null)
-        {
+        if (moneyTextBackgroundImage != null)
             moneyTextBackgroundImage.enabled = false;
-        }
     }
 
     private void RemoveSatisfactionBackground()
     {
-        if (satisfactionText == null)
+        if (statusBar == null)
             return;
-
-        Image selfImage = satisfactionText.GetComponent<Image>();
-        if (selfImage != null)
-            selfImage.enabled = false;
-
-        Transform existing = satisfactionText.transform.Find("TextBackground");
+        Transform existing = statusBar.Find("SatisfactionBackground");
         if (existing != null)
-        {
-            Image img = existing.GetComponent<Image>();
-            if (img != null)
-                img.enabled = false;
-            existing.gameObject.SetActive(false);
-        }
+            Destroy(existing.gameObject);
     }
 
     private void ApplyLayout()
     {
-        if (statusBar != null)
+        if (statusBar == null)
+            return;
+
+        // Fixed StatusBar box: pos (280,-50,0), size 500x200, scale 1.
+        statusBar.localScale = Vector3.one;
+        statusBar.anchorMin = new Vector2(0f, 1f);
+        statusBar.anchorMax = new Vector2(0f, 1f);
+        statusBar.pivot = new Vector2(0f, 1f);
+        statusBar.anchoredPosition3D = new Vector3(30f, -50f, 0f);
+        statusBar.sizeDelta = new Vector2(500f, 200f);
+        statusBarHeight = 200f;
+
+        ApplyMoneyRowLayout();
+        ApplySatisfactionTextLayout();
+    }
+
+    private void ApplyMoneyRowLayout()
+    {
+        if (statusBar == null)
+            return;
+
+        Transform row = statusBar.Find("MoneyRow");
+        if (row == null && moneyText != null)
         {
-            Vector2 size = statusBar.sizeDelta;
-            size.y = statusBarHeight;
-            statusBar.sizeDelta = size;
+            Transform parent = moneyText.transform.parent;
+            if (parent != null && parent.name == "MoneyRow")
+                row = parent;
         }
 
-        // MoneyText: modest shift right (+12) and lower (+10 top inset) vs prior layout.
-        if (moneyText != null)
+        if (row == null)
+            return;
+
+        RectTransform rowRt = row as RectTransform;
+        // Stretch anchors (unchanged): Left/Right/Top/Bottom map to offsetMin/offsetMax.
+        rowRt.anchorMin = Vector2.zero;
+        rowRt.anchorMax = Vector2.one;
+        rowRt.pivot = new Vector2(0.5f, 0.5f);
+        rowRt.anchoredPosition3D = new Vector3(0f, 0f, 0f);
+        // Left=89, Bottom=79, Right=211, Top=85
+        rowRt.offsetMin = new Vector2(89f, 79f);
+        rowRt.offsetMax = new Vector2(-211f, -85f);
+    }
+
+    private void ApplySatisfactionTextLayout()
+    {
+        if (satisfactionText == null)
+            return;
+
+        RectTransform rt = satisfactionText.rectTransform;
+        if (statusBar != null && rt.parent != statusBar)
+            rt.SetParent(statusBar, false);
+
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition3D = new Vector3(0f, 0f, 0f);
+        // Left=173.5, Top=48, Right=126.5, Bottom=-22
+        rt.offsetMin = new Vector2(173.5f, -22f);
+        rt.offsetMax = new Vector2(-126.5f, -48f);
+    }
+
+    private void EnsureMoneyCurrencyIcon()
+    {
+        if (moneyText == null)
+            return;
+
+        if (statusBar == null)
+            EnsureStatusBar();
+        if (statusBar == null)
+            return;
+
+        if (moneyIconSprite == null)
+            moneyIconSprite = LoadHudSprite(MoneyIconSpriteName);
+
+        Transform row = statusBar.Find("MoneyRow");
+        RectTransform rowRt;
+        if (row == null)
         {
-            RectTransform rt = moneyText.rectTransform;
-            rt.anchorMin = Vector2.zero;
-            rt.anchorMax = Vector2.one;
-            rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.offsetMin = new Vector2(65f, -63f);
-            rt.offsetMax = new Vector2(65f, -73f);
-            rt.anchoredPosition3D = new Vector3(rt.anchoredPosition.x, rt.anchoredPosition.y, 0f);
+            GameObject rowGo = new GameObject("MoneyRow", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+            rowGo.transform.SetParent(statusBar, false);
+            rowRt = rowGo.GetComponent<RectTransform>();
+
+            HorizontalLayoutGroup h = rowGo.GetComponent<HorizontalLayoutGroup>();
+            h.spacing = 6f;
+            h.childAlignment = TextAnchor.MiddleLeft;
+            h.childControlWidth = false;
+            h.childControlHeight = false;
+            h.childForceExpandWidth = false;
+            h.childForceExpandHeight = false;
+            h.padding = new RectOffset(0, 0, 0, 0);
+
+            moneyText.rectTransform.SetParent(rowRt, false);
+        }
+        else
+        {
+            rowRt = row as RectTransform;
+            if (moneyText.transform.parent != rowRt)
+                moneyText.rectTransform.SetParent(rowRt, false);
         }
 
-        // SatisfactionText: Left 68, Top 48, Right -21.5, Bottom -22 (stretch).
-        if (satisfactionText != null)
+        ApplyMoneyRowLayout();
+
+        RectTransform moneyRt = moneyText.rectTransform;
+        // Point anchors so sizeDelta is true Width×Height (200×36).
+        moneyRt.anchorMin = new Vector2(0f, 0.5f);
+        moneyRt.anchorMax = new Vector2(0f, 0.5f);
+        moneyRt.pivot = new Vector2(0f, 0.5f);
+        moneyRt.anchoredPosition = Vector2.zero;
+        moneyRt.sizeDelta = new Vector2(200f, 36f);
+
+        if (moneyIconImage == null)
         {
-            RectTransform rt = satisfactionText.rectTransform;
-            rt.anchorMin = Vector2.zero;
-            rt.anchorMax = Vector2.one;
-            rt.pivot = new Vector2(0.5f, 0.5f);
-            const float left = 68f;
-            const float right = -21.5f;
-            const float top = 48f;
-            const float bottom = -22f;
-            rt.offsetMin = new Vector2(left, bottom);
-            rt.offsetMax = new Vector2(-right, -top);
-            rt.anchoredPosition3D = new Vector3(rt.anchoredPosition.x, rt.anchoredPosition.y, 0f);
+            Transform existingIcon = rowRt.Find("MoneyIcon");
+            if (existingIcon != null)
+                moneyIconImage = existingIcon.GetComponent<Image>();
         }
 
-        ApplyCustomerCountLayout();
-
-        Transform stripTransform = transform.Find("HudControls");
-        if (stripTransform != null)
+        if (moneyIconImage == null)
         {
-            RectTransform stripRt = stripTransform as RectTransform;
-            stripRt.anchorMin = new Vector2(1f, 1f);
-            stripRt.anchorMax = new Vector2(1f, 1f);
-            stripRt.pivot = new Vector2(1f, 1f);
-            stripRt.anchoredPosition3D = new Vector3(-154f, -24f, 0f);
-            stripRt.sizeDelta = new Vector2(200f, 64f);
+            GameObject iconGo = new GameObject("MoneyIcon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+            iconGo.transform.SetParent(rowRt, false);
+            iconGo.transform.SetSiblingIndex(0);
+            LayoutElement le = iconGo.GetComponent<LayoutElement>();
+            le.preferredWidth = 32f;
+            le.preferredHeight = 32f;
+            moneyIconImage = iconGo.GetComponent<Image>();
+            moneyIconImage.preserveAspect = true;
+            moneyIconImage.raycastTarget = false;
+        }
+        else
+        {
+            moneyIconImage.transform.SetSiblingIndex(0);
         }
 
-        ApplyLevelLabelLayout();
+        if (moneyIconSprite != null)
+        {
+            moneyIconImage.sprite = moneyIconSprite;
+            moneyIconImage.color = Color.white;
+            moneyIconImage.enabled = true;
+        }
+
+        ApplySatisfactionTextLayout();
     }
 
     private void EnsureControlsBuilt()
     {
-        RectTransform parent = transform as RectTransform;
-        if (parent == null)
-            return;
-
         Transform stripTransform = transform.Find("HudControls");
         GameObject strip;
         if (stripTransform != null)
@@ -470,13 +572,18 @@ public class GameplayHud : MonoBehaviour
         {
             strip = new GameObject("HudControls", typeof(RectTransform), typeof(HorizontalLayoutGroup));
             strip.transform.SetParent(transform, false);
-            RectTransform stripRt = strip.GetComponent<RectTransform>();
-            stripRt.anchorMin = new Vector2(1f, 1f);
-            stripRt.anchorMax = new Vector2(1f, 1f);
-            stripRt.pivot = new Vector2(1f, 1f);
-            stripRt.anchoredPosition3D = new Vector3(-154f, -24f, 0f);
-            stripRt.sizeDelta = new Vector2(280f, 64f);
-            HorizontalLayoutGroup layout = strip.GetComponent<HorizontalLayoutGroup>();
+        }
+
+        RectTransform stripRt = strip.GetComponent<RectTransform>();
+        stripRt.anchorMin = new Vector2(1f, 1f);
+        stripRt.anchorMax = new Vector2(1f, 1f);
+        stripRt.pivot = new Vector2(1f, 1f);
+        stripRt.anchoredPosition = new Vector2(-74f, -74f);
+        stripRt.sizeDelta = new Vector2(280f, 64f);
+
+        HorizontalLayoutGroup layout = strip.GetComponent<HorizontalLayoutGroup>();
+        if (layout != null)
+        {
             layout.spacing = 8f;
             layout.childAlignment = TextAnchor.MiddleRight;
             layout.childControlWidth = false;
@@ -487,65 +594,233 @@ public class GameplayHud : MonoBehaviour
 
         if (pauseButton == null)
             CreateControlButton(strip.transform, "PauseButton", out pauseButton, out pauseButtonImage);
-        if (soundButton == null)
-            CreateControlButton(strip.transform, "SoundButton", out soundButton, out soundButtonImage);
+        if (musicButton == null)
+            CreateControlButton(strip.transform, "MusicButton", out musicButton, out musicButtonImage);
         if (retryButton == null)
             CreateControlButton(strip.transform, "RetryButton", out retryButton, out retryButtonImage);
 
+        // Remove legacy SoundButton / AnimToggle from HUD strip (not used on Pause Menu either).
+        Transform legacySound = strip.transform.Find("SoundButton");
+        if (legacySound != null)
+            DestroyImmediate(legacySound.gameObject);
+        Transform legacyAnimHud = strip.transform.Find("AnimToggleButton");
+        if (legacyAnimHud != null)
+            DestroyImmediate(legacyAnimHud.gameObject);
+
         if (pauseButtonImage == null && pauseButton != null)
             pauseButtonImage = pauseButton.GetComponent<Image>();
-        if (soundButtonImage == null && soundButton != null)
-            soundButtonImage = soundButton.GetComponent<Image>();
+        if (musicButtonImage == null && musicButton != null)
+            musicButtonImage = musicButton.GetComponent<Image>();
         if (retryButtonImage == null && retryButton != null)
             retryButtonImage = retryButton.GetComponent<Image>();
 
-        RemoveMusicButton();
+        EnsurePausePanel();
+    }
 
-        if (pausePanel == null)
+    private void EnsurePausePanel()
+    {
+        if (pausePanel != null && pausePanel.transform.Find("PauseCard") != null)
         {
-            pausePanel = new GameObject("PausePanel", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-            pausePanel.transform.SetParent(transform, false);
-            RectTransform panelRt = pausePanel.GetComponent<RectTransform>();
-            panelRt.anchorMin = Vector2.zero;
-            panelRt.anchorMax = Vector2.one;
-            panelRt.offsetMin = Vector2.zero;
-            panelRt.offsetMax = Vector2.zero;
-            pausePanelImage = pausePanel.GetComponent<Image>();
-            pausePanelImage.color = new Color(0f, 0f, 0f, 0.55f);
-            pausePanelImage.raycastTarget = true;
-
-            GameObject resumeGo = new GameObject("ResumeButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
-            resumeGo.transform.SetParent(pausePanel.transform, false);
-            RectTransform resumeRt = resumeGo.GetComponent<RectTransform>();
-            resumeRt.anchorMin = new Vector2(0.5f, 0.5f);
-            resumeRt.anchorMax = new Vector2(0.5f, 0.5f);
-            resumeRt.sizeDelta = new Vector2(220f, 90f);
-            resumeButtonImage = resumeGo.GetComponent<Image>();
-            resumeButtonImage.color = Color.white;
-            resumeButtonImage.preserveAspect = true;
-            resumeButton = resumeGo.GetComponent<Button>();
-            resumeButton.targetGraphic = resumeButtonImage;
-
-            GameObject labelGo = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
-            labelGo.transform.SetParent(resumeGo.transform, false);
-            TextMeshProUGUI label = labelGo.GetComponent<TextMeshProUGUI>();
-            label.text = "Resume";
-            label.fontSize = 28f;
-            label.alignment = TextAlignmentOptions.Center;
-            label.color = Color.white;
-            RectTransform labelRt = labelGo.GetComponent<RectTransform>();
-            labelRt.anchorMin = Vector2.zero;
-            labelRt.anchorMax = Vector2.one;
-            labelRt.offsetMin = Vector2.zero;
-            labelRt.offsetMax = Vector2.zero;
-
-            pausePanel.SetActive(false);
+            CachePauseRefs();
+            return;
         }
 
-        if (resumeButtonImage == null && resumeButton != null)
-            resumeButtonImage = resumeButton.GetComponent<Image>();
-        if (pausePanelImage == null && pausePanel != null)
+        // Remove stale/simple pause panels (Destroy is deferred — clear all names immediately).
+        if (pausePanel != null)
+        {
+            DestroyImmediate(pausePanel);
+            pausePanel = null;
+        }
+
+        for (int i = transform.childCount - 1; i >= 0; i--)
+        {
+            Transform child = transform.GetChild(i);
+            if (child != null && child.name == "PausePanel")
+                DestroyImmediate(child.gameObject);
+        }
+
+        pausePanel = new GameObject("PausePanel", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        pausePanel.transform.SetParent(transform, false);
+        RectTransform panelRt = pausePanel.GetComponent<RectTransform>();
+        panelRt.anchorMin = Vector2.zero;
+        panelRt.anchorMax = Vector2.one;
+        panelRt.offsetMin = Vector2.zero;
+        panelRt.offsetMax = Vector2.zero;
+        pausePanelImage = pausePanel.GetComponent<Image>();
+        pausePanelImage.color = new Color(0.01f, 0.05f, 0.1f, 0.72f);
+        pausePanelImage.raycastTarget = true;
+
+        GameObject card = new GameObject("PauseCard", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
+        card.transform.SetParent(pausePanel.transform, false);
+        RectTransform cardRt = card.GetComponent<RectTransform>();
+        cardRt.anchorMin = new Vector2(0.5f, 0.5f);
+        cardRt.anchorMax = new Vector2(0.5f, 0.5f);
+        cardRt.pivot = new Vector2(0.5f, 0.5f);
+        cardRt.anchoredPosition = Vector2.zero;
+        cardRt.sizeDelta = new Vector2(420f, 520f);
+        Image cardImage = card.GetComponent<Image>();
+        cardImage.color = PanelColor;
+        cardImage.raycastTarget = true;
+
+        VerticalLayoutGroup vlg = card.GetComponent<VerticalLayoutGroup>();
+        vlg.padding = new RectOffset(28, 28, 28, 28);
+        vlg.spacing = 12f;
+        vlg.childAlignment = TextAnchor.UpperCenter;
+        vlg.childControlWidth = true;
+        vlg.childControlHeight = true;
+        vlg.childForceExpandWidth = true;
+        vlg.childForceExpandHeight = false;
+
+        ContentSizeFitter fitter = card.GetComponent<ContentSizeFitter>();
+        fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        pauseTitleLabel = CreatePauseLabel(card.transform, "Title", 34f, FontStyles.Bold, AccentColor);
+        resumeButton = CreatePauseButton(card.transform, "ResumeButton", AccentColor, out resumeButtonImage, out resumeLabel);
+        pauseRetryButton = CreatePauseButton(card.transform, "PauseRetryButton", SecondaryColor, out _, out pauseRetryLabel);
+
+        soundHeaderLabel = CreatePauseLabel(card.transform, "SoundHeader", 18f, FontStyles.Bold, new Color(0.75f, 0.9f, 0.95f, 1f));
+        musicToggleButton = CreatePauseButton(card.transform, "MusicToggleButton", SecondaryColor, out _, out musicToggleLabel);
+        mainMenuButton = CreatePauseButton(card.transform, "MainMenuButton", new Color(0.45f, 0.18f, 0.16f, 1f), out _, out mainMenuLabel);
+
+        pausePanel.SetActive(false);
+        CachePauseRefs();
+        RemoveLanguageControls();
+        RemoveAnimToggleControls();
+    }
+
+    private void CachePauseRefs()
+    {
+        if (pausePanel == null)
+            return;
+
+        Transform card = pausePanel.transform.Find("PauseCard");
+        if (card == null)
+            return;
+
+        if (pauseTitleLabel == null)
+        {
+            Transform t = card.Find("Title");
+            if (t != null) pauseTitleLabel = t.GetComponent<TextMeshProUGUI>();
+        }
+        if (resumeButton == null)
+        {
+            Transform t = card.Find("ResumeButton");
+            if (t != null)
+            {
+                resumeButton = t.GetComponent<Button>();
+                resumeButtonImage = t.GetComponent<Image>();
+                Transform label = t.Find("Label");
+                if (label != null) resumeLabel = label.GetComponent<TextMeshProUGUI>();
+            }
+        }
+        if (pauseRetryButton == null)
+        {
+            Transform t = card.Find("PauseRetryButton");
+            if (t != null)
+            {
+                pauseRetryButton = t.GetComponent<Button>();
+                Transform label = t.Find("Label");
+                if (label != null) pauseRetryLabel = label.GetComponent<TextMeshProUGUI>();
+            }
+        }
+        if (musicToggleButton == null)
+        {
+            Transform t = card.Find("MusicToggleButton");
+            if (t != null)
+            {
+                musicToggleButton = t.GetComponent<Button>();
+                Transform label = t.Find("Label");
+                if (label != null) musicToggleLabel = label.GetComponent<TextMeshProUGUI>();
+            }
+        }
+        if (mainMenuButton == null)
+        {
+            Transform t = card.Find("MainMenuButton");
+            if (t != null)
+            {
+                mainMenuButton = t.GetComponent<Button>();
+                Transform label = t.Find("Label");
+                if (label != null) mainMenuLabel = label.GetComponent<TextMeshProUGUI>();
+            }
+        }
+        if (pausePanelImage == null)
             pausePanelImage = pausePanel.GetComponent<Image>();
+
+        RemoveLanguageControls();
+        RemoveAnimToggleControls();
+    }
+
+    private void RemoveLanguageControls()
+    {
+        if (pausePanel == null)
+            return;
+
+        Transform card = pausePanel.transform.Find("PauseCard");
+        if (card == null)
+            return;
+
+        Transform lang = card.Find("LanguageButton");
+        if (lang != null)
+            Destroy(lang.gameObject);
+    }
+
+    private void RemoveAnimToggleControls()
+    {
+        if (pausePanel == null)
+            return;
+
+        Transform card = pausePanel.transform.Find("PauseCard");
+        if (card == null)
+            return;
+
+        Transform anim = card.Find("AnimToggleButton");
+        if (anim != null)
+            Destroy(anim.gameObject);
+    }
+
+    private static TextMeshProUGUI CreatePauseLabel(Transform parent, string name, float size, FontStyles style, Color color)
+    {
+        GameObject go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI), typeof(LayoutElement));
+        go.transform.SetParent(parent, false);
+        LayoutElement le = go.GetComponent<LayoutElement>();
+        le.preferredHeight = size + 12f;
+        TextMeshProUGUI tmp = go.GetComponent<TextMeshProUGUI>();
+        tmp.fontSize = size;
+        tmp.fontStyle = style;
+        tmp.alignment = TextAlignmentOptions.Center;
+        tmp.color = color;
+        tmp.raycastTarget = false;
+        tmp.text = name;
+        return tmp;
+    }
+
+    private static Button CreatePauseButton(Transform parent, string name, Color color, out Image image, out TextMeshProUGUI label)
+    {
+        GameObject go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(LayoutElement));
+        go.transform.SetParent(parent, false);
+        LayoutElement le = go.GetComponent<LayoutElement>();
+        le.preferredHeight = 52f;
+        image = go.GetComponent<Image>();
+        image.color = color;
+        image.raycastTarget = true;
+        Button button = go.GetComponent<Button>();
+        button.targetGraphic = image;
+
+        GameObject labelGo = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        labelGo.transform.SetParent(go.transform, false);
+        RectTransform labelRt = labelGo.GetComponent<RectTransform>();
+        labelRt.anchorMin = Vector2.zero;
+        labelRt.anchorMax = Vector2.one;
+        labelRt.offsetMin = new Vector2(8f, 4f);
+        labelRt.offsetMax = new Vector2(-8f, -4f);
+        label = labelGo.GetComponent<TextMeshProUGUI>();
+        label.fontSize = 22f;
+        label.alignment = TextAlignmentOptions.Center;
+        label.color = Color.white;
+        label.raycastTarget = false;
+        label.text = name;
+        return button;
     }
 
     private static void CreateControlButton(Transform parent, string name, out Button button, out Image image)
@@ -588,14 +863,18 @@ public class GameplayHud : MonoBehaviour
             pauseButton.onClick.AddListener(OnPauseClicked);
         if (resumeButton != null)
             resumeButton.onClick.AddListener(OnResumeClicked);
-        if (soundButton != null)
-            soundButton.onClick.AddListener(OnSoundClicked);
+        if (musicButton != null)
+            musicButton.onClick.AddListener(OnMusicClicked);
         if (retryButton != null)
             retryButton.onClick.AddListener(OnRetryClicked);
+        if (pauseRetryButton != null)
+            pauseRetryButton.onClick.AddListener(OnRetryClicked);
+        if (musicToggleButton != null)
+            musicToggleButton.onClick.AddListener(OnMusicClicked);
+        if (mainMenuButton != null)
+            mainMenuButton.onClick.AddListener(OnMainMenuClicked);
 
         AudioSettingsManager audio = AudioSettingsManager.EnsureExists();
-        if (musicSource != null)
-            audio.SetMusicSource(musicSource);
         if (sfxSource != null)
             audio.SetSfxSource(sfxSource);
 
@@ -610,18 +889,80 @@ public class GameplayHud : MonoBehaviour
             pauseButton.onClick.RemoveListener(OnPauseClicked);
         if (resumeButton != null)
             resumeButton.onClick.RemoveListener(OnResumeClicked);
-        if (soundButton != null)
-            soundButton.onClick.RemoveListener(OnSoundClicked);
+        if (musicButton != null)
+            musicButton.onClick.RemoveListener(OnMusicClicked);
         if (retryButton != null)
             retryButton.onClick.RemoveListener(OnRetryClicked);
+        if (pauseRetryButton != null)
+            pauseRetryButton.onClick.RemoveListener(OnRetryClicked);
+        if (musicToggleButton != null)
+            musicToggleButton.onClick.RemoveListener(OnMusicClicked);
+        if (mainMenuButton != null)
+            mainMenuButton.onClick.RemoveListener(OnMainMenuClicked);
         listenersBound = false;
+    }
+
+    private void HookAudioSettings()
+    {
+        if (audioHooked)
+            return;
+        AudioSettingsManager.EnsureExists().SettingsChanged += HandleAudioSettingsChanged;
+        audioHooked = true;
+    }
+
+    private void UnhookAudioSettings()
+    {
+        if (!audioHooked)
+            return;
+        if (AudioSettingsManager.Instance != null)
+            AudioSettingsManager.Instance.SettingsChanged -= HandleAudioSettingsChanged;
+        audioHooked = false;
+    }
+
+    private void HandleAudioSettingsChanged()
+    {
+        SyncControlVisuals();
+    }
+
+    private void RefreshEnglishLabels()
+    {
+        LocalizationManager fonts = LocalizationManager.EnsureExists();
+        if (pauseTitleLabel != null)
+            fonts.ApplyText(pauseTitleLabel, "Pause");
+        if (soundHeaderLabel != null)
+            fonts.ApplyText(soundHeaderLabel, "Sound");
+        if (resumeLabel != null)
+            fonts.ApplyText(resumeLabel, "Resume");
+        if (pauseRetryLabel != null)
+            fonts.ApplyText(pauseRetryLabel, "Retry");
+        if (mainMenuLabel != null)
+            fonts.ApplyText(mainMenuLabel, "Main Menu");
+        RefreshSoundToggleLabels();
+        RemoveLanguageControls();
+        RemoveAnimToggleControls();
+    }
+
+    private void RefreshSoundToggleLabels()
+    {
+        LocalizationManager fonts = LocalizationManager.EnsureExists();
+        AudioSettingsManager audio = AudioSettingsManager.EnsureExists();
+        if (musicToggleLabel != null)
+        {
+            string state = audio.MusicEnabled ? "ON" : "OFF";
+            fonts.ApplyText(musicToggleLabel, "Music: " + state);
+        }
     }
 
     private void OnPauseClicked()
     {
+        GameOverUI gameOver = GameOverUI.Instance;
+        if (gameOver != null && gameOver.IsVisible)
+            return;
+
         GamePauseController.EnsureExists().Pause();
         if (pausePanel != null)
             pausePanel.SetActive(true);
+        RefreshEnglishLabels();
         SyncControlVisuals();
     }
 
@@ -633,9 +974,9 @@ public class GameplayHud : MonoBehaviour
         SyncControlVisuals();
     }
 
-    private void OnSoundClicked()
+    private void OnMusicClicked()
     {
-        AudioSettingsManager.EnsureExists().ToggleSfx();
+        AudioSettingsManager.EnsureExists().ToggleMusic();
         SyncControlVisuals();
     }
 
@@ -644,16 +985,47 @@ public class GameplayHud : MonoBehaviour
         if (pausePanel != null)
             pausePanel.SetActive(false);
         GamePauseController.EnsureExists().Resume();
-        LevelDirector.EnsureExists().StartNewGame();
+        LevelDirector.EnsureExists().RestartCurrentLevel();
         SyncControlVisuals();
+    }
+
+    private void OnMainMenuClicked()
+    {
+        if (pausePanel != null)
+            pausePanel.SetActive(false);
+
+        // Restore gameplay time before the fade so Time.timeScale is never stuck at 0.
+        GamePauseController.EnsureExists().Resume();
+        CampaignEntry.ClearPendingStartNewGame();
+
+        // Drop persistent gameplay HUD so it cannot overlay MainMenu.
+        HudPersistence.TearDownForMainMenu();
+
+        // Clear any stuck fader state, then return home without starting a campaign.
+        SceneFader fader = SceneFader.EnsureExists();
+        if (fader.IsTransitioning)
+            fader.CancelTransition();
+        fader.FadeToScene(MainMenuSceneName, null);
     }
 
     private void ApplyStaticSprites()
     {
+        if (musicOnSprite == null || musicOnSprite.name != MusicButtonSpriteName)
+        {
+            Sprite hud16 = LoadHudSprite(MusicButtonSpriteName);
+            if (hud16 != null)
+                musicOnSprite = hud16;
+        }
+
+        if (moneyIconSprite == null || moneyIconSprite.name != MoneyIconSpriteName)
+        {
+            Sprite hud45 = LoadHudSprite(MoneyIconSpriteName);
+            if (hud45 != null)
+                moneyIconSprite = hud45;
+        }
+
         if (statusBarBackgroundImage != null && statusBarBackgroundSprite != null)
             statusBarBackgroundImage.sprite = statusBarBackgroundSprite;
-
-        // Money background intentionally disabled — do not re-enable sprites here.
 
         if (pauseButtonImage != null && pauseButtonSprite != null)
             pauseButtonImage.sprite = pauseButtonSprite;
@@ -663,6 +1035,15 @@ public class GameplayHud : MonoBehaviour
 
         if (retryButtonImage != null && retryButtonSprite != null)
             retryButtonImage.sprite = retryButtonSprite;
+
+        if (musicButtonImage != null && musicOnSprite != null)
+            musicButtonImage.sprite = musicOnSprite;
+
+        if (moneyIconImage != null && moneyIconSprite != null)
+        {
+            moneyIconImage.sprite = moneyIconSprite;
+            moneyIconImage.enabled = true;
+        }
     }
 
     private void SyncControlVisuals()
@@ -678,8 +1059,37 @@ public class GameplayHud : MonoBehaviour
         if (retryButtonImage != null && retryButtonSprite != null)
             retryButtonImage.sprite = retryButtonSprite;
 
-        ApplyToggleVisual(soundButtonImage, audio.SfxEnabled, soundOnSprite, soundOffSprite);
+        ApplyToggleVisual(musicButtonImage, audio.MusicEnabled, musicOnSprite, musicOffSprite);
+        RefreshSoundToggleLabels();
         ApplyLevelLabelLayout();
+        ApplyLayout();
+    }
+
+    private static Sprite LoadHudSprite(string spriteName)
+    {
+        if (string.IsNullOrEmpty(spriteName))
+            return null;
+
+#if UNITY_EDITOR
+        Object[] assets = AssetDatabase.LoadAllAssetsAtPath(HudSpriteSheetPath);
+        if (assets != null)
+        {
+            for (int i = 0; i < assets.Length; i++)
+            {
+                Sprite sprite = assets[i] as Sprite;
+                if (sprite != null && sprite.name == spriteName)
+                    return sprite;
+            }
+        }
+#endif
+        Sprite[] loaded = Resources.FindObjectsOfTypeAll<Sprite>();
+        for (int i = 0; i < loaded.Length; i++)
+        {
+            if (loaded[i] != null && loaded[i].name == spriteName)
+                return loaded[i];
+        }
+
+        return null;
     }
 
     private static void ApplyToggleVisual(Image image, bool enabled, Sprite onSprite, Sprite offSprite)

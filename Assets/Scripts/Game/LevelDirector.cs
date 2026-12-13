@@ -22,13 +22,19 @@ public class LevelDirector : MonoBehaviour
     private int sodasDeliveredThisLevel;
     private int friesDeliveredThisLevel;
     private bool levelCompleteShown;
+    private bool levelFailedShown;
     private bool levelActive;
     private bool applyingPendingStart;
+    private bool pendingRestartAfterRestaurantLoad;
+    private int pendingRestartLevelNumber = 1;
     private readonly Queue<List<OrderLine>> plannedOrders = new Queue<List<OrderLine>>();
     private int levelStartSatisfaction;
 
     public LevelDefinition CurrentDefinition => currentDefinition;
     public bool LevelActive => levelActive;
+    /// <summary>True while the level accepts spawns, orders, payments, and scoring.</summary>
+    public bool AllowsGameplay => levelActive && !levelCompleteShown && !levelFailedShown;
+    public bool LevelFailed => levelFailedShown;
     public int CustomersSpawnedThisLevel => customersSpawnedThisLevel;
     public int CustomersPaidThisLevel => customersPaidThisLevel;
     public int CustomersLeftThisLevel => customersLeftThisLevel;
@@ -130,7 +136,11 @@ public class LevelDirector : MonoBehaviour
         if (!scene.IsValid() || scene.name != CustomerManager.RestaurantSceneName)
             return;
 
-        TryApplyPendingStartNewGame();
+        if (TryApplyPendingRestart())
+            return;
+
+        if (!TryApplyPendingStartNewGame())
+            TryApplyPendingContinueSave();
     }
 
     private void Start()
@@ -139,6 +149,8 @@ public class LevelDirector : MonoBehaviour
 
         // Pending Main Menu request wins over levelActive — do not silently skip it.
         if (TryApplyPendingStartNewGame())
+            return;
+        if (TryApplyPendingContinueSave())
             return;
 
         if (levelActive)
@@ -179,9 +191,55 @@ public class LevelDirector : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// Continues a saved campaign without resetting upgrades/money.
+    /// </summary>
+    public bool TryApplyPendingContinueSave()
+    {
+        if (applyingPendingStart)
+            return false;
+        if (!CampaignEntry.PendingContinueSave)
+            return false;
+
+        Scene active = SceneManager.GetActiveScene();
+        if (!active.IsValid() || active.name != CustomerManager.RestaurantSceneName)
+            return false;
+
+        if (!CampaignEntry.ConsumePendingContinueSave())
+            return false;
+
+        applyingPendingStart = true;
+        try
+        {
+            GameSaveSystem.LoadIntoCache();
+            GameSaveSystem.ApplyToRuntime();
+            InventoryStock.EnsureExists().ResetToStartingStock();
+            DirtyTableTracker.EnsureExists().ClearAll();
+            DirtyPlateTracker.EnsureExists().ClearAll();
+            CustomerManager.EnsureExists().ClearAllForNewGame();
+            CustomerSpawner spawnerForClear = FindFirstObjectByType<CustomerSpawner>();
+            if (spawnerForClear != null)
+                spawnerForClear.ClearAllSeatReservations();
+            OrderManager orders = OrderManager.Instance;
+            if (orders != null)
+                orders.ClearAllForNewGame();
+            int level = Mathf.Max(1, GameSession.EnsureExists().CurrentLevel);
+            BeginLevel(level);
+        }
+        finally
+        {
+            applyingPendingStart = false;
+        }
+
+        return true;
+    }
+
     private void Update()
     {
-        if (!levelActive || levelCompleteShown || currentDefinition == null)
+        if (!levelActive || levelCompleteShown || levelFailedShown || currentDefinition == null)
+            return;
+
+        if (TryFailLevelFromRuntimeState())
             return;
 
         if (IsLevelCompleteNow())
@@ -201,11 +259,26 @@ public class LevelDirector : MonoBehaviour
         sodasDeliveredThisLevel = 0;
         friesDeliveredThisLevel = 0;
         levelCompleteShown = false;
+        levelFailedShown = false;
         levelActive = true;
         levelStartSatisfaction = session.SatisfactionScore;
+        session.BeginLevelEconomyTracking();
         plannedOrders.Clear();
         BuildOrderPlan();
         OctopusAssistant.SyncForLevel(currentDefinition);
+
+        LevelCompleteUI completeUi = LevelCompleteUI.Instance;
+        if (completeUi != null)
+            completeUi.Hide();
+        GameOverUI gameOverUi = GameOverUI.Instance;
+        if (gameOverUi != null)
+            gameOverUi.Hide();
+
+        // Reset Patrick once-per-level allowance before any new spawns for this level.
+        // Does not create a spawner; Kitchen↔Restaurant restores do not call BeginLevel.
+        CustomerSpawner spawner = FindFirstObjectByType<CustomerSpawner>();
+        if (spawner != null)
+            spawner.ResetSkinSelectionForNewLevel();
     }
 
     public void StartNewGame()
@@ -217,14 +290,109 @@ public class LevelDirector : MonoBehaviour
         DirtyTableTracker.EnsureExists().ClearAll();
         DirtyPlateTracker.EnsureExists().ClearAll();
         CustomerManager.EnsureExists().ClearAllForNewGame();
+        CustomerSpawner spawnerForClear = FindFirstObjectByType<CustomerSpawner>();
+        if (spawnerForClear != null)
+            spawnerForClear.ClearAllSeatReservations();
         OrderManager orders = OrderManager.Instance;
         if (orders != null)
             orders.ClearAllForNewGame();
         BeginLevel(1);
     }
 
+    /// <summary>
+    /// Restart the active campaign level without resetting campaign progress or jumping to Level 1.
+    /// Restores money to the level-start snapshot so bankruptcy Retry does not instantly re-fail.
+    /// If the player is in Kitchen, returns to Restaurant first, then begins the same level.
+    /// </summary>
+    public void RestartCurrentLevel()
+    {
+        GameSession session = GameSession.EnsureExists();
+        int level = Mathf.Max(1, session.CurrentLevel);
+
+        LevelCompleteUI completeUi = LevelCompleteUI.Instance;
+        if (completeUi != null)
+            completeUi.Hide();
+        GameOverUI gameOverUi = GameOverUI.Instance;
+        if (gameOverUi != null)
+            gameOverUi.Hide();
+
+        // Critical: bankrupt failures leave Money at $0. Without this restore,
+        // BeginLevel → Update → TryFailLevelFromRuntimeState instantly shows Game Over again.
+        session.RestoreMoneyForLevelRestart();
+
+        ClearTransientGameplayState();
+
+        Scene active = SceneManager.GetActiveScene();
+        if (!active.IsValid() || active.name != CustomerManager.RestaurantSceneName)
+        {
+            pendingRestartAfterRestaurantLoad = true;
+            pendingRestartLevelNumber = level;
+            SceneFader.EnsureExists().FadeToScene(CustomerManager.RestaurantSceneName, null);
+            return;
+        }
+
+        ApplyRestartInRestaurant(level);
+    }
+
+    private bool TryApplyPendingRestart()
+    {
+        if (!pendingRestartAfterRestaurantLoad)
+            return false;
+
+        pendingRestartAfterRestaurantLoad = false;
+        ApplyRestartInRestaurant(Mathf.Max(1, pendingRestartLevelNumber));
+        return true;
+    }
+
+    private void ApplyRestartInRestaurant(int level)
+    {
+        ClearTransientGameplayState();
+        BeginLevel(level);
+    }
+
+    /// <summary>
+    /// Clears customers, orders, dirty tables/plates, kitchen processes, carry, and seats.
+    /// Safe to call from Restaurant or Kitchen (spawner may be missing in Kitchen).
+    /// </summary>
+    private void ClearTransientGameplayState()
+    {
+        InventoryStock stock = InventoryStock.EnsureExists();
+        stock.ResetToStartingStock();
+        if (stock.Carry != null)
+            stock.Carry.Clear();
+
+        DirtyTableTracker.EnsureExists().ClearAll();
+        DirtyPlateTracker.EnsureExists().ClearAll();
+        CustomerManager.EnsureExists().ClearAllForNewGame();
+        KitchenProcessPersistence.EnsureExists().ClearAll();
+
+        ProcessStation[] stations = FindObjectsByType<ProcessStation>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        for (int i = 0; i < stations.Length; i++)
+        {
+            if (stations[i] != null)
+                stations[i].ForceClearForLevelRestart();
+        }
+
+        CustomerController[] leftovers = FindObjectsByType<CustomerController>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        for (int i = 0; i < leftovers.Length; i++)
+        {
+            if (leftovers[i] != null)
+                Destroy(leftovers[i].gameObject);
+        }
+
+        CustomerSpawner spawnerForClear = FindFirstObjectByType<CustomerSpawner>();
+        if (spawnerForClear != null)
+            spawnerForClear.ResetRuntimeForLevelRestart();
+
+        OrderManager orders = OrderManager.Instance;
+        if (orders != null)
+            orders.ClearAllForNewGame();
+    }
+
     public bool CanSpawnMoreCustomers()
     {
+        if (!AllowsGameplay)
+            return false;
         if (currentDefinition == null)
             return true;
         return customersSpawnedThisLevel < currentDefinition.totalCustomers;
@@ -232,16 +400,22 @@ public class LevelDirector : MonoBehaviour
 
     public void NotifyCustomerSpawned()
     {
+        if (!AllowsGameplay)
+            return;
         customersSpawnedThisLevel++;
     }
 
     public void NotifyCustomerPaid()
     {
+        if (!AllowsGameplay)
+            return;
         customersPaidThisLevel++;
     }
 
     public void NotifyCustomerLeft()
     {
+        if (levelFailedShown)
+            return;
         customersLeftThisLevel++;
     }
 
@@ -250,7 +424,20 @@ public class LevelDirector : MonoBehaviour
     /// </summary>
     public void NotifyCustomerAbandoned()
     {
+        if (levelCompleteShown || levelFailedShown)
+            return;
         customersAbandonedThisLevel++;
+        TryFailLevelFromRuntimeState();
+    }
+
+    /// <summary>
+    /// Called after money changes so bankruptcy can end the level immediately.
+    /// </summary>
+    public void NotifyEconomyChanged()
+    {
+        if (!AllowsGameplay)
+            return;
+        TryFailLevelFromRuntimeState();
     }
 
     public void NotifyProductsDelivered(int burgers, int sodas, int fries)
@@ -289,6 +476,10 @@ public class LevelDirector : MonoBehaviour
 
     public void ContinueToNextLevel()
     {
+        // Failed levels must never unlock the next campaign level.
+        if (levelFailedShown)
+            return;
+
         if (catalog == null)
             ResolveMenuAndCatalog();
 
@@ -301,6 +492,46 @@ public class LevelDirector : MonoBehaviour
             return;
 
         BeginLevel(next);
+    }
+
+    /// <summary>
+    /// Failure: strict majority of customers abandoned, or money reaches $0 (bankrupt).
+    /// One abandon never fails a 2-customer level; both must walk out.
+    /// </summary>
+    private bool TryFailLevelFromRuntimeState()
+    {
+        if (!AllowsGameplay || currentDefinition == null)
+            return false;
+
+        if (GameSession.EnsureExists().Money <= 0f)
+        {
+            FailLevel("You ran out of money.");
+            return true;
+        }
+
+        int total = Mathf.Max(0, currentDefinition.totalCustomers);
+        if (total > 0 && customersAbandonedThisLevel * 2 > total)
+        {
+            FailLevel("Too many unhappy customers left.");
+            return true;
+        }
+
+        return false;
+    }
+
+    private void FailLevel(string reason)
+    {
+        if (levelFailedShown || levelCompleteShown)
+            return;
+
+        levelFailedShown = true;
+        levelActive = false;
+
+        LevelCompleteUI completeUi = LevelCompleteUI.Instance;
+        if (completeUi != null)
+            completeUi.Hide();
+
+        GameOverUI.EnsureExists().Show(reason);
     }
 
     private bool IsLevelCompleteNow()
@@ -342,7 +573,7 @@ public class LevelDirector : MonoBehaviour
     /// <summary>Short remaining-objective hint for HUD (empty when complete or inactive).</summary>
     public string BuildRemainingObjectivesHint()
     {
-        if (!levelActive || levelCompleteShown || currentDefinition == null)
+        if (!AllowsGameplay || currentDefinition == null)
             return string.Empty;
 
         int total = currentDefinition.totalCustomers;
@@ -384,7 +615,7 @@ public class LevelDirector : MonoBehaviour
     /// </summary>
     public string BuildOnboardingHint()
     {
-        if (!levelActive || levelCompleteShown || currentDefinition == null)
+        if (!AllowsGameplay || currentDefinition == null)
             return string.Empty;
         if (currentDefinition.levelNumber != 1)
             return string.Empty;
@@ -456,17 +687,57 @@ public class LevelDirector : MonoBehaviour
 
     private void CompleteLevel()
     {
-        if (levelCompleteShown)
+        if (levelCompleteShown || levelFailedShown)
+            return;
+
+        // Majority abandonment must never present as a successful unlock.
+        if (TryFailLevelFromRuntimeState())
             return;
 
         levelCompleteShown = true;
         levelActive = false;
-        int satisfactionDelta = GameSession.EnsureExists().SatisfactionScore - levelStartSatisfaction;
+        GameSession session = GameSession.EnsureExists();
+        int satisfactionDelta = session.SatisfactionScore - levelStartSatisfaction;
         int stars = currentDefinition != null
             ? currentDefinition.EvaluateStars(satisfactionDelta)
             : 1;
+        int levelNum = currentDefinition != null ? currentDefinition.levelNumber : session.CurrentLevel;
+        bool campaignDone = IsFinalCampaignLevel;
+        if (!campaignDone)
+            session.NotifyLevelUnlocked(levelNum + 1);
+        else
+            session.NotifyLevelUnlocked(levelNum);
+
+        GameSaveSystem.RecordLevelResult(new GameSaveSystem.LevelResultRecord
+        {
+            LevelNumber = levelNum,
+            Stars = stars,
+            RevenueEarned = session.LevelRevenueEarned,
+            MoneySpent = session.LevelMoneySpent,
+            FinalBalance = session.Money,
+            CustomersServed = customersPaidThisLevel,
+            CustomersAbandoned = customersAbandonedThisLevel,
+            SatisfactionScore = session.SatisfactionScore,
+            CampaignComplete = campaignDone,
+            CompletedUnix = System.DateTimeOffset.UtcNow.ToUnixTimeSeconds()
+        });
+        GameSaveSystem.SaveNow();
+
         LevelCompleted?.Invoke(currentDefinition, stars);
-        LevelCompleteUI.EnsureExists().Show(currentDefinition, stars, satisfactionDelta, IsFinalCampaignLevel);
+        GameOverUI gameOverUi = GameOverUI.Instance;
+        if (gameOverUi != null)
+            gameOverUi.Hide();
+        LevelCompleteUI.EnsureExists().ShowResults(
+            currentDefinition,
+            stars,
+            satisfactionDelta,
+            session.LevelRevenueEarned,
+            session.LevelMoneySpent,
+            session.Money,
+            customersPaidThisLevel,
+            customersAbandonedThisLevel,
+            session.SatisfactionScore,
+            campaignDone);
     }
 
     private void BuildOrderPlan()
@@ -505,16 +776,35 @@ public class LevelDirector : MonoBehaviour
 
         for (int i = 0; i < n; i++)
         {
+            // Global order rules: burger 0 or 1; soda/fries 0 or 1–3 when included.
+            int burgerQty = Mathf.Clamp(burgers[i], 0, 1);
+            int sodaQty = sodas[i] <= 0 ? 0 : Mathf.Clamp(sodas[i], 1, 3);
+            int friesAmount = friesQty[i] <= 0 ? 0 : Mathf.Clamp(friesQty[i], 1, 3);
+
+            // Honor level-authored unlock / fries restriction (e.g. Level 2 max fries = 0).
+            if (currentDefinition.maxBurgersPerCustomer <= 0)
+                burgerQty = 0;
+            if (currentDefinition.maxSodasPerCustomer <= 0)
+                sodaQty = 0;
+            if (currentDefinition.maxFriesPerCustomer <= 0)
+                friesAmount = 0;
+            else
+                friesAmount = Mathf.Min(friesAmount, currentDefinition.maxFriesPerCustomer);
+            if (currentDefinition.maxSodasPerCustomer > 0)
+                sodaQty = Mathf.Min(sodaQty, currentDefinition.maxSodasPerCustomer);
+
             List<OrderLine> lines = new List<OrderLine>();
             int levelNum = currentDefinition.levelNumber;
-            if (burgers[i] > 0 && burger != null && burger.IsUnlocked(levelNum))
-                lines.Add(new OrderLine(burger, burgers[i]));
-            if (sodas[i] > 0 && soda != null && soda.IsUnlocked(levelNum))
-                lines.Add(new OrderLine(soda, sodas[i]));
-            if (friesQty[i] > 0 && fries != null && fries.IsUnlocked(levelNum))
-                lines.Add(new OrderLine(fries, friesQty[i]));
-            if (lines.Count == 0 && soda != null)
+            if (burgerQty > 0 && burger != null && burger.IsUnlocked(levelNum))
+                lines.Add(new OrderLine(burger, 1));
+            if (sodaQty > 0 && soda != null && soda.IsUnlocked(levelNum))
+                lines.Add(new OrderLine(soda, sodaQty));
+            if (friesAmount > 0 && fries != null && fries.IsUnlocked(levelNum))
+                lines.Add(new OrderLine(fries, friesAmount));
+            if (lines.Count == 0 && soda != null && soda.IsUnlocked(levelNum))
                 lines.Add(new OrderLine(soda, 1));
+            else if (lines.Count == 0 && burger != null && burger.IsUnlocked(levelNum))
+                lines.Add(new OrderLine(burger, 1));
             plannedOrders.Enqueue(lines);
         }
     }

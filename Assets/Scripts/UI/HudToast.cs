@@ -42,10 +42,18 @@ public class HudToast : MonoBehaviour
 
     public static void Show(string message)
     {
+        Show(message, -1f);
+    }
+
+    /// <param name="durationSeconds">
+    /// Visible duration. Pass &lt;= 0 to use the component default.
+    /// </param>
+    public static void Show(string message, float durationSeconds)
+    {
         HudToast toast = EnsureExists();
         if (toast == null)
             return;
-        toast.ShowInternal(message);
+        toast.ShowInternal(message, durationSeconds);
     }
 
     public static HudToast EnsureExists()
@@ -64,12 +72,17 @@ public class HudToast : MonoBehaviour
         return canvas.AddComponent<HudToast>();
     }
 
-    private void ShowInternal(string message)
+    private void ShowInternal(string message, float durationSeconds = -1f)
     {
         EnsureLayout();
-        label.text = message;
+        LocalizationManager fonts = LocalizationManager.EnsureExists();
+        if (fonts != null)
+            fonts.ApplyText(label, message ?? string.Empty);
+        else
+            label.text = message ?? string.Empty;
         label.gameObject.SetActive(true);
-        hideAt = Time.unscaledTime + duration;
+        float seconds = durationSeconds > 0f ? durationSeconds : duration;
+        hideAt = Time.unscaledTime + seconds;
     }
 
     private void Hide()

@@ -204,12 +204,66 @@ public class IngredientQualityService : MonoBehaviour
         qualityLevels[id] = level + 1;
         // Stock quantities are intentionally untouched.
         Changed?.Invoke();
+        GameSaveSystem.SaveNow();
         return UpgradeResult.Upgraded;
     }
 
     public void ResetAll()
     {
         qualityLevels.Clear();
+        Changed?.Invoke();
+    }
+
+    /// <summary>
+    /// Restock cost scaled moderately by quality tier. Base price unchanged at quality 0.
+    /// Formula: base * (1 + 0.12 * quality). Not stacked on repeated restocks.
+    /// </summary>
+    public int GetScaledRestockCost(IngredientId id, int baseCost)
+    {
+        int quality = GetQuality(id);
+        if (quality <= 0 || baseCost <= 0)
+            return Mathf.Max(0, baseCost);
+
+        float scaled = baseCost * (1f + 0.12f * quality);
+        return Mathf.Max(baseCost, Mathf.RoundToInt(scaled));
+    }
+
+    public void ExportQualities(System.Collections.Generic.List<string> ids, System.Collections.Generic.List<int> levels)
+    {
+        if (ids == null || levels == null)
+            return;
+        ids.Clear();
+        levels.Clear();
+        foreach (KeyValuePair<IngredientId, int> kv in qualityLevels)
+        {
+            if (kv.Value <= 0)
+                continue;
+            ids.Add(kv.Key.ToString());
+            levels.Add(kv.Value);
+        }
+    }
+
+    public void ApplyLoadedQualities(System.Collections.Generic.List<string> ids, System.Collections.Generic.List<int> levels)
+    {
+        qualityLevels.Clear();
+        if (ids == null || levels == null)
+        {
+            Changed?.Invoke();
+            return;
+        }
+
+        int count = Mathf.Min(ids.Count, levels.Count);
+        for (int i = 0; i < count; i++)
+        {
+            if (string.IsNullOrEmpty(ids[i]))
+                continue;
+            IngredientId id;
+            if (!System.Enum.TryParse(ids[i], true, out id))
+                continue;
+            int max = GetMaxQuality(id);
+            qualityLevels[id] = Mathf.Clamp(levels[i], 0, Mathf.Max(0, max));
+        }
+
         Changed?.Invoke();
     }
 

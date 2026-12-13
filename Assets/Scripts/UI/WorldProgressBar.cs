@@ -15,8 +15,11 @@ public class WorldProgressBar : MonoBehaviour
 
     private float amount = 1f;
     private Transform fillPivot;
+    private bool urgentBlink;
+    private float blinkPhase;
 
     public float Amount => amount;
+    public bool UrgentBlink => urgentBlink;
 
     public void Configure(Vector2 barSize, bool isDepleting, int sortingOrder)
     {
@@ -38,12 +41,35 @@ public class WorldProgressBar : MonoBehaviour
         ApplyVisual();
     }
 
+    /// <summary>
+    /// Late-order warning: solid red fill that blinks until cleared.
+    /// </summary>
+    public void SetUrgentBlink(bool enabled)
+    {
+        if (urgentBlink == enabled)
+            return;
+        urgentBlink = enabled;
+        if (!urgentBlink)
+            blinkPhase = 0f;
+        ApplyVisual();
+    }
+
     public void SetVisible(bool visible)
     {
         if (gameObject.activeSelf != visible)
             gameObject.SetActive(visible);
+        if (!visible)
+            SetUrgentBlink(false);
         if (visible)
             ApplyVisual();
+    }
+
+    private void Update()
+    {
+        if (!urgentBlink || !gameObject.activeInHierarchy)
+            return;
+        blinkPhase += Time.unscaledDeltaTime;
+        ApplyVisual();
     }
 
     private void EnsureBuilt(int sortingOrder)
@@ -106,9 +132,20 @@ public class WorldProgressBar : MonoBehaviour
         {
             fill.transform.localPosition = new Vector3(0.5f, 0f, 0f);
             fill.transform.localScale = new Vector3(size.x, size.y * 0.65f, 1f);
-            fill.color = depleting
-                ? Color.Lerp(emptyColor, fullColor, amount)
-                : Color.Lerp(new Color(0.3f, 0.6f, 1f, 1f), fullColor, amount);
+            if (urgentBlink)
+            {
+                // Blink between bright red and dim red (~2 Hz).
+                float pulse = (Mathf.Sin(blinkPhase * Mathf.PI * 4f) + 1f) * 0.5f;
+                Color bright = new Color(1f, 0.12f, 0.08f, 1f);
+                Color dim = new Color(0.55f, 0.05f, 0.05f, 0.85f);
+                fill.color = Color.Lerp(dim, bright, pulse);
+            }
+            else
+            {
+                fill.color = depleting
+                    ? Color.Lerp(emptyColor, fullColor, amount)
+                    : Color.Lerp(new Color(0.3f, 0.6f, 1f, 1f), fullColor, amount);
+            }
         }
     }
 }

@@ -41,6 +41,15 @@ public class PlayerPrepInteractor : MonoBehaviour
         return interactor != null && interactor.currentProcess == station;
     }
 
+    public static bool IsPlayerUsingDirtyTable(DirtyTableSpot spot)
+    {
+        if (spot == null)
+            return false;
+
+        PlayerPrepInteractor interactor = FindFirstObjectByType<PlayerPrepInteractor>();
+        return interactor != null && interactor.currentDirtyTable == spot;
+    }
+
     private void Update()
     {
         RefreshFocus();

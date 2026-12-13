@@ -161,7 +161,7 @@ public class StorageCollectPanel : MonoBehaviour
     private void TryRestock(IngredientId id)
     {
         IngredientData data = InventoryStock.EnsureExists().GetData(id);
-        int cost = data != null ? data.RestockCost : 0;
+        int cost = InventoryStock.EnsureExists().GetRestockCost(id);
         InventoryStock.RestockResult result = InventoryStock.EnsureExists().TryRestock(id);
         switch (result)
         {
@@ -251,7 +251,8 @@ public class StorageCollectPanel : MonoBehaviour
                 }
 
                 string emptyName = emptyData != null ? emptyData.DisplayName : "ingredient";
-                int emptyCost = emptyData != null ? emptyData.RestockCost : 0;
+                IngredientId emptyId = emptyData != null ? emptyData.Id : IngredientId.Tomato;
+                int emptyCost = stock.GetRestockCost(emptyId);
                 hintLabel.text = "Restock " + emptyName + " $" + emptyCost
                     + "  -  Carry " + carry.TotalUnits + "/" + shownCapacity;
             }

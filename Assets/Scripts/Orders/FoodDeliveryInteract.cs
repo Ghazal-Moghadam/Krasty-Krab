@@ -13,7 +13,7 @@ public class FoodDeliveryInteract : MonoBehaviour
 
     private void Update()
     {
-        if (!Input.GetKeyDown(interactKey))
+        if (!Input.GetKeyDown(interactKey) && !MobileTouchInput.GetInteractDown())
             return;
 
         if (orderManager == null)

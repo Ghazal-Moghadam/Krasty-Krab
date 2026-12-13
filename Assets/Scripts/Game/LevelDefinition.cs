@@ -17,6 +17,8 @@ public class LevelDefinition : ScriptableObject
     [Min(0.5f)] public float spawnInterval = 8f;
     [Min(5f)] public float patienceSeconds = 120f;
     [Min(5f)] public float registrationPatienceSeconds = 90f;
+    [Tooltip("When true, customers have no patience bars and will not abandon from timeouts (Level 1 tutorial).")]
+    public bool disableCustomerPatience;
     [Min(0)] public int carryCapacity = 10;
 
     [Header("Order Limits Per Customer")]

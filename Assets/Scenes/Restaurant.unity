@@ -2167,7 +2167,7 @@ MonoBehaviour:
   startingLevel: 1
   levelProgression: {fileID: 11400000, guid: 7d91be53a8065954ab7e553f39de86f1, type: 2}
   levelCatalog: {fileID: 0}
-  startingMoney: 20
+  startingMoney: 10
 --- !u!4 &180167047
 Transform:
   m_ObjectHideFlags: 0
@@ -2197,6 +2197,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   baseCapacity: 10
   capacityPerLevel: 3
+  fixedCapacityOverride: 0
 --- !u!114 &180167049
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4241,8 +4242,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 35.5, y: -23}
-  m_SizeDelta: {x: -47, y: -26}
+  m_AnchoredPosition: {x: 23.5, y: -35}
+  m_SizeDelta: {x: -300, y: -26}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &369476214
 CanvasRenderer:
@@ -4886,7 +4887,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   orderManager: {fileID: 2032910087}
   activeOrdersBackgroundSprite: {fileID: -9080209962925487366, guid: 3c24315b0c59d184da242e3918c2c520, type: 3}
-  activeOrdersAnchoredPosition: {x: 16, y: -250}
+  activeOrdersAnchoredPosition: {x: 30, y: -250}
   activeOrdersSize: {x: 280, y: 150}
   waitingCountBackgroundSprite: {fileID: 0}
   waitingCountAnchoredPosition: {x: 16, y: 16}
@@ -4997,6 +4998,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moneyText: {fileID: 612221193}
   satisfactionText: {fileID: 369476215}
+  customerCountText: {fileID: 0}
+  levelLabelText: {fileID: 0}
+  onboardingHintText: {fileID: 0}
   patienceText: {fileID: 685579814}
   patienceFill: {fileID: 0}
   statusBar: {fileID: 1687277467}
@@ -5005,19 +5009,17 @@ MonoBehaviour:
   statusBarHeight: 200
   moneyTextBackgroundImage: {fileID: 1608637386}
   moneyTextBackgroundSprite: {fileID: -8918956901246496282, guid: 3c24315b0c59d184da242e3918c2c520, type: 3}
+  moneyIconImage: {fileID: 0}
+  moneyIconSprite: {fileID: -3610323891865337010, guid: 3c24315b0c59d184da242e3918c2c520, type: 3}
   pauseButtonSprite: {fileID: -3948833424550202831, guid: 3c24315b0c59d184da242e3918c2c520, type: 3}
   resumeButtonSprite: {fileID: -9080209962925487366, guid: 3c24315b0c59d184da242e3918c2c520, type: 3}
   retryButtonSprite: {fileID: -4750634018157509770, guid: 3c24315b0c59d184da242e3918c2c520, type: 3}
-  musicOnSprite: {fileID: 7544834138881375305, guid: 3c24315b0c59d184da242e3918c2c520, type: 3}
+  musicOnSprite: {fileID: -2335663166434610461, guid: 3c24315b0c59d184da242e3918c2c520, type: 3}
   musicOffSprite: {fileID: 0}
-  soundOnSprite: {fileID: -2335663166434610461, guid: 3c24315b0c59d184da242e3918c2c520, type: 3}
-  soundOffSprite: {fileID: 0}
   pauseButton: {fileID: 1166197727}
   pauseButtonImage: {fileID: 1166197726}
   musicButton: {fileID: 629951209}
   musicButtonImage: {fileID: 629951208}
-  soundButton: {fileID: 1374596493}
-  soundButtonImage: {fileID: 1374596492}
   retryButton: {fileID: 727888682}
   retryButtonImage: {fileID: 727888678}
   pausePanel: {fileID: 1819382780}
@@ -6475,13 +6477,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 510982416}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.70462465, w: 0.7095803}
+  m_LocalRotation: {x: 0.70958304, y: 0.7046218, z: -0, w: 0}
   m_LocalPosition: {x: 5.651513, y: -6.2308354, z: 0}
   m_LocalScale: {x: 1.8039858, y: 1.5227762, z: 1.4031}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1228302991}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -89.598}
+  m_LocalEulerAnglesHint: {x: 180, y: 0, z: -89.598}
 --- !u!212 &510982419
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -6528,7 +6530,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_Sprite: {fileID: 8527334533769419379, guid: 414f971d031575548bac099e41437208, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 1
+  m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.44, y: 1.23}
@@ -8104,7 +8106,7 @@ GameObject:
   m_Component:
   - component: {fileID: 615380674}
   - component: {fileID: 615380676}
-  - component: {fileID: 615380675}
+  - component: {fileID: 615380677}
   m_Layer: 0
   m_Name: Krusty Krab Restaurant Sprite Sheet_0 (11)
   m_TagString: Untagged
@@ -8127,52 +8129,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1228302991}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -179.598}
---- !u!61 &615380675
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 615380673}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.68, y: 1.7}
-    newSize: {x: 1.44, y: 1.23}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 1
-  m_Size: {x: 1.68, y: 1.7}
-  m_EdgeRadius: 0
 --- !u!212 &615380676
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -8228,6 +8184,67 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &615380677
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 615380673}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.68, y: 1.7}
+    newSize: {x: 1.44, y: 1.23}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.84, y: 0.81}
+      - {x: 0.82, y: 0.83}
+      - {x: -0.21, y: 0.83}
+      - {x: -0.79999995, y: 0.44}
+      - {x: -0.79999995, y: 0.22999999}
+      - {x: -0.74, y: 0.17}
+      - {x: -0.76, y: -0.48999998}
+      - {x: -0.79999995, y: -0.51}
+      - {x: -0.79999995, y: -0.81}
+      - {x: -0.66999996, y: -0.82}
+      - {x: -0.56, y: -0.82}
+      - {x: -0.13, y: -0.48}
+      - {x: 0.82, y: -0.42999998}
+      - {x: 0.84, y: -0.41}
+  m_UseDelaunayMesh: 0
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -8433,8 +8450,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2076683221}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -8486,7 +8503,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7544834138881375305, guid: 3c24315b0c59d184da242e3918c2c520, type: 3}
+  m_Sprite: {fileID: -2335663166434610461, guid: 3c24315b0c59d184da242e3918c2c520, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -8862,25 +8879,127 @@ MonoBehaviour:
     idleController: {fileID: 9100000, guid: 02ca458d46d85664faece59b61e90682, type: 2}
     walkController: {fileID: 9100000, guid: 02ca458d46d85664faece59b61e90682, type: 2}
     eatingController: {fileID: 9100000, guid: 02ca458d46d85664faece59b61e90682, type: 2}
+    idleDownClip: {fileID: 7400000, guid: 8a495d235aed75748b85ab19e58b770b, type: 2}
+    idleUpClip: {fileID: 7400000, guid: 26dacb7b3a5482844a53e4deb8af679d, type: 2}
+    idleLeftClip: {fileID: 7400000, guid: fcb57fe8f2d22b647b8c16acfbf8d0d0, type: 2}
+    idleRightClip: {fileID: 7400000, guid: ab0b8daf60531dc499f7efadbe94f040, type: 2}
+    walkDownClip: {fileID: 7400000, guid: 9224e0df5e70d714caa4b87130c51a8d, type: 2}
+    walkUpClip: {fileID: 7400000, guid: c13e6c2ae50e9024d896f251d790991e, type: 2}
+    walkLeftClip: {fileID: 7400000, guid: 6feca166be452bd44b2e3b8f7e615ea5, type: 2}
+    walkRightClip: {fileID: 7400000, guid: b1b4b3144ccf80a4bb6a2d28a6aa1fe4, type: 2}
     previewSprite: {fileID: 7282355898870363451, guid: 53125ba5f4fa03f43888cdaef048d722, type: 3}
     bodySprite: {fileID: 7282355898870363451, guid: 53125ba5f4fa03f43888cdaef048d722, type: 3}
     visualScale: {x: 1, y: 1, z: 1}
-  - skinId: customer_b
-    skinName: Customer B
-    idleController: {fileID: 9100000, guid: 4d49a280e2f6b4e458e0c9b6c9ff7953, type: 2}
-    walkController: {fileID: 9100000, guid: 4d49a280e2f6b4e458e0c9b6c9ff7953, type: 2}
-    eatingController: {fileID: 9100000, guid: 4d49a280e2f6b4e458e0c9b6c9ff7953, type: 2}
-    previewSprite: {fileID: -8462815211692738558, guid: 646910da0a0d11d4e92569f4fa3286e1, type: 3}
-    bodySprite: {fileID: -8462815211692738558, guid: 646910da0a0d11d4e92569f4fa3286e1, type: 3}
+    paymentMultiplier: 2
+    doesNotPay: 0
+  - skinId: mr_krab
+    skinName: Mr. Krab
+    idleController: {fileID: 9100000, guid: 5ad409371a4c1d247a858f2e20e506fd, type: 2}
+    walkController: {fileID: 9100000, guid: 5ad409371a4c1d247a858f2e20e506fd, type: 2}
+    eatingController: {fileID: 9100000, guid: 5ad409371a4c1d247a858f2e20e506fd, type: 2}
+    idleDownClip: {fileID: 7400000, guid: 09dc977a52cc1b6469854222747b84cd, type: 2}
+    idleUpClip: {fileID: 7400000, guid: ca257a75a4750204f8e7bedb7c416996, type: 2}
+    idleLeftClip: {fileID: 7400000, guid: 13c89f6494db5064188520f157609346, type: 2}
+    idleRightClip: {fileID: 7400000, guid: 0c28c364ded1ec44d8a77c7ab12b9184, type: 2}
+    walkDownClip: {fileID: 7400000, guid: f05b11dd83f3940408d30d7c0e25d690, type: 2}
+    walkUpClip: {fileID: 7400000, guid: ae15acccc1bbf6f46b955622784301f8, type: 2}
+    walkLeftClip: {fileID: 7400000, guid: 4b4033de96e6a5f449ec5c89e6ded40c, type: 2}
+    walkRightClip: {fileID: 7400000, guid: c10ae0df6a6cce7479b53ac8e97fa814, type: 2}
+    previewSprite: {fileID: -7943720702334105097, guid: d6ce02a7ce83a334baa22e9b1368266c, type: 3}
+    bodySprite: {fileID: -7943720702334105097, guid: d6ce02a7ce83a334baa22e9b1368266c, type: 3}
     visualScale: {x: 1, y: 1, z: 1}
-  - skinId: customer_c
-    skinName: Customer C
-    idleController: {fileID: 9100000, guid: e827752662fc77b4793ef468981342b1, type: 2}
-    walkController: {fileID: 9100000, guid: e827752662fc77b4793ef468981342b1, type: 2}
-    eatingController: {fileID: 9100000, guid: e827752662fc77b4793ef468981342b1, type: 2}
-    previewSprite: {fileID: -8878203130591635918, guid: 7b0e26a42edd2c34db909bc14aab808b, type: 3}
-    bodySprite: {fileID: -8878203130591635918, guid: 7b0e26a42edd2c34db909bc14aab808b, type: 3}
-    visualScale: {x: 1.05, y: 1.05, z: 1}
+    paymentMultiplier: 1
+    doesNotPay: 1
+  - skinId: costumers2_12
+    skinName: Costumers 2_12
+    idleController: {fileID: 9100000, guid: 755e78c8ff3e92b4e8d68ccf4fbe2248, type: 2}
+    walkController: {fileID: 9100000, guid: 755e78c8ff3e92b4e8d68ccf4fbe2248, type: 2}
+    eatingController: {fileID: 9100000, guid: 755e78c8ff3e92b4e8d68ccf4fbe2248, type: 2}
+    idleDownClip: {fileID: 7400000, guid: 47ae25aad70c66844871f4ccf4b0e557, type: 2}
+    idleUpClip: {fileID: 7400000, guid: 9bf35ac3b0199fc418bcaae92b47aa90, type: 2}
+    idleLeftClip: {fileID: 7400000, guid: bf966c8c55e3bd5419e5e81895927648, type: 2}
+    idleRightClip: {fileID: 7400000, guid: 921a70f7e7d70b440b14af94293c07af, type: 2}
+    walkDownClip: {fileID: 7400000, guid: 0fc24c0b0ff362849ae7a97ed78a0813, type: 2}
+    walkUpClip: {fileID: 7400000, guid: d526a3dff8845fd4a928993a0d6b4927, type: 2}
+    walkLeftClip: {fileID: 7400000, guid: 0c350a5443a0b49479581393f45df06d, type: 2}
+    walkRightClip: {fileID: 7400000, guid: 0785b2a0084ab024eb9b2d7cea01b326, type: 2}
+    previewSprite: {fileID: -6316514153585625585, guid: 7b0e26a42edd2c34db909bc14aab808b, type: 3}
+    bodySprite: {fileID: -6316514153585625585, guid: 7b0e26a42edd2c34db909bc14aab808b, type: 3}
+    visualScale: {x: 1, y: 1, z: 1}
+    paymentMultiplier: 1
+    doesNotPay: 0
+  - skinId: costumers2_24
+    skinName: Costumers 2_24
+    idleController: {fileID: 9100000, guid: 8b458980d13e15f42b92f90a30e35642, type: 2}
+    walkController: {fileID: 9100000, guid: 8b458980d13e15f42b92f90a30e35642, type: 2}
+    eatingController: {fileID: 9100000, guid: 8b458980d13e15f42b92f90a30e35642, type: 2}
+    idleDownClip: {fileID: 7400000, guid: 7c58d9c8c42b0a34599aa20cee21c993, type: 2}
+    idleUpClip: {fileID: 7400000, guid: 8962b971aca7f2f4782c84b140d8e0cb, type: 2}
+    idleLeftClip: {fileID: 7400000, guid: ce8176aa8ee02a54aa5a1aba4c3f16b3, type: 2}
+    idleRightClip: {fileID: 7400000, guid: c0c81e31f07c00a41b21401f79e8a5bc, type: 2}
+    walkDownClip: {fileID: 7400000, guid: 43245d8782acf974c9fcc58fb3f74161, type: 2}
+    walkUpClip: {fileID: 7400000, guid: ce54bdaf6a046a8438d6121c0271b021, type: 2}
+    walkLeftClip: {fileID: 7400000, guid: 89ca796b3bdf85a42ac07c8402574fd7, type: 2}
+    walkRightClip: {fileID: 7400000, guid: 0a0331c969ea4c54fa72fca44988a4d9, type: 2}
+    previewSprite: {fileID: 7592472835484937855, guid: 7b0e26a42edd2c34db909bc14aab808b, type: 3}
+    bodySprite: {fileID: 7592472835484937855, guid: 7b0e26a42edd2c34db909bc14aab808b, type: 3}
+    visualScale: {x: 1, y: 1, z: 1}
+    paymentMultiplier: 1
+    doesNotPay: 0
+  - skinId: costumers2_38
+    skinName: Costumers 2_38
+    idleController: {fileID: 9100000, guid: 942f92fa1faba774998f7fe3148d6bb3, type: 2}
+    walkController: {fileID: 9100000, guid: 942f92fa1faba774998f7fe3148d6bb3, type: 2}
+    eatingController: {fileID: 9100000, guid: 942f92fa1faba774998f7fe3148d6bb3, type: 2}
+    idleDownClip: {fileID: 7400000, guid: 807a4d4697397f548b16298b1f84df30, type: 2}
+    idleUpClip: {fileID: 7400000, guid: 1bad4448fa1cb08409ce0ff36ebd5368, type: 2}
+    idleLeftClip: {fileID: 7400000, guid: 271d257eb0ef5884a983dce35658348b, type: 2}
+    idleRightClip: {fileID: 7400000, guid: c5f687d608550174f8489184ffe4f45d, type: 2}
+    walkDownClip: {fileID: 7400000, guid: f77198f7215b6374482708af97c31e44, type: 2}
+    walkUpClip: {fileID: 7400000, guid: befef6d6d95d12142b92028442bfaaa9, type: 2}
+    walkLeftClip: {fileID: 7400000, guid: e17bca23f78ad674e9659b9b3afd61bf, type: 2}
+    walkRightClip: {fileID: 7400000, guid: f2719d2ed1d759c4f8a4bc752fbeaf67, type: 2}
+    previewSprite: {fileID: 5487206474364484532, guid: 7b0e26a42edd2c34db909bc14aab808b, type: 3}
+    bodySprite: {fileID: 5487206474364484532, guid: 7b0e26a42edd2c34db909bc14aab808b, type: 3}
+    visualScale: {x: 1, y: 1, z: 1}
+    paymentMultiplier: 1
+    doesNotPay: 0
+  - skinId: customers1_47
+    skinName: Customers 1_47
+    idleController: {fileID: 9100000, guid: ac1094c2e16d8a642b582c7426932848, type: 2}
+    walkController: {fileID: 9100000, guid: ac1094c2e16d8a642b582c7426932848, type: 2}
+    eatingController: {fileID: 9100000, guid: ac1094c2e16d8a642b582c7426932848, type: 2}
+    idleDownClip: {fileID: 7400000, guid: 02fb7f2311e1d424ea4a2b0ef31cc229, type: 2}
+    idleUpClip: {fileID: 7400000, guid: 452c36acbbd90804881f58988ffc1024, type: 2}
+    idleLeftClip: {fileID: 7400000, guid: 611d60f508086f2449b56befb28bd48e, type: 2}
+    idleRightClip: {fileID: 7400000, guid: 9f59de77bf79f4e4999bec4e47d03c86, type: 2}
+    walkDownClip: {fileID: 7400000, guid: 58016da0a0edbcb4bb332a5f6adf42fa, type: 2}
+    walkUpClip: {fileID: 7400000, guid: 9403217ba96be9f41908131985c24128, type: 2}
+    walkLeftClip: {fileID: 7400000, guid: 1a1161fecf4c16442a3e2f1e14c35ada, type: 2}
+    walkRightClip: {fileID: 7400000, guid: b1464c4650adf4346bb652d43bc3b998, type: 2}
+    previewSprite: {fileID: 3110639581647547401, guid: 646910da0a0d11d4e92569f4fa3286e1, type: 3}
+    bodySprite: {fileID: 3110639581647547401, guid: 646910da0a0d11d4e92569f4fa3286e1, type: 3}
+    visualScale: {x: 1, y: 1, z: 1}
+    paymentMultiplier: 1
+    doesNotPay: 0
+  - skinId: customers1_31
+    skinName: Customers 1_31
+    idleController: {fileID: 9100000, guid: 0d71785ae382deb47818b622d56c3b03, type: 2}
+    walkController: {fileID: 9100000, guid: 0d71785ae382deb47818b622d56c3b03, type: 2}
+    eatingController: {fileID: 9100000, guid: 0d71785ae382deb47818b622d56c3b03, type: 2}
+    idleDownClip: {fileID: 7400000, guid: 020b5039e0bd995448b1ffaa7e77fffc, type: 2}
+    idleUpClip: {fileID: 7400000, guid: afd21c15e4d47c64d8589da0fbbbeade, type: 2}
+    idleLeftClip: {fileID: 7400000, guid: 8f00c4dd4cc871c41937dfcf6f1a41c8, type: 2}
+    idleRightClip: {fileID: 7400000, guid: a45d07c85e905c741b2f16ed2a172f13, type: 2}
+    walkDownClip: {fileID: 7400000, guid: b3258da48ebfa72458151acc544b0e25, type: 2}
+    walkUpClip: {fileID: 7400000, guid: 1fdbbcbb166549c448b756d65f974b12, type: 2}
+    walkLeftClip: {fileID: 7400000, guid: 1e293391bcf117b45a424bae38b68989, type: 2}
+    walkRightClip: {fileID: 7400000, guid: 34b776be47ab0624398307c15cd187e7, type: 2}
+    previewSprite: {fileID: -7279780170407025988, guid: 646910da0a0d11d4e92569f4fa3286e1, type: 3}
+    bodySprite: {fileID: -7279780170407025988, guid: 646910da0a0d11d4e92569f4fa3286e1, type: 3}
+    visualScale: {x: 1, y: 1, z: 1}
+    paymentMultiplier: 1
+    doesNotPay: 0
 --- !u!4 &671049746
 Transform:
   m_ObjectHideFlags: 0
@@ -9646,8 +9765,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2076683221}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -11030,7 +11149,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -12354,7 +12473,7 @@ GameObject:
   m_Component:
   - component: {fileID: 947315212}
   - component: {fileID: 947315214}
-  - component: {fileID: 947315213}
+  - component: {fileID: 947315215}
   m_Layer: 0
   m_Name: Krusty Krab Restaurant Sprite Sheet_0 (7)
   m_TagString: Untagged
@@ -12370,59 +12489,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 947315211}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 3.36, y: 8.58, z: 0}
   m_LocalScale: {x: 1.8039858, y: 1.5227762, z: 1.4031}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1228302991}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &947315213
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 947315211}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.68, y: 1.7}
-    newSize: {x: 1.44, y: 1.23}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 1
-  m_Size: {x: 1.68, y: 1.7}
-  m_EdgeRadius: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!212 &947315214
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -12469,7 +12542,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_Sprite: {fileID: 8527334533769419379, guid: 414f971d031575548bac099e41437208, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 1
+  m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.44, y: 1.23}
@@ -12478,6 +12551,67 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &947315215
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947315211}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.68, y: 1.7}
+    newSize: {x: 1.44, y: 1.23}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.84, y: 0.81}
+      - {x: 0.82, y: 0.83}
+      - {x: -0.21, y: 0.83}
+      - {x: -0.79999995, y: 0.44}
+      - {x: -0.79999995, y: 0.22999999}
+      - {x: -0.74, y: 0.17}
+      - {x: -0.76, y: -0.48999998}
+      - {x: -0.79999995, y: -0.51}
+      - {x: -0.79999995, y: -0.81}
+      - {x: -0.66999996, y: -0.82}
+      - {x: -0.56, y: -0.82}
+      - {x: -0.13, y: -0.48}
+      - {x: 0.82, y: -0.42999998}
+      - {x: 0.84, y: -0.41}
+  m_UseDelaunayMesh: 0
 --- !u!1 &955129403
 GameObject:
   m_ObjectHideFlags: 0
@@ -15377,6 +15511,7 @@ MonoBehaviour:
   targetSceneName: Kitchen
   targetSpawnPointId: FromRestaurant
   requiredTag: Player
+  postLoadIgnoreSeconds: 0.75
 --- !u!61 &1154027662
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -15606,8 +15741,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2076683221}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -18332,8 +18467,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2076683221}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -19081,7 +19216,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 654784457
   m_SortingLayer: 1
-  m_SortingOrder: 4
+  m_SortingOrder: 5
   m_Sprite: {fileID: -920085041, guid: ecc03b00975756b4c88ef13d46de8966, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -19915,7 +20050,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1486706735}
   - component: {fileID: 1486706737}
-  - component: {fileID: 1486706736}
+  - component: {fileID: 1486706738}
   m_Layer: 0
   m_Name: Krusty Krab Restaurant Sprite Sheet_0 (6)
   m_TagString: Untagged
@@ -19938,52 +20073,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1228302991}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
---- !u!61 &1486706736
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1486706734}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.68, y: 1.7}
-    newSize: {x: 1.44, y: 1.23}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 1
-  m_Size: {x: 1.68, y: 1.7}
-  m_EdgeRadius: 0
 --- !u!212 &1486706737
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -20039,6 +20128,67 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &1486706738
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1486706734}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.68, y: 1.7}
+    newSize: {x: 1.44, y: 1.23}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.84, y: 0.81}
+      - {x: 0.82, y: 0.83}
+      - {x: -0.21, y: 0.83}
+      - {x: -0.79999995, y: 0.44}
+      - {x: -0.79999995, y: 0.22999999}
+      - {x: -0.74, y: 0.17}
+      - {x: -0.76, y: -0.48999998}
+      - {x: -0.79999995, y: -0.51}
+      - {x: -0.79999995, y: -0.81}
+      - {x: -0.66999996, y: -0.82}
+      - {x: -0.56, y: -0.82}
+      - {x: -0.13, y: -0.48}
+      - {x: 0.82, y: -0.42999998}
+      - {x: 0.84, y: -0.41}
+  m_UseDelaunayMesh: 0
 --- !u!1 &1499444275
 GameObject:
   m_ObjectHideFlags: 0
@@ -24106,8 +24256,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 24, y: -24}
-  m_SizeDelta: {x: 340, y: 200}
+  m_AnchoredPosition: {x: 30, y: -50}
+  m_SizeDelta: {x: 500, y: 200}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1687277468
 MonoBehaviour:
@@ -25512,7 +25662,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1828572918}
   - component: {fileID: 1828572920}
-  - component: {fileID: 1828572919}
+  - component: {fileID: 1828572921}
   m_Layer: 0
   m_Name: Krusty Krab Restaurant Sprite Sheet_0 (15)
   m_TagString: Untagged
@@ -25528,59 +25678,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1828572917}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0035080935, y: 0.9999939, z: -0, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.0035080935, w: -0.9999939}
   m_LocalPosition: {x: -9.65, y: 8.69, z: -0.30294538}
   m_LocalScale: {x: 1.8039858, y: 1.5227762, z: 1.4031}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1581022432}
-  m_LocalEulerAnglesHint: {x: 180, y: 0, z: -179.598}
---- !u!61 &1828572919
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1828572917}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.68, y: 1.7}
-    newSize: {x: 1.44, y: 1.23}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 1
-  m_Size: {x: 3.16, y: 1.72}
-  m_EdgeRadius: 0
+  m_LocalEulerAnglesHint: {x: 180, y: 180, z: -179.598}
 --- !u!212 &1828572920
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -25627,7 +25731,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_Sprite: {fileID: 8527334533769419379, guid: 414f971d031575548bac099e41437208, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 1
+  m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.44, y: 1.23}
@@ -25636,6 +25740,67 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!60 &1828572921
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1828572917}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.68, y: 1.7}
+    newSize: {x: 1.44, y: 1.23}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.84, y: 0.81}
+      - {x: 0.82, y: 0.83}
+      - {x: -0.21, y: 0.83}
+      - {x: -0.79999995, y: 0.44}
+      - {x: -0.79999995, y: 0.22999999}
+      - {x: -0.74, y: 0.17}
+      - {x: -0.76, y: -0.48999998}
+      - {x: -0.79999995, y: -0.51}
+      - {x: -0.79999995, y: -0.81}
+      - {x: -0.66999996, y: -0.82}
+      - {x: -0.56, y: -0.82}
+      - {x: -0.13, y: -0.48}
+      - {x: 0.82, y: -0.42999998}
+      - {x: 0.84, y: -0.41}
+  m_UseDelaunayMesh: 0
 --- !u!1 &1832294539
 GameObject:
   m_ObjectHideFlags: 0
@@ -27350,13 +27515,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1940380966}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.99999386, w: 0.0035056754}
+  m_LocalRotation: {x: -0.9999939, y: 0.0035080935, z: -0, w: 0}
   m_LocalPosition: {x: -9.65, y: -8.74, z: 0}
   m_LocalScale: {x: 1.8039858, y: 1.5227762, z: 1.4031}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1581022432}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -179.598}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: -179.598}
 --- !u!212 &1940380969
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -27403,7 +27568,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_Sprite: {fileID: 8527334533769419379, guid: 414f971d031575548bac099e41437208, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 1
+  m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.44, y: 1.23}
@@ -31138,6 +31303,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicSource: {fileID: 0}
   sfxSource: {fileID: 0}
+  animAudioSource: {fileID: 0}
+  mainMenuMusic: {fileID: 0}
+  gameMusic: {fileID: 0}
+  spongeBobAnimClip: {fileID: 0}
 --- !u!4 &2135618806
 Transform:
   m_ObjectHideFlags: 0

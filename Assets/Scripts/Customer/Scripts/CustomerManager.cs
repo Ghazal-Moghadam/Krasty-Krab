@@ -130,7 +130,10 @@ public class CustomerManager : MonoBehaviour
             return;
 
         record.State = controller.State;
-        record.SkinId = controller.SkinId;
+        // Never wipe a persisted skin with an empty value (restore syncs before skin re-apply).
+        string skinId = controller.SkinId;
+        if (!string.IsNullOrWhiteSpace(skinId))
+            record.SkinId = skinId;
         record.Position = controller.transform.position;
         record.IsSitting = controller.GetComponent<CustomerMovement>() != null
             && controller.GetComponent<CustomerMovement>().IsSitting;

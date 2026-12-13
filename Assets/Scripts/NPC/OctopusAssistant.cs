@@ -3,8 +3,10 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Level 2+ Squidward assistant. Uses the same storage/cook/order/delivery rules as the player
-/// with an exclusive carry inventory and claim locks so actions are never duplicated.
+/// Level 1+ Patrick assistant (class name retained for serialized references).
+/// Autonomous fetch/cook/register/deliver helper — does not follow the player.
+/// Uses the same storage/cook/order/delivery rules as the player with an exclusive
+/// carry inventory and claim locks so actions are never duplicated.
 /// </summary>
 public class OctopusAssistant : MonoBehaviour
 {
@@ -23,6 +25,7 @@ public class OctopusAssistant : MonoBehaviour
         DisposingBurnt,
         Assembling,
         Delivering,
+        CleaningTable,
         ReturningToCashier,
         AssistingPayment
     }
@@ -43,8 +46,22 @@ public class OctopusAssistant : MonoBehaviour
 
     [Header("Movement")]
     [SerializeField, Min(0.2f)] private float moveSpeed = 2.2f;
-    [SerializeField, Min(0.01f)] private float arriveDistance = 0.12f;
+    [SerializeField, Min(0.01f)] private float arriveDistance = 0.18f;
     [SerializeField, Min(0.2f)] private float interactDistance = 1.1f;
+    [Tooltip("Arrival radius used when walking to the cashier assist point.")]
+    [SerializeField, Min(0.2f)] private float cashierArriveDistance = 0.55f;
+    [Tooltip("How close to home/wait is considered arrived.")]
+    [SerializeField, Min(0.2f)] private float waitArriveDistance = 0.4f;
+    [Tooltip("If movement makes no progress for this long, repath or recover.")]
+    [SerializeField, Min(0.5f)] private float moveStallTimeout = 2.0f;
+    [Tooltip("After abandoning a stalled cashier return, wait before retrying.")]
+    [SerializeField, Min(0.5f)] private float cashierRetryCooldown = 3f;
+    [SerializeField, Min(0.15f)] private float navAgentRadius = 0.3f;
+    [SerializeField] private LayerMask navBlockingLayers;
+    [SerializeField, Min(0)] private int maxStallRepaths = 2;
+    [Tooltip("Keep this distance from SpongeBob when choosing wait/approach points.")]
+    [SerializeField, Min(0.5f)] private float playerSeparation = 1.35f;
+    [SerializeField, Min(1f)] private float homeFailCooldown = 4f;
 
     [Header("Task Priorities")]
     [Tooltip("Higher values are preferred when choosing the next task.")]
@@ -60,6 +77,7 @@ public class OctopusAssistant : MonoBehaviour
     [SerializeField] private int sodaCollectPriority = 45;
     [SerializeField] private int collectBurgerIngredientPriority = 42;
     [SerializeField] private int collectPattyPriority = 40;
+    [SerializeField] private int cleanTablePriority = 35;
 
     [Header("Visuals")]
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -73,19 +91,35 @@ public class OctopusAssistant : MonoBehaviour
     [SerializeField, Min(0.2f)] private float registerDuration = 1.1f;
     [SerializeField, Min(0.2f)] private float deliverDuration = 0.85f;
     [SerializeField, Min(0.15f)] private float stationActionDuration = 0.45f;
-    [SerializeField, Min(1)] private int assistantCarryCapacity = 10;
+    [Tooltip("Base carry units at Level 1. Grows by +1 per campaign level.")]
+    [SerializeField, Min(1)] private int assistantCarryCapacity = 5;
     [SerializeField, Min(2f)] private float taskStuckTimeout = 12f;
     [SerializeField, Min(1f)] private float sceneChangeCooldown = 4f;
 
     private PlayerCarryInventory assistantCarry;
+    private Rigidbody2D body;
+    private Transform visualsRoot;
     private AssistantState state = AssistantState.Inactive;
     private float thinkTimer;
     private float actionTimer;
     private float stateEnteredAt;
-    private float nextSceneChangeAllowed;
     private Vector3 moveTarget;
     private bool hasMoveTarget;
+    private bool moveTargetIsHomeWait;
+    private Vector2 navGoal;
+    private bool hasNavGoal;
+    private int stallRepathCount;
+    private readonly Queue<Vector2> waypoints = new Queue<Vector2>();
+    private readonly List<Vector2> pathBuffer = new List<Vector2>();
+    private Vector2 lastProgressPos;
+    private float lastProgressAt;
+    private float cashierRetryBlockedUntil;
+    private float homeWaitBlockedUntil;
+    private Vector2 lastFacing = Vector2.down;
+    private Vector2 desiredVelocity;
+    private Transform faceTarget;
     private CustomerController claimedCustomer;
+    private DirtyTableSpot claimedDirtyTable;
     private string claimedStationKey;
     private int claimedCustomerId = -1;
     private IngredientId pendingIngredient = IngredientId.BurgerPatty;
@@ -94,6 +128,11 @@ public class OctopusAssistant : MonoBehaviour
     private bool enabledForLevel;
     private string debugLastAction = "none";
     private int debugActionCount;
+
+    private static RuntimeAnimatorController cachedPatrickController;
+    private static Sprite cachedPatrickSprite;
+    private static Vector3 cachedPatrickScale = Vector3.one;
+    private static bool triedCachePatrick;
 
     public AssistantState State => state;
     public bool IsActive => enabledForLevel && state != AssistantState.Inactive;
@@ -114,10 +153,8 @@ public class OctopusAssistant : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
         EnsureCarry();
-        if (spriteRenderer == null)
-            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        if (animator == null)
-            animator = GetComponentInChildren<Animator>();
+        EnsureBody();
+        EnsurePatrickVisuals();
         ApplyIdleVisual();
         gameObject.SetActive(false);
         SceneManager.sceneLoaded += HandleSceneLoaded;
@@ -154,24 +191,57 @@ public class OctopusAssistant : MonoBehaviour
             return existing;
 
         GameObject go = new GameObject("OctopusAssistant");
-        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-        sr.sortingLayerName = "Characters";
-        sr.sortingOrder = 40;
-        return go.AddComponent<OctopusAssistant>();
+        OctopusAssistant assistant = go.AddComponent<OctopusAssistant>();
+        assistant.EnsurePatrickVisuals();
+        return assistant;
     }
 
     public void Activate()
     {
         EnsureCarry();
-        if (assistantCarry != null)
-            assistantCarry.SetFixedCapacityOverride(assistantCarryCapacity);
+        ApplyCapacityForCurrentLevel();
         enabledForLevel = spawnEnabled;
         gameObject.SetActive(true);
+        EnsureBody();
+        EnsurePatrickVisuals();
         EnterState(AssistantState.Idle);
         ReleaseClaims();
         SnapToCurrentSceneIdle();
         ApplyIdleVisual();
         NoteAction("Activated");
+    }
+
+    private void ApplyCapacityForCurrentLevel()
+    {
+        int level = 1;
+        if (LevelDirector.Instance != null && LevelDirector.Instance.CurrentDefinition != null)
+            level = Mathf.Max(1, LevelDirector.Instance.CurrentDefinition.levelNumber);
+        else if (GameSession.Instance != null)
+            level = Mathf.Max(1, GameSession.Instance.CurrentLevel);
+
+        // Base 5 at Level 1; +1 per level. No separate upgrade UI exists for assistant capacity.
+        int capacity = Mathf.Max(5, 5 + (level - 1));
+        assistantCarryCapacity = capacity;
+        if (assistantCarry != null)
+            assistantCarry.SetFixedCapacityOverride(capacity);
+    }
+
+    private void FixedUpdate()
+    {
+        if (!enabledForLevel || state == AssistantState.Inactive)
+            return;
+
+        if (GamePauseController.EnsureExists().IsPaused)
+        {
+            if (body != null)
+                body.linearVelocity = Vector2.zero;
+            desiredVelocity = Vector2.zero;
+            return;
+        }
+
+        EnsureBody();
+        if (body != null)
+            body.linearVelocity = desiredVelocity;
     }
 
     public void Deactivate()
@@ -209,6 +279,7 @@ public class OctopusAssistant : MonoBehaviour
 
         // Payment always outranks movement and prep.
         if (ShouldReturnToCashier()
+            && Time.time >= cashierRetryBlockedUntil
             && state != AssistantState.AssistingPayment
             && state != AssistantState.ReturningToCashier)
         {
@@ -216,13 +287,12 @@ public class OctopusAssistant : MonoBehaviour
             return;
         }
 
+        // Bounded recovery — includes ReturningToCashier (previously excluded soft-lock).
         if (state != AssistantState.Idle
             && state != AssistantState.AssistingPayment
-            && state != AssistantState.ReturningToCashier
             && Time.time - stateEnteredAt > taskStuckTimeout)
         {
-            NoteAction("StuckTimeout:" + state);
-            FinishActionToIdle(false);
+            HandleTaskStuckTimeout();
             return;
         }
 
@@ -231,6 +301,8 @@ public class OctopusAssistant : MonoBehaviour
             TickMove(dt);
             return;
         }
+
+        desiredVelocity = Vector2.zero;
 
         switch (state)
         {
@@ -266,6 +338,9 @@ public class OctopusAssistant : MonoBehaviour
                 break;
             case AssistantState.Assembling:
                 TickAssemble(dt);
+                break;
+            case AssistantState.CleaningTable:
+                TickCleanTable(dt);
                 break;
             case AssistantState.ReturningToCashier:
             case AssistantState.AssistingPayment:
@@ -340,13 +415,17 @@ public class OctopusAssistant : MonoBehaviour
             bestPriority = collectBurgerIngredientPriority;
             bestTask = 8;
         }
+        if (CanBeginCleanTable() && cleanTablePriority > bestPriority)
+        {
+            bestPriority = cleanTablePriority;
+            bestTask = 12;
+        }
 
         if (bestTask < 0)
         {
-            if (IsKitchen() && NeedsRestaurantReturn() && !HasPendingKitchenWork())
-                TryRequestSceneChange("Restaurant", "FromKitchen", "GotoRestaurant");
-            else if (IsRestaurant() && NeedsKitchenWork() && !ShouldReturnToCashier())
-                TryRequestSceneChange("Kitchen", "FromRestaurant", "GotoKitchen");
+            // Never auto-load Kitchen/Restaurant — only the player SceneDoor may change scenes.
+            // Between tasks, wait at the scene home/cashier post — do not follow the player.
+            BeginWaitAtHome();
             return;
         }
 
@@ -362,6 +441,7 @@ public class OctopusAssistant : MonoBehaviour
         else if (bestTask == 9) TryBeginPlaceOnFryer();
         else if (bestTask == 10) TryBeginCollectBurntFryerOutput();
         else if (bestTask == 11) TryBeginDisposeBurntFries();
+        else if (bestTask == 12) TryBeginCleanTable();
     }
 
     private bool NeedsKitchenWork()
@@ -492,7 +572,7 @@ public class OctopusAssistant : MonoBehaviour
     }
 
     /// <summary>
-    /// True when fries demand needs potato collect/wash/chop that Squidward can act on.
+    /// True when fries demand needs potato collect/wash/chop that Patrick can act on.
     /// </summary>
     private bool HasActionableFriesPotatoWork()
     {
@@ -932,6 +1012,7 @@ public class OctopusAssistant : MonoBehaviour
 
             claimedCustomer = c;
             claimedCustomerId = c.CustomerId;
+            faceTarget = c.transform;
             EnterState(AssistantState.RegisteringOrder);
             actionTimer = registerDuration;
             SetMoveTarget(c.transform.position);
@@ -954,12 +1035,15 @@ public class OctopusAssistant : MonoBehaviour
         if (hasMoveTarget)
             return;
 
+        FaceToward(claimedCustomer.transform.position);
         actionTimer -= dt;
         if (actionTimer > 0f)
             return;
 
         bool ok = claimedCustomer.TryRegisterOrderWithPlayer();
         NoteAction(ok ? "Registered:" + claimedCustomerId : "RegisterFail:" + claimedCustomerId);
+        if (ok)
+            HudToast.Show("Patrick registered an order");
         FinishActionToIdle(false);
     }
 
@@ -985,6 +1069,7 @@ public class OctopusAssistant : MonoBehaviour
 
             claimedCustomer = c;
             claimedCustomerId = c.CustomerId;
+            faceTarget = c.transform;
             EnterState(AssistantState.Delivering);
             actionTimer = deliverDuration;
             SetMoveTarget(c.transform.position);
@@ -1042,6 +1127,7 @@ public class OctopusAssistant : MonoBehaviour
         if (hasMoveTarget)
             return;
 
+        FaceToward(claimedCustomer.transform.position);
         actionTimer -= dt;
         if (actionTimer > 0f)
             return;
@@ -1049,8 +1135,10 @@ public class OctopusAssistant : MonoBehaviour
         OrderManager orders = OrderManager.Instance;
         bool ok = orders != null && orders.TryDeliverToCustomer(claimedCustomer, assistantCarry);
         NoteAction(ok ? "Delivered:" + claimedCustomerId : "DeliverFail:" + claimedCustomerId);
-        if (!ok)
-            HudToast.Show("Squidward could not deliver");
+        if (ok)
+            HudToast.Show("Patrick delivered an order");
+        else
+            HudToast.Show("Patrick could not deliver");
 
         FinishActionToIdle(false);
     }
@@ -1095,6 +1183,7 @@ public class OctopusAssistant : MonoBehaviour
         if (hasMoveTarget)
             return;
 
+        FaceToward(station.transform.position);
         actionTimer -= dt;
         if (actionTimer > 0f)
             return;
@@ -1103,6 +1192,8 @@ public class OctopusAssistant : MonoBehaviour
         IngredientState stateOut;
         bool ok = station.TryCollectOutput(assistantCarry, out id, out stateOut);
         NoteAction(ok ? "CollectedOutput:" + id : "CollectOutputFail");
+        if (ok)
+            NotifyPickedUp(id, 1);
         FinishActionToIdle(false);
     }
 
@@ -1168,6 +1259,7 @@ public class OctopusAssistant : MonoBehaviour
         }
 
         NoteAction("CollectedBurnt:" + id);
+        NotifyPickedUp(id, 1);
         FinishActionToIdle(false);
     }
 
@@ -1325,6 +1417,7 @@ public class OctopusAssistant : MonoBehaviour
         if (hasMoveTarget)
             return;
 
+        FaceToward(station.transform.position);
         actionTimer -= dt;
         if (actionTimer > 0f)
             return;
@@ -1369,9 +1462,42 @@ public class OctopusAssistant : MonoBehaviour
             return;
         }
 
+        FaceToward(station.transform.position);
         ProcessStation.StartResult start = station.TryStart(recipe, assistantCarry);
         NoteAction("PlaceResult:" + start);
+        if (start == ProcessStation.StartResult.Started)
+            NotifyProcessStarted(station, recipe);
         FinishActionToIdle(false);
+    }
+
+    private void NotifyProcessStarted(ProcessStation station, ProcessStation.Recipe recipe)
+    {
+        IngredientData data = InventoryStock.EnsureExists().GetData(recipe.InputId);
+        string name = data != null ? data.DisplayName : recipe.InputId.ToString();
+        if (station == null)
+        {
+            HudToast.Show("Patrick started " + name);
+            return;
+        }
+
+        switch (station.Kind)
+        {
+            case ProcessStation.StationKind.Wash:
+                HudToast.Show("Patrick is washing " + name);
+                break;
+            case ProcessStation.StationKind.Chop:
+                HudToast.Show("Patrick is chopping " + name);
+                break;
+            case ProcessStation.StationKind.Cook:
+                HudToast.Show("Patrick is cooking " + name);
+                break;
+            case ProcessStation.StationKind.Fry:
+                HudToast.Show("Patrick is frying " + name);
+                break;
+            default:
+                HudToast.Show("Patrick started " + name);
+                break;
+        }
     }
 
     private bool TryBeginAssembleBurger()
@@ -1423,7 +1549,7 @@ public class OctopusAssistant : MonoBehaviour
         bool burgerReady = assistantCarry.Has(IngredientId.AssembledBurger, IngredientState.Cooked);
         NoteAction("AssembleResult:" + result + ":plates=" + platesAfter + "/" + platesBefore + ":burger=" + burgerReady);
         if (result != BurgerAssemblyStation.AssembleResult.Assembled && !string.IsNullOrEmpty(missing))
-            HudToast.Show("Squidward: " + missing);
+            HudToast.Show("Patrick: " + missing);
 
         FinishActionToIdle(false);
     }
@@ -1493,7 +1619,7 @@ public class OctopusAssistant : MonoBehaviour
         if (assistantCarry == null)
             return true;
 
-        // Ingredient temporarily removed onto a Squidward-owned station still counts as owned.
+        // Ingredient temporarily removed onto an assistant-owned station still counts as owned.
         if (IsIngredientInAssistantProcess(id))
             return false;
 
@@ -1759,11 +1885,14 @@ public class OctopusAssistant : MonoBehaviour
         if (hasMoveTarget)
             return;
 
+        StorageStation storage = FindStorageFor(pendingIngredient);
+        if (storage != null)
+            FaceToward(storage.transform.position);
+
         actionTimer -= dt;
         if (actionTimer > 0f)
             return;
 
-        StorageStation storage = FindStorageFor(pendingIngredient);
         if (storage == null)
         {
             NoteAction("CollectAbortNoStorage");
@@ -1774,6 +1903,8 @@ public class OctopusAssistant : MonoBehaviour
         int collected;
         StorageStation.CollectResult result = storage.TryCollect(pendingIngredient, assistantCarry, out collected);
         NoteAction("Collect:" + pendingIngredient + ":" + result + ":" + collected);
+        if (result == StorageStation.CollectResult.Collected && collected > 0)
+            NotifyPickedUp(pendingIngredient, collected);
         FinishActionToIdle(false);
     }
 
@@ -1930,8 +2061,9 @@ public class OctopusAssistant : MonoBehaviour
             return;
         }
 
+        // Stay in Kitchen until the player walks back through the door; do not force a scene load.
         ApplyIdleVisual();
-        TryRequestSceneChange("Restaurant", "FromKitchen", "GotoRestaurantForCashier");
+        NoteAction("WaitPlayerRestaurantForCashier");
     }
 
     private void TickCashierAssist(float dt)
@@ -1941,8 +2073,7 @@ public class OctopusAssistant : MonoBehaviour
             ApplyIdleVisual();
             if (!ShouldReturnToCashier())
                 FinishActionToIdle(false);
-            else
-                TryRequestSceneChange("Restaurant", "FromKitchen", "GotoRestaurantForCashier");
+            // Wait for player-driven return to Restaurant; never auto-transition.
             return;
         }
 
@@ -1955,11 +2086,42 @@ public class OctopusAssistant : MonoBehaviour
             NoteAction("AssistingPayment");
         }
 
+        // Snap only after a valid near-arrival; keeps Rigidbody in sync.
+        EnsureBody();
+        desiredVelocity = Vector2.zero;
+        if (body != null)
+        {
+            body.linearVelocity = Vector2.zero;
+            body.position = cashierAssistPosition;
+        }
         transform.position = cashierAssistPosition;
         ApplyIdleVisual();
 
         if (!ShouldReturnToCashier())
             FinishActionToIdle(false);
+    }
+
+    private void HandleTaskStuckTimeout()
+    {
+        NoteAction("StuckTimeout:" + state);
+
+        if (state == AssistantState.ReturningToCashier)
+        {
+            float dist = Vector2.Distance(transform.position, cashierAssistPosition);
+            if (IsRestaurant() && dist <= cashierArriveDistance)
+            {
+                // Near enough: complete travel so AssistingPayment can stand watch.
+                ClearMoveArrival();
+                return;
+            }
+
+            // Far stall: abandon and cool down so we do not immediately re-loop.
+            cashierRetryBlockedUntil = Time.time + cashierRetryCooldown;
+            FinishActionToIdle(false);
+            return;
+        }
+
+        FinishActionToIdle(false);
     }
 
     private ProcessStation FindClaimedStation()
@@ -1982,10 +2144,35 @@ public class OctopusAssistant : MonoBehaviour
         ReleaseClaims();
         EnterState(AssistantState.Idle);
         thinkTimer = 0.15f;
-        hasMoveTarget = false;
+        ClearMoveArrival();
         ApplyIdleVisual();
         if (snapToIdle)
             SnapToCurrentSceneIdle();
+    }
+
+    private void ClearMoveArrival()
+    {
+        hasMoveTarget = false;
+        moveTargetIsHomeWait = false;
+        hasNavGoal = false;
+        stallRepathCount = 0;
+        waypoints.Clear();
+        desiredVelocity = Vector2.zero;
+        if (body != null)
+            body.linearVelocity = Vector2.zero;
+    }
+
+    private void NotifyPickedUp(IngredientId id, int quantity)
+    {
+        if (quantity <= 0)
+            return;
+
+        IngredientData data = InventoryStock.EnsureExists().GetData(id);
+        string name = data != null ? data.DisplayName : id.ToString();
+        string message = quantity > 1
+            ? "Patrick picked up " + name + " x" + quantity
+            : "Patrick picked up " + name;
+        HudToast.Show(message);
     }
 
     private void EnterState(AssistantState next)
@@ -2000,23 +2187,14 @@ public class OctopusAssistant : MonoBehaviour
         debugActionCount++;
     }
 
+    /// <summary>
+    /// Assistant must not load Restaurant/Kitchen. Scene changes are player SceneDoor only.
+    /// Kept as a guarded no-op so any leftover call sites cannot reintroduce auto-switching.
+    /// </summary>
     private bool TryRequestSceneChange(string sceneName, string spawnId, string reason)
     {
-        if (Time.unscaledTime < nextSceneChangeAllowed)
-            return false;
-
-        SceneFader fader = SceneFader.EnsureExists();
-        if (fader.IsTransitioning)
-            return false;
-
-        PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
-        if (player != null)
-            PlayerSceneBridge.PrepareForSceneChange(player.transform.root.gameObject);
-
-        nextSceneChangeAllowed = Time.unscaledTime + sceneChangeCooldown;
-        NoteAction(reason);
-        fader.FadeToScene(sceneName, spawnId);
-        return true;
+        NoteAction("BlockedSceneChange:" + reason + "->" + sceneName);
+        return false;
     }
 
     private void ReleaseClaims()
@@ -2024,40 +2202,449 @@ public class OctopusAssistant : MonoBehaviour
         claimedCustomer = null;
         claimedCustomerId = -1;
         claimedStationKey = null;
+        claimedDirtyTable = null;
+        faceTarget = null;
         hasPendingRecipe = false;
         pendingRecipe = default;
     }
 
-    private void SetMoveTarget(Vector3 target)
+    private bool CanBeginCleanTable()
     {
-        moveTarget = new Vector3(target.x, target.y, 0f);
-        hasMoveTarget = true;
+        if (!IsRestaurant() || assistantCarry == null)
+            return false;
+        return FindCleanableDirtyTable() != null;
+    }
+
+    private DirtyTableSpot FindCleanableDirtyTable()
+    {
+        DirtyTableSpot[] spots = FindObjectsByType<DirtyTableSpot>(FindObjectsSortMode.None);
+        DirtyTableSpot best = null;
+        float bestDist = float.MaxValue;
+        for (int i = 0; i < spots.Length; i++)
+        {
+            DirtyTableSpot spot = spots[i];
+            if (spot == null || spot.IsCleaning)
+                continue;
+            if (!DirtyTableTracker.EnsureExists().IsDirty(spot.SeatIndex))
+                continue;
+            if (PlayerPrepInteractor.IsPlayerUsingDirtyTable(spot))
+                continue;
+            if (spot.HasDirtyPlate && !assistantCarry.CanAdd(1))
+                continue;
+
+            float dist = Vector2.Distance(transform.position, spot.transform.position);
+            if (dist < bestDist)
+            {
+                bestDist = dist;
+                best = spot;
+            }
+        }
+
+        return best;
+    }
+
+    private bool TryBeginCleanTable()
+    {
+        DirtyTableSpot spot = FindCleanableDirtyTable();
+        if (spot == null)
+            return false;
+
+        claimedDirtyTable = spot;
+        faceTarget = spot.transform;
+        EnterState(AssistantState.CleaningTable);
+        actionTimer = Mathf.Max(0.2f, spot.CleanDurationSeconds);
+        SetMoveTarget(spot.transform.position);
+        ApplyWorkVisual();
+        NoteAction("CleanTable:" + spot.SeatIndex);
+        return true;
+    }
+
+    private void TickCleanTable(float dt)
+    {
+        if (claimedDirtyTable == null
+            || !DirtyTableTracker.EnsureExists().IsDirty(claimedDirtyTable.SeatIndex))
+        {
+            FinishActionToIdle(false);
+            return;
+        }
+
+        if (PlayerPrepInteractor.IsPlayerUsingDirtyTable(claimedDirtyTable))
+        {
+            NoteAction("CleanAbortPlayer");
+            FinishActionToIdle(false);
+            return;
+        }
+
+        if (hasMoveTarget)
+            return;
+
+        FaceToward(claimedDirtyTable.transform.position);
+
+        if (!claimedDirtyTable.IsCleaning)
+        {
+            DirtyTableSpot.CleanResult result = claimedDirtyTable.TryBeginClean(assistantCarry);
+            NoteAction("CleanStart:" + result);
+            if (result == DirtyTableSpot.CleanResult.CarryFull
+                || result == DirtyTableSpot.CleanResult.AlreadyClean
+                || result == DirtyTableSpot.CleanResult.Busy)
+            {
+                FinishActionToIdle(false);
+                return;
+            }
+        }
+
+        if (claimedDirtyTable.IsCleaning)
+            return;
+
+        // Cleaning finished via DirtyTableSpot.Update.
+        if (!DirtyTableTracker.EnsureExists().IsDirty(claimedDirtyTable.SeatIndex))
+        {
+            NoteAction("CleanedTable:" + claimedDirtyTable.SeatIndex);
+            HudToast.Show("Patrick cleaned a table");
+        }
+
+        FinishActionToIdle(false);
+    }
+
+    private void SetMoveTarget(Vector3 target, bool resetStallBudget = true)
+    {
+        EnsureBody();
+        EnsureNavLayers();
+
+        Vector2 desired = new Vector2(target.x, target.y);
+        desired = ResolveReachablePoint(desired);
+        desired = PreferAwayFromPlayer(desired);
+
+        navGoal = desired;
+        hasNavGoal = true;
+        moveTargetIsHomeWait = false;
+        if (resetStallBudget)
+            stallRepathCount = 0;
+        waypoints.Clear();
+
+        Vector2 start = body != null ? body.position : (Vector2)transform.position;
+        if (CustomerNavGrid.TryFindPath(start, navGoal, navBlockingLayers, navAgentRadius, pathBuffer)
+            && pathBuffer.Count > 0)
+        {
+            for (int i = 0; i < pathBuffer.Count; i++)
+                waypoints.Enqueue(pathBuffer[i]);
+        }
+        else
+        {
+            // Fallback direct point — stall recovery may repath or abandon.
+            waypoints.Enqueue(navGoal);
+        }
+
+        hasMoveTarget = waypoints.Count > 0;
+        if (!hasMoveTarget)
+            return;
+
+        Vector2 first = waypoints.Peek();
+        moveTarget = new Vector3(first.x, first.y, 0f);
+        lastProgressPos = start;
+        lastProgressAt = Time.time;
         ApplyWalkVisual();
+    }
+
+    private void BeginWaitAtHome()
+    {
+        if (Time.time < homeWaitBlockedUntil)
+        {
+            ClearMoveArrival();
+            FaceToward(GetAuthoredWaitPosition());
+            ApplyIdleVisual();
+            return;
+        }
+
+        Vector3 home = GetSceneWaitPosition();
+        float dist = Vector2.Distance(transform.position, home);
+        if (dist <= waitArriveDistance)
+        {
+            ClearMoveArrival();
+            FaceToward(GetAuthoredWaitPosition());
+            ApplyIdleVisual();
+            return;
+        }
+
+        SetMoveTarget(home);
+        moveTargetIsHomeWait = true;
+    }
+
+    private Vector3 GetAuthoredWaitPosition()
+    {
+        if (IsRestaurant())
+            return restaurantIdlePosition;
+        if (IsKitchen())
+            return kitchenIdlePosition;
+        return transform.position;
+    }
+
+    private Vector3 GetSceneWaitPosition()
+    {
+        Vector2 authored = GetAuthoredWaitPosition();
+        Vector2 reachable = ResolveReachablePoint(authored);
+        return PreferAwayFromPlayer(reachable);
+    }
+
+    private Vector2 ResolveReachablePoint(Vector2 desired)
+    {
+        EnsureNavLayers();
+        if (!CustomerNavGrid.IsBlocked(desired, navBlockingLayers, navAgentRadius))
+            return desired;
+
+        for (int ring = 1; ring <= 10; ring++)
+        {
+            float radius = ring * 0.25f;
+            for (int step = 0; step < 8; step++)
+            {
+                float ang = step * Mathf.PI * 0.25f;
+                Vector2 candidate = desired + new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * radius;
+                if (!CustomerNavGrid.IsBlocked(candidate, navBlockingLayers, navAgentRadius))
+                    return candidate;
+            }
+        }
+
+        return desired;
+    }
+
+    private Vector2 PreferAwayFromPlayer(Vector2 point)
+    {
+        PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
+        if (player == null)
+            return point;
+
+        Vector2 playerPos = player.transform.position;
+        float dist = Vector2.Distance(point, playerPos);
+        if (dist >= playerSeparation)
+            return point;
+
+        Vector2 away = point - playerPos;
+        if (away.sqrMagnitude < 0.0001f)
+            away = Vector2.left;
+        Vector2 pushed = playerPos + away.normalized * playerSeparation;
+        return ResolveReachablePoint(pushed);
+    }
+
+    private void FaceToward(Vector3 worldPoint)
+    {
+        Vector2 delta = (Vector2)worldPoint - (Vector2)transform.position;
+        if (delta.sqrMagnitude < 0.0001f)
+            return;
+        lastFacing = AbsDominantFacing(delta);
+        ApplyIdleVisual();
     }
 
     private void TickMove(float dt)
     {
-        Vector3 pos = transform.position;
-        Vector3 next = Vector3.MoveTowards(pos, moveTarget, moveSpeed * dt);
-        transform.position = next;
-        if (spriteRenderer != null)
-            spriteRenderer.flipX = next.x < pos.x;
+        EnsureBody();
+        Vector2 pos = body != null ? body.position : (Vector2)transform.position;
 
-        if (Vector3.Distance(next, moveTarget) <= arriveDistance)
-            hasMoveTarget = false;
+        if (!hasMoveTarget || waypoints.Count == 0)
+        {
+            ClearMoveArrival();
+            if (state == AssistantState.Idle)
+                ApplyIdleVisual();
+            return;
+        }
+
+        Vector2 target = waypoints.Peek();
+        moveTarget = new Vector3(target.x, target.y, 0f);
+        Vector2 delta = target - pos;
+        float distance = delta.magnitude;
+        float arrive = CurrentArriveDistance();
+
+        if (distance <= arrive)
+        {
+            waypoints.Dequeue();
+            if (waypoints.Count == 0)
+            {
+                // Final approach: accept interaction range for task goals that sit on counters.
+                float toGoal = hasNavGoal ? Vector2.Distance(pos, navGoal) : 0f;
+                float goalSlop = moveTargetIsHomeWait
+                    ? waitArriveDistance
+                    : (state == AssistantState.ReturningToCashier
+                        ? cashierArriveDistance
+                        : Mathf.Max(arriveDistance, 0.55f));
+
+                if (hasNavGoal && toGoal > goalSlop && stallRepathCount < maxStallRepaths)
+                {
+                    stallRepathCount++;
+                    NoteAction("FinalApproachRepath");
+                    Vector3 goal = new Vector3(navGoal.x, navGoal.y, 0f);
+                    bool home = moveTargetIsHomeWait;
+                    SetMoveTarget(goal, resetStallBudget: false);
+                    moveTargetIsHomeWait = home;
+                    return;
+                }
+
+                ClearMoveArrival();
+                if (state == AssistantState.Idle)
+                    ApplyIdleVisual();
+                return;
+            }
+
+            lastProgressPos = pos;
+            lastProgressAt = Time.time;
+            return;
+        }
+
+        if (Vector2.Distance(pos, lastProgressPos) > 0.04f)
+        {
+            lastProgressPos = pos;
+            lastProgressAt = Time.time;
+        }
+        else if (Time.time - lastProgressAt > moveStallTimeout)
+        {
+            HandleMoveStall();
+            return;
+        }
+
+        Vector2 dir = delta / distance;
+        desiredVelocity = dir * moveSpeed;
+        if (body == null)
+            transform.position = Vector3.MoveTowards(transform.position, moveTarget, moveSpeed * dt);
+
+        lastFacing = AbsDominantFacing(dir);
+        ApplyWalkVisual();
+    }
+
+    private float CurrentArriveDistance()
+    {
+        if (state == AssistantState.ReturningToCashier)
+            return Mathf.Max(arriveDistance, cashierArriveDistance);
+        if (moveTargetIsHomeWait)
+            return waitArriveDistance;
+        return arriveDistance;
+    }
+
+    private void HandleMoveStall()
+    {
+        NoteAction("MoveStall:" + state);
+        desiredVelocity = Vector2.zero;
+        if (body != null)
+            body.linearVelocity = Vector2.zero;
+
+        if (state == AssistantState.ReturningToCashier
+            && IsRestaurant()
+            && Vector2.Distance(transform.position, cashierAssistPosition) <= cashierArriveDistance)
+        {
+            ClearMoveArrival();
+            return;
+        }
+
+        if (hasNavGoal && stallRepathCount < maxStallRepaths)
+        {
+            stallRepathCount++;
+            NoteAction("StallRepath:" + stallRepathCount);
+            CustomerNavGrid.Invalidate();
+            Vector3 goal = new Vector3(navGoal.x, navGoal.y, 0f);
+            bool home = moveTargetIsHomeWait;
+            SetMoveTarget(goal, resetStallBudget: false);
+            moveTargetIsHomeWait = home;
+            return;
+        }
+
+        if (state == AssistantState.Idle && moveTargetIsHomeWait)
+        {
+            // Authored home was often inside a collider; after repaths fail, wait in place
+            // (no teleport) and cool down before retrying home return.
+            NoteAction("HomeWaitUnreachable");
+            homeWaitBlockedUntil = Time.time + homeFailCooldown;
+            ClearMoveArrival();
+            FaceToward(GetAuthoredWaitPosition());
+            thinkTimer = 0.55f;
+            ApplyIdleVisual();
+            return;
+        }
+
+        // Task travel still blocked after repaths: release waypoint; stuck-timeout / think continues.
+        ClearMoveArrival();
+        if (state == AssistantState.Idle)
+            thinkTimer = 0f;
     }
 
     private void SnapToCurrentSceneIdle()
     {
-        hasMoveTarget = false;
-        if (IsRestaurant())
-            transform.position = restaurantIdlePosition;
-        else if (IsKitchen())
-            transform.position = kitchenIdlePosition;
+        ClearMoveArrival();
+        // Snap only to a reachable wait cell so Activate/scene-load does not embed Patrick in geometry.
+        Vector3 idle = GetSceneWaitPosition();
+
+        EnsureBody();
+        if (body != null)
+        {
+            body.linearVelocity = Vector2.zero;
+            body.position = idle;
+        }
+        transform.position = idle;
+        FaceToward(GetAuthoredWaitPosition());
+    }
+
+    private void EnsureNavLayers()
+    {
+        if (navBlockingLayers.value != 0)
+            return;
+
+        int obstacle = LayerMask.NameToLayer("Obstacle");
+        int defaultLayer = LayerMask.NameToLayer("Default");
+        navBlockingLayers = 1 << defaultLayer;
+        if (obstacle >= 0)
+            navBlockingLayers |= 1 << obstacle;
+    }
+
+    private void EnsureBody()
+    {
+        if (body != null)
+        {
+            IgnorePlayerCollisions();
+            return;
+        }
+
+        body = GetComponent<Rigidbody2D>();
+        if (body == null)
+            body = gameObject.AddComponent<Rigidbody2D>();
+
+        // Same Dynamic + Continuous pattern as PlayerMovement so walls stop travel.
+        body.bodyType = RigidbodyType2D.Dynamic;
+        body.gravityScale = 0f;
+        body.freezeRotation = true;
+        body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        body.interpolation = RigidbodyInterpolation2D.Interpolate;
+        body.constraints = RigidbodyConstraints2D.FreezeRotation;
+
+        if (GetComponent<Collider2D>() == null)
+        {
+            CircleCollider2D col = gameObject.AddComponent<CircleCollider2D>();
+            col.radius = 0.24f;
+        }
+
+        IgnorePlayerCollisions();
+    }
+
+    private void IgnorePlayerCollisions()
+    {
+        PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
+        if (player == null)
+            return;
+
+        Collider2D[] mine = GetComponents<Collider2D>();
+        Collider2D[] theirs = player.GetComponentsInChildren<Collider2D>(true);
+        for (int i = 0; i < mine.Length; i++)
+        {
+            if (mine[i] == null)
+                continue;
+            for (int j = 0; j < theirs.Length; j++)
+            {
+                if (theirs[j] == null)
+                    continue;
+                Physics2D.IgnoreCollision(mine[i], theirs[j], true);
+            }
+        }
     }
 
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        CustomerNavGrid.Invalidate();
+
         if (!enabledForLevel || state == AssistantState.Inactive)
             return;
 
@@ -2071,14 +2658,14 @@ public class OctopusAssistant : MonoBehaviour
             }
             else
             {
-                transform.position = restaurantIdlePosition;
+                SnapToCurrentSceneIdle();
                 FinishActionToIdle(false);
             }
         }
         else if (scene.name == "Kitchen")
         {
             NoteAction("SceneKitchen");
-            transform.position = kitchenIdlePosition;
+            SnapToCurrentSceneIdle();
             if (state != AssistantState.ReturningToCashier && state != AssistantState.AssistingPayment)
                 FinishActionToIdle(false);
         }
@@ -2105,20 +2692,161 @@ public class OctopusAssistant : MonoBehaviour
         return scene.IsValid() && scene.name == "Kitchen";
     }
 
+    private void EnsurePatrickVisuals()
+    {
+        CachePatrickVisualAssets();
+
+        if (visualsRoot == null)
+        {
+            Transform existing = transform.Find("Visuals");
+            if (existing == null)
+                existing = transform.Find("Visual");
+            if (existing != null)
+                visualsRoot = existing;
+            else
+            {
+                GameObject visuals = new GameObject("Visuals");
+                visuals.transform.SetParent(transform, false);
+                visuals.transform.localPosition = Vector3.zero;
+                visuals.transform.localRotation = Quaternion.identity;
+                visuals.transform.localScale = cachedPatrickScale == Vector3.zero
+                    ? Vector3.one
+                    : cachedPatrickScale;
+                visualsRoot = visuals.transform;
+            }
+        }
+
+        if (spriteRenderer == null)
+            spriteRenderer = visualsRoot.GetComponent<SpriteRenderer>();
+        if (spriteRenderer == null)
+            spriteRenderer = visualsRoot.gameObject.AddComponent<SpriteRenderer>();
+
+        // Prefer Visuals renderer; strip a leftover root renderer so we do not double-draw.
+        SpriteRenderer rootSr = GetComponent<SpriteRenderer>();
+        if (rootSr != null && rootSr != spriteRenderer)
+            Destroy(rootSr);
+
+        spriteRenderer.sortingLayerName = "Characters";
+        spriteRenderer.sortingOrder = 40;
+        if (cachedPatrickSprite != null)
+            spriteRenderer.sprite = cachedPatrickSprite;
+        else if (idleSprite != null)
+            spriteRenderer.sprite = idleSprite;
+
+        if (animator == null)
+            animator = visualsRoot.GetComponent<Animator>();
+        if (animator == null)
+            animator = visualsRoot.gameObject.AddComponent<Animator>();
+
+        if (cachedPatrickController != null)
+            animator.runtimeAnimatorController = cachedPatrickController;
+
+        visualsRoot.localScale = cachedPatrickScale == Vector3.zero ? Vector3.one : cachedPatrickScale;
+    }
+
+    private static void CachePatrickVisualAssets()
+    {
+        if (triedCachePatrick
+            && cachedPatrickController != null
+            && cachedPatrickSprite != null)
+            return;
+
+        triedCachePatrick = true;
+
+        CustomerSpawner[] spawners = FindObjectsByType<CustomerSpawner>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None);
+        for (int i = 0; i < spawners.Length; i++)
+        {
+            CustomerSpawner spawner = spawners[i];
+            if (spawner == null)
+                continue;
+            if (!spawner.TryGetSkin("patrick", out CustomerSkinDefinition skin) || skin == null)
+                continue;
+            if (!skin.IsConfigured)
+                continue;
+
+            RuntimeAnimatorController ctrl = skin.ResolveIdleController();
+            if (ctrl != null)
+                cachedPatrickController = ctrl;
+            Sprite body = skin.ResolveBodySprite();
+            if (body != null)
+                cachedPatrickSprite = body;
+            if (skin.visualScale != Vector3.zero)
+                cachedPatrickScale = skin.visualScale;
+            break;
+        }
+
+#if UNITY_EDITOR
+        if (cachedPatrickController == null)
+        {
+            cachedPatrickController = UnityEditor.AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(
+                "Assets/Animations/Customer/Patrick_Animator.controller");
+        }
+
+        if (cachedPatrickSprite == null)
+        {
+            UnityEngine.Object[] assets = UnityEditor.AssetDatabase.LoadAllAssetsAtPath(
+                "Assets/Sprites/Characters/Characters1.png");
+            for (int i = 0; i < assets.Length; i++)
+            {
+                if (assets[i] is Sprite sprite && sprite.name == "Characters1_34")
+                {
+                    cachedPatrickSprite = sprite;
+                    break;
+                }
+            }
+        }
+#endif
+
+        if (cachedPatrickController == null)
+        {
+            RuntimeAnimatorController[] loaded =
+                Resources.FindObjectsOfTypeAll<RuntimeAnimatorController>();
+            for (int i = 0; i < loaded.Length; i++)
+            {
+                if (loaded[i] != null && loaded[i].name == "Patrick_Animator")
+                {
+                    cachedPatrickController = loaded[i];
+                    break;
+                }
+            }
+        }
+    }
+
     private void ApplyIdleVisual()
     {
-        if (spriteRenderer != null && idleSprite != null)
-            spriteRenderer.sprite = idleSprite;
-        if (animator != null)
-            animator.SetBool("IsWalking", false);
+        if (animator == null || animator.runtimeAnimatorController == null)
+        {
+            if (spriteRenderer != null)
+            {
+                if (idleSprite != null)
+                    spriteRenderer.sprite = idleSprite;
+                else if (cachedPatrickSprite != null)
+                    spriteRenderer.sprite = cachedPatrickSprite;
+            }
+            return;
+        }
+
+        TrySetAnimatorFloat("velocity", 0f);
+        TrySetAnimatorInt("Direction", DirectionIndex(lastFacing));
+        TrySetAnimatorBool("isSitting", false);
+        TrySetAnimatorBool("IsWalking", false);
     }
 
     private void ApplyWalkVisual()
     {
-        if (spriteRenderer != null && walkSprite != null)
-            spriteRenderer.sprite = walkSprite;
-        if (animator != null)
-            animator.SetBool("IsWalking", true);
+        if (animator == null || animator.runtimeAnimatorController == null)
+        {
+            if (spriteRenderer != null && walkSprite != null)
+                spriteRenderer.sprite = walkSprite;
+            return;
+        }
+
+        TrySetAnimatorFloat("velocity", 1f);
+        TrySetAnimatorInt("Direction", DirectionIndex(lastFacing));
+        TrySetAnimatorBool("isSitting", false);
+        TrySetAnimatorBool("IsWalking", true);
     }
 
     private void ApplyWorkVisual()
@@ -2127,5 +2855,67 @@ public class OctopusAssistant : MonoBehaviour
             spriteRenderer.sprite = workSprite;
         else
             ApplyIdleVisual();
+    }
+
+    private static Vector2 AbsDominantFacing(Vector2 direction)
+    {
+        if (direction.sqrMagnitude < 0.0001f)
+            return Vector2.down;
+        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
+            return direction.x > 0f ? Vector2.right : Vector2.left;
+        return direction.y > 0f ? Vector2.up : Vector2.down;
+    }
+
+    private static int DirectionIndex(Vector2 facing)
+    {
+        if (facing == Vector2.up)
+            return 1;
+        if (facing == Vector2.left)
+            return 2;
+        if (facing == Vector2.right)
+            return 3;
+        return 0;
+    }
+
+    private void TrySetAnimatorFloat(string name, float value)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null)
+            return;
+        foreach (AnimatorControllerParameter parameter in animator.parameters)
+        {
+            if (parameter.name == name && parameter.type == AnimatorControllerParameterType.Float)
+            {
+                animator.SetFloat(name, value);
+                return;
+            }
+        }
+    }
+
+    private void TrySetAnimatorInt(string name, int value)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null)
+            return;
+        foreach (AnimatorControllerParameter parameter in animator.parameters)
+        {
+            if (parameter.name == name && parameter.type == AnimatorControllerParameterType.Int)
+            {
+                animator.SetInteger(name, value);
+                return;
+            }
+        }
+    }
+
+    private void TrySetAnimatorBool(string name, bool value)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null)
+            return;
+        foreach (AnimatorControllerParameter parameter in animator.parameters)
+        {
+            if (parameter.name == name && parameter.type == AnimatorControllerParameterType.Bool)
+            {
+                animator.SetBool(name, value);
+                return;
+            }
+        }
     }
 }

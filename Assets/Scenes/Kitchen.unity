@@ -10811,6 +10811,7 @@ MonoBehaviour:
   targetSceneName: Restaurant
   targetSpawnPointId: FromKitchen
   requiredTag: Player
+  postLoadIgnoreSeconds: 0.75
 --- !u!61 &1154027662
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -20235,7 +20236,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

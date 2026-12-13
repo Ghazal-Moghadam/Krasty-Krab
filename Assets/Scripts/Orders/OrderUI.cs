@@ -17,7 +17,7 @@ public class OrderUI : MonoBehaviour
     [Header("Active Orders Section")]
     [Tooltip("Background sprite for ActiveOrdersSection (Hud_25).")]
     [SerializeField] private Sprite activeOrdersBackgroundSprite;
-    [SerializeField] private Vector2 activeOrdersAnchoredPosition = new Vector2(16f, -250f);
+    [SerializeField] private Vector2 activeOrdersAnchoredPosition = new Vector2(30f, -250f);
     [SerializeField] private Vector2 activeOrdersSize = new Vector2(300f, 280f);
 
     private static readonly Vector2 MinActiveOrdersSize = new Vector2(300f, 280f);
@@ -83,8 +83,19 @@ public class OrderUI : MonoBehaviour
 
     private void Update()
     {
-        if (Time.frameCount % 20 == 0)
-            Rebuild();
+        if (Time.frameCount % 20 != 0)
+            return;
+
+        // Persistent HUD must not rebuild on Main Menu / while tear-down is mid-flight.
+        if (!isActiveAndEnabled)
+            return;
+        string sceneName = SceneManager.GetActiveScene().name;
+        if (sceneName == "MainMenu")
+            return;
+        if (this == null || panel == null)
+            return;
+
+        Rebuild();
     }
 
     /// <summary>
@@ -128,6 +139,10 @@ public class OrderUI : MonoBehaviour
     {
         // Only the persistent HUD should rebuild. Scene-local duplicates are destroyed by
         // HudPersistence and must not re-hook CustomerManager while dying.
+        // Unity fake-null check first — accessing isActiveAndEnabled on a destroyed
+        // OrderUI throws MissingReferenceException during Main Menu tear-down.
+        if (this == null)
+            return;
         if (!isActiveAndEnabled || !HudPersistence.IsDontDestroyOnLoad(gameObject))
             return;
 
@@ -221,6 +236,10 @@ public class OrderUI : MonoBehaviour
     {
         if (activeSection == null)
             return;
+
+        // Keep approved mobile inset; migrate older serialized X without touching Y.
+        if (!Mathf.Approximately(activeOrdersAnchoredPosition.x, 30f))
+            activeOrdersAnchoredPosition = new Vector2(30f, activeOrdersAnchoredPosition.y);
 
         activeSection.sizeDelta = ResolvedActiveOrdersSize();
         activeSection.anchoredPosition = activeOrdersAnchoredPosition;
@@ -492,16 +511,17 @@ public class OrderUI : MonoBehaviour
         List<CustomerRuntimeRecord> waiting = manager.GetWaitingForRegistration();
         List<CustomerRuntimeRecord> active = manager.GetActiveWaitingOrders();
 
+        LocalizationManager fonts = LocalizationManager.EnsureExists();
         if (waitingHeader != null)
         {
             int count = waiting.Count;
-            waitingHeader.text = count == 1
+            fonts.ApplyText(waitingHeader, count == 1
                 ? "1 Customer Waiting"
-                : count + " Customers Waiting";
+                : count + " Customers Waiting");
         }
 
         if (activeHeader != null)
-            activeHeader.text = "Active Orders";
+            fonts.ApplyText(activeHeader, "Active Orders");
 
         SpawnAggregatedActiveFoodRows(active);
 

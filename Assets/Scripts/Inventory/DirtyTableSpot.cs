@@ -32,6 +32,7 @@ public class DirtyTableSpot : MonoBehaviour
     private bool cleaning;
     private float cleanStartGameplayTime;
     private bool hasDirtyPlate = true;
+    private PlayerCarryInventory cleaningCarry;
 
     public int SeatIndex => seatIndex;
     public string TableLabel => tableLabel;
@@ -82,6 +83,15 @@ public class DirtyTableSpot : MonoBehaviour
 
     public CleanResult TryBeginClean()
     {
+        return TryBeginClean(InventoryStock.EnsureExists().Carry);
+    }
+
+    /// <summary>
+    /// Starts cleaning and deposits any dirty plate into the given carry inventory
+    /// (player or Patrick assistant).
+    /// </summary>
+    public CleanResult TryBeginClean(PlayerCarryInventory carry)
+    {
         if (!DirtyTableTracker.EnsureExists().IsDirty(seatIndex))
             return CleanResult.AlreadyClean;
         if (cleaning)
@@ -89,11 +99,11 @@ public class DirtyTableSpot : MonoBehaviour
 
         if (hasDirtyPlate)
         {
-            PlayerCarryInventory carry = InventoryStock.EnsureExists().Carry;
             if (carry == null || !carry.CanAdd(1))
                 return CleanResult.CarryFull;
         }
 
+        cleaningCarry = carry;
         cleaning = true;
         cleanStartGameplayTime = GameSession.EnsureExists().GameplayTime;
         EnsureProgressBar();
@@ -122,15 +132,22 @@ public class DirtyTableSpot : MonoBehaviour
         cleaning = false;
         UpdateProgress(1f, false);
 
+        PlayerCarryInventory carry = cleaningCarry != null
+            ? cleaningCarry
+            : InventoryStock.EnsureExists().Carry;
+        PlayerCarryInventory playerCarry = InventoryStock.EnsureExists().Carry;
+        bool assistantClean = carry != null && carry != playerCarry;
+
         if (hasDirtyPlate)
         {
-            PlayerCarryInventory carry = InventoryStock.EnsureExists().Carry;
             if (carry == null || !carry.TryAdd(IngredientId.Plate, 1, IngredientState.Dirty))
             {
                 // Capacity changed mid-clean — keep table dirty and plate pending.
                 cleaning = false;
-                HudToast.Show("Hands full! Cannot take dirty plate");
+                if (!assistantClean)
+                    HudToast.Show("Hands full! Cannot take dirty plate");
                 UpdateProgress(0f, false);
+                cleaningCarry = null;
                 return;
             }
 
@@ -140,7 +157,9 @@ public class DirtyTableSpot : MonoBehaviour
 
         ApplyCleanVisual();
         DirtyTableTracker.EnsureExists().TryClean(seatIndex);
-        HudToast.Show("Table cleaned!");
+        cleaningCarry = null;
+        if (!assistantClean)
+            HudToast.Show("Table cleaned!");
     }
 
     private void ApplyDirtyVisual()

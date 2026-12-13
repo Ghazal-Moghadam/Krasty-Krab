@@ -101,4 +101,10 @@ public class KitchenProcessPersistence : MonoBehaviour
                 records.RemoveAt(i);
         }
     }
+
+    /// <summary>Drops every in-progress kitchen process. Used by level Retry.</summary>
+    public void ClearAll()
+    {
+        records.Clear();
+    }
 }

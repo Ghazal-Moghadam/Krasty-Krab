@@ -141,13 +141,31 @@ public class InventoryStock : MonoBehaviour
         if (amount <= 0)
             return RestockResult.AlreadyFull;
 
-        int cost = Mathf.Max(0, data.RestockCost);
+        int cost = GetRestockCost(id);
         GameSession session = GameSession.EnsureExists();
         if (cost > 0 && !session.TrySpendMoney(cost))
             return RestockResult.CannotAfford;
 
         Add(id, amount);
         return RestockResult.Restocked;
+    }
+
+    /// <summary>
+    /// Display and charge the same scaled restock price (quality-aware).
+    /// </summary>
+    public int GetRestockCost(IngredientId id)
+    {
+        IngredientData data = GetData(id);
+        if (data == null)
+            return 0;
+
+        int baseCost = Mathf.Max(0, data.RestockCost);
+        IngredientQualityService quality = IngredientQualityService.Instance;
+        if (quality == null && Application.isPlaying)
+            quality = IngredientQualityService.EnsureExists();
+        if (quality != null)
+            return quality.GetScaledRestockCost(id, baseCost);
+        return baseCost;
     }
 
     public int GetMaxStock(IngredientId id)

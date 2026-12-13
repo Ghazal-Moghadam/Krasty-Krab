@@ -10,7 +10,7 @@ using UnityEngine.UI;
 /// </summary>
 public class InventoryStockHud : MonoBehaviour
 {
-    [SerializeField] private Vector2 anchoredPosition = new Vector2(-16f, -112f);
+    [SerializeField] private Vector2 anchoredPosition = new Vector2(-66f, -162f);
     [SerializeField] private Vector2 panelSize = new Vector2(510f, 85f);
     [SerializeField] private float iconSize = 36f;
     [SerializeField] private Color emptyTint = new Color(0.28f, 0.28f, 0.28f, 0.9f);
@@ -117,8 +117,17 @@ public class InventoryStockHud : MonoBehaviour
 
     private void EnsureLayout()
     {
+        // Migrate older serialized insets (right and top) without stacking offsets.
+        if (anchoredPosition.x > -66f)
+            anchoredPosition = new Vector2(-66f, anchoredPosition.y);
+        if (anchoredPosition.y > -162f)
+            anchoredPosition = new Vector2(anchoredPosition.x, -162f);
+
         if (built && section != null && listRoot != null)
+        {
+            section.anchoredPosition = anchoredPosition;
             return;
+        }
 
         RectTransform safe = FindSafeParent();
         DestroyChildNamed(safe, "InventoryStockSection");
@@ -252,8 +261,9 @@ public class InventoryStockHud : MonoBehaviour
         {
             case InventoryStock.RestockResult.Restocked:
                 IngredientData data = InventoryStock.EnsureExists().GetData(id);
-                int cost = data != null ? data.RestockCost : 0;
-                HudToast.Show("Restocked " + (data != null ? data.DisplayName : id.ToString()) + " (-$" + cost + ")");
+                int cost = InventoryStock.EnsureExists().GetRestockCost(id);
+                string name = data != null ? data.DisplayName : id.ToString();
+                HudToast.Show("Restocked " + name + " (-$" + cost + ")");
                 break;
             case InventoryStock.RestockResult.AlreadyFull:
                 HudToast.Show("Storage full");

@@ -257,10 +257,10 @@ TextureImporter:
       name: Character2_3
       rect:
         serializedVersion: 2
-        x: 447
-        y: 914
-        width: 144
-        height: 238
+        x: 482
+        y: 924
+        width: 109
+        height: 228
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

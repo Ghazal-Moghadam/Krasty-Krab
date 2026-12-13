@@ -14,32 +14,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   levels:
   - level: 1
-    spawnInterval: 8
-    maxCustomers: 3
-    patienceSeconds: 120
-    registrationPatienceSeconds: 90
+    spawnInterval: 6
+    maxCustomers: 2
+    patienceSeconds: 180
+    registrationPatienceSeconds: 135
     carryCapacity: 10
   - level: 2
-    spawnInterval: 6.5
-    maxCustomers: 4
-    patienceSeconds: 100
-    registrationPatienceSeconds: 75
+    spawnInterval: 5.5
+    maxCustomers: 3
+    patienceSeconds: 150
+    registrationPatienceSeconds: 110
     carryCapacity: 13
   - level: 3
     spawnInterval: 5
-    maxCustomers: 5
+    maxCustomers: 3
     patienceSeconds: 80
     registrationPatienceSeconds: 60
     carryCapacity: 16
   - level: 4
-    spawnInterval: 4
-    maxCustomers: 6
-    patienceSeconds: 60
-    registrationPatienceSeconds: 45
+    spawnInterval: 4.5
+    maxCustomers: 4
+    patienceSeconds: 65
+    registrationPatienceSeconds: 50
     carryCapacity: 19
-  - level: 5
-    spawnInterval: 3.2
-    maxCustomers: 8
-    patienceSeconds: 45
-    registrationPatienceSeconds: 35
-    carryCapacity: 22

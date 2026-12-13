@@ -278,7 +278,14 @@ public class ProcessStation : MonoBehaviour
         activeRecipe = stationRecipe;
         processOwnerCarry = carry;
         processOwnerIsPlayerCarry = IsPlayerCarry(carry);
-        activeDuration = Mathf.Max(0.1f, durationSeconds);
+        float speedMult = 1f;
+        PlayerUpgradeService upgrades = PlayerUpgradeService.Instance;
+        if (upgrades == null && Application.isPlaying)
+            upgrades = PlayerUpgradeService.EnsureExists();
+        if (upgrades != null)
+            speedMult = upgrades.PrepDurationMultiplier;
+        // Speed upgrade shortens process time; burn window stays authored so food can still burn.
+        activeDuration = Mathf.Max(0.1f, durationSeconds * Mathf.Clamp(speedMult, 0.25f, 1f));
         activeBurnDuration = Mathf.Max(0.1f, burnDurationSeconds);
         startGameplayTime = GameSession.EnsureExists().GameplayTime;
         burnStartGameplayTime = 0f;
@@ -395,6 +402,12 @@ public class ProcessStation : MonoBehaviour
         UpdateProgressBar(0f, visible: true, depleting: true);
         RefreshStationVisual();
         Persist();
+    }
+
+    /// <summary>Aborts any in-progress work for level Retry / new game.</summary>
+    public void ForceClearForLevelRestart()
+    {
+        ClearProcess();
     }
 
     private void ClearProcess()

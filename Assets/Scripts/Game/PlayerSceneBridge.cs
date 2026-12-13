@@ -85,11 +85,27 @@ public class PlayerSceneBridge : MonoBehaviour
             if (rb != null)
             {
                 rb.linearVelocity = Vector2.zero;
+                rb.angularVelocity = 0f;
                 rb.position = chosen.position;
             }
 
             playerRoot.transform.position = chosen.position;
         }
+        else if (playerRoot != null)
+        {
+            Rigidbody2D rb = playerRoot.GetComponent<Rigidbody2D>();
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector2.zero;
+                rb.angularVelocity = 0f;
+            }
+        }
+
+        // Drop any held virtual-stick direction from the previous scene.
+        if (MobileTouchControls.Instance != null)
+            MobileTouchControls.Instance.ResetInputState();
+        else
+            MobileTouchInput.ClearMoveAxis();
 
         // Make sure the persistent player is active and renderable after a load.
         if (!playerRoot.activeSelf)

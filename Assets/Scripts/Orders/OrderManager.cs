@@ -70,6 +70,10 @@ public class OrderManager : MonoBehaviour
         if (customer == null)
             return null;
 
+        LevelDirector director = LevelDirector.Instance;
+        if (director != null && !director.AllowsGameplay)
+            return null;
+
         CustomerOrder existing = GetOrderForCustomerId(customer.CustomerId);
         if (existing != null)
         {
@@ -186,6 +190,10 @@ public class OrderManager : MonoBehaviour
         if (customer == null || !customer.IsWaitingForFood)
             return false;
 
+        LevelDirector director = LevelDirector.Instance;
+        if (director != null && !director.AllowsGameplay)
+            return false;
+
         CustomerOrder order = GetOrderForCustomerId(customer.CustomerId);
         if (order == null)
             return false;
@@ -211,7 +219,9 @@ public class OrderManager : MonoBehaviour
                 out missing,
                 allowAllReadyItems ? (IngredientId?)null : itemId))
         {
-            HudToast.Show(string.IsNullOrEmpty(missing) ? "Nothing to deliver!" : missing);
+            HudToast.Show(string.IsNullOrEmpty(missing)
+                ? "Nothing to deliver!"
+                : missing);
             return false;
         }
 
@@ -699,7 +709,7 @@ public class OrderManager : MonoBehaviour
     {
         LevelDirector director = LevelDirector.EnsureExists();
         if (director != null && director.CurrentDefinition != null)
-            return director.TakeNextPlannedOrder();
+            return SanitizeOrderLines(director.TakeNextPlannedOrder());
 
         List<OrderLine> lines = new List<OrderLine>();
         if (menu == null)
@@ -715,15 +725,95 @@ public class OrderManager : MonoBehaviour
             return lines;
         }
 
-        int itemCount = UnityEngine.Random.Range(minItemsPerOrder, Mathf.Max(minItemsPerOrder, maxItemsPerOrder) + 1);
-        for (int i = 0; i < itemCount; i++)
+        // Build under global product rules: max 1 burger, soda/fries 1–3 when present.
+        FoodItemData burger = menu.GetItemById("krabby_patty");
+        FoodItemData soda = menu.GetItemById("seafoam_soda");
+        FoodItemData fries = menu.GetItemById("coral_fries");
+
+        bool wantBurger = burger != null && burger.IsUnlocked(CurrentLevel) && UnityEngine.Random.value < 0.55f;
+        bool wantSoda = soda != null && soda.IsUnlocked(CurrentLevel) && UnityEngine.Random.value < 0.7f;
+        bool wantFries = fries != null && fries.IsUnlocked(CurrentLevel) && UnityEngine.Random.value < 0.55f;
+
+        LevelDefinition def = director != null ? director.CurrentDefinition : null;
+        if (def != null)
         {
-            FoodItemData item = unlockedBuffer[UnityEngine.Random.Range(0, unlockedBuffer.Count)];
-            OrderLine existingLine = FindLine(lines, item);
-            if (existingLine != null)
-                existingLine.AddOne();
+            if (def.maxBurgersPerCustomer <= 0) wantBurger = false;
+            if (def.maxSodasPerCustomer <= 0) wantSoda = false;
+            if (def.maxFriesPerCustomer <= 0) wantFries = false;
+        }
+
+        if (wantBurger)
+            lines.Add(new OrderLine(burger, 1));
+        if (wantSoda)
+        {
+            int maxS = def != null ? Mathf.Clamp(def.maxSodasPerCustomer, 1, 3) : 3;
+            int qty = UnityEngine.Random.Range(1, maxS + 1);
+            lines.Add(new OrderLine(soda, qty));
+        }
+        if (wantFries)
+        {
+            int maxF = def != null ? Mathf.Clamp(def.maxFriesPerCustomer, 1, 3) : 3;
+            int qty = UnityEngine.Random.Range(1, maxF + 1);
+            lines.Add(new OrderLine(fries, qty));
+        }
+
+        if (lines.Count == 0)
+        {
+            if (soda != null && soda.IsUnlocked(CurrentLevel))
+                lines.Add(new OrderLine(soda, 1));
+            else if (burger != null && burger.IsUnlocked(CurrentLevel))
+                lines.Add(new OrderLine(burger, 1));
+            else if (unlockedBuffer.Count > 0)
+                lines.Add(new OrderLine(unlockedBuffer[0], 1));
+        }
+
+        return SanitizeOrderLines(lines);
+    }
+
+    /// <summary>
+    /// Enforces global order limits regardless of planner source.
+    /// </summary>
+    public static List<OrderLine> SanitizeOrderLines(List<OrderLine> lines)
+    {
+        if (lines == null)
+            return new List<OrderLine>();
+
+        for (int i = lines.Count - 1; i >= 0; i--)
+        {
+            OrderLine line = lines[i];
+            if (line == null || line.Item == null || line.Quantity <= 0)
+            {
+                lines.RemoveAt(i);
+                continue;
+            }
+
+            string id = line.Item.ItemId ?? string.Empty;
+            if (id == "krabby_patty")
+            {
+                if (line.Quantity > 1)
+                    line.SetQuantity(1);
+            }
+            else if (id == "seafoam_soda" || id == "coral_fries")
+            {
+                int q = Mathf.Clamp(line.Quantity, 1, 3);
+                if (q != line.Quantity)
+                    line.SetQuantity(q);
+            }
+        }
+
+        // Collapse duplicate burger lines into one.
+        OrderLine firstBurger = null;
+        for (int i = lines.Count - 1; i >= 0; i--)
+        {
+            if (lines[i].Item == null || lines[i].Item.ItemId != "krabby_patty")
+                continue;
+            if (firstBurger == null)
+            {
+                firstBurger = lines[i];
+                firstBurger.SetQuantity(1);
+            }
             else
-                lines.Add(new OrderLine(item, 1));
+                lines.RemoveAt(i);
         }
 
         return lines;

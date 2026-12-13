@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Level complete overlay with configurable star sprites and Continue button.
+/// Level results overlay: stars, economy summary, customers, unlocks, Continue / Main Menu.
 /// </summary>
 public class LevelCompleteUI : MonoBehaviour
 {
@@ -28,12 +28,18 @@ public class LevelCompleteUI : MonoBehaviour
     private Image starsImage;
     private TextMeshProUGUI titleLabel;
     private TextMeshProUGUI detailLabel;
+    private TextMeshProUGUI resultsLabel;
     private TextMeshProUGUI unlockLabel;
     private Image continueImage;
     private Button continueButton;
     private TextMeshProUGUI continueLabel;
+    private Button mainMenuButton;
+    private TextMeshProUGUI mainMenuLabel;
     private bool built;
     private bool campaignComplete;
+    private LevelDefinition lastDefinition;
+    private int lastStars;
+    private int lastSatisfactionDelta;
 
     private void Awake()
     {
@@ -83,33 +89,78 @@ public class LevelCompleteUI : MonoBehaviour
 
     public void Show(LevelDefinition definition, int stars, int satisfactionDelta, bool campaignComplete)
     {
+        GameSession session = GameSession.EnsureExists();
+        LevelDirector director = LevelDirector.Instance;
+        int served = director != null ? director.CustomersPaidThisLevel : 0;
+        int abandoned = director != null ? director.CustomersAbandonedThisLevel : 0;
+        ShowResults(
+            definition,
+            stars,
+            satisfactionDelta,
+            session.LevelRevenueEarned,
+            session.LevelMoneySpent,
+            session.Money,
+            served,
+            abandoned,
+            session.SatisfactionScore,
+            campaignComplete);
+    }
+
+    public void ShowResults(
+        LevelDefinition definition,
+        int stars,
+        int satisfactionDelta,
+        float revenue,
+        float spent,
+        float balance,
+        int served,
+        int abandoned,
+        int satisfactionScore,
+        bool campaignComplete)
+    {
         EnsureBuilt();
+        EnsureResultsLabel();
         EnsureUnlockLabel();
+        EnsureMainMenuButton();
         this.campaignComplete = campaignComplete;
+        lastDefinition = definition;
+        lastStars = stars;
+        lastSatisfactionDelta = satisfactionDelta;
         root.SetActive(true);
+
+        LocalizationManager fonts = LocalizationManager.EnsureExists();
 
         if (titleLabel != null)
         {
             if (campaignComplete)
-                titleLabel.text = "Campaign Complete!";
+                fonts.ApplyText(titleLabel, "Campaign Complete!");
             else if (definition != null)
-                titleLabel.text = "Level " + definition.levelNumber + " Complete!";
+                fonts.ApplyText(titleLabel, "Level " + definition.levelNumber + " Results");
             else
-                titleLabel.text = "Level Complete!";
+                fonts.ApplyText(titleLabel, "Level Results");
         }
 
         if (detailLabel != null)
         {
-            if (campaignComplete)
-                detailLabel.text = "Satisfaction +" + satisfactionDelta + "  -  You cleared every level!";
-            else
-                detailLabel.text = "Satisfaction +" + satisfactionDelta;
+            fonts.ApplyText(detailLabel, "Stars: " + stars + "   Satisfaction +" + satisfactionDelta);
+        }
+
+        if (resultsLabel != null)
+        {
+            string body =
+                "Revenue: $" + revenue.ToString("0.##") + "\n"
+                + "Spent: $" + spent.ToString("0.##") + "\n"
+                + "Balance: $" + balance.ToString("0.##") + "\n"
+                + "Served: " + served + "   Left unhappy: " + abandoned + "\n"
+                + "Satisfaction: " + satisfactionScore;
+            fonts.ApplyText(resultsLabel, body);
+            resultsLabel.gameObject.SetActive(true);
         }
 
         string unlockText = BuildUnlockAnnouncement(definition, campaignComplete);
         if (unlockLabel != null)
         {
-            unlockLabel.text = unlockText;
+            fonts.ApplyText(unlockLabel, unlockText);
             unlockLabel.gameObject.SetActive(!string.IsNullOrEmpty(unlockText));
         }
 
@@ -127,13 +178,72 @@ public class LevelCompleteUI : MonoBehaviour
             continueImage.sprite = continueButtonSprite;
 
         if (continueLabel != null)
-            continueLabel.text = campaignComplete ? "Finish" : "Continue";
+            fonts.ApplyText(continueLabel, campaignComplete ? "Finish" : "Continue");
+        if (mainMenuLabel != null)
+            fonts.ApplyText(mainMenuLabel, "Main Menu");
     }
 
     /// <summary>
-    /// Session-only unlock copy shown when completing a level that unlocks features on Continue.
-    /// Uses the next level's authored definition for capacity text (not hardcoded capacities).
+    /// Main Menu history viewer — shows saved results or an empty state. No fabricated data.
     /// </summary>
+    public void ShowHistoryFromSave()
+    {
+        EnsureBuilt();
+        EnsureResultsLabel();
+        EnsureUnlockLabel();
+        EnsureMainMenuButton();
+        campaignComplete = false;
+        root.SetActive(true);
+
+        LocalizationManager fonts = LocalizationManager.EnsureExists();
+        if (titleLabel != null)
+            fonts.ApplyText(titleLabel, "Results");
+        if (detailLabel != null)
+            fonts.ApplyText(detailLabel, "Saved level history");
+
+        var results = GameSaveSystem.GetLevelResults();
+        if (results == null || results.Count == 0)
+        {
+            if (resultsLabel != null)
+            {
+                fonts.ApplyText(resultsLabel, "No saved results yet.\nComplete a level to see history here.");
+                resultsLabel.gameObject.SetActive(true);
+            }
+        }
+        else
+        {
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            for (int i = 0; i < results.Count; i++)
+            {
+                GameSaveSystem.LevelResultRecord r = results[i];
+                if (r == null)
+                    continue;
+                sb.Append("L").Append(r.LevelNumber)
+                    .Append("  ★").Append(r.Stars)
+                    .Append("  $").Append(r.FinalBalance.ToString("0.##"))
+                    .Append("  served ").Append(r.CustomersServed)
+                    .Append("  left ").Append(r.CustomersAbandoned);
+                if (i < results.Count - 1)
+                    sb.Append('\n');
+            }
+            if (resultsLabel != null)
+            {
+                fonts.ApplyText(resultsLabel, sb.ToString());
+                resultsLabel.gameObject.SetActive(true);
+            }
+        }
+
+        if (unlockLabel != null)
+            unlockLabel.gameObject.SetActive(false);
+        if (starsImage != null)
+            starsImage.enabled = false;
+        if (continueLabel != null)
+            fonts.ApplyText(continueLabel, "Close");
+        if (mainMenuLabel != null)
+            fonts.ApplyText(mainMenuLabel, "Main Menu");
+        campaignComplete = true; // Close acts as Finish (no ContinueToNextLevel)
+    }
+
     private static string BuildUnlockAnnouncement(LevelDefinition completed, bool isCampaignComplete)
     {
         if (isCampaignComplete || completed == null)
@@ -153,22 +263,20 @@ public class LevelCompleteUI : MonoBehaviour
 
         if (completed.levelNumber == 1)
         {
-            return "Unlocked for Level " + next.levelNumber + ":\n"
-                + "• Octopus Assistant\n"
-                + "• Ingredient Quality Upgrades";
+            return "Unlocked for Level " + next.levelNumber
+                + ":\n• Ingredient Quality Upgrades\n• Carry & Prep Speed upgrades";
         }
 
         if (completed.levelNumber == 2)
         {
-            return "Unlocked for Level " + next.levelNumber + ":\n"
-                + "• Fries orders return\n"
-                + "• Carry capacity: " + next.carryCapacity;
+            return "Unlocked for Level " + next.levelNumber
+                + ":\n• Fries orders return\n• Carry capacity: " + next.carryCapacity;
         }
 
         if (completed.levelNumber == 3)
         {
-            return "Level " + next.levelNumber + " — Final campaign challenge!\n"
-                + "All previous unlocks remain available.";
+            return "Level " + next.levelNumber
+                + " — Final campaign challenge!\nAll previous unlocks remain available.";
         }
 
         return string.Empty;
@@ -180,9 +288,8 @@ public class LevelCompleteUI : MonoBehaviour
             root.SetActive(false);
     }
 
-    /// <summary>
-    /// Prefab or prior builds may lack the unlock label; create it once under the panel.
-    /// </summary>
+    public bool IsVisible => root != null && root.activeSelf;
+
     private void EnsureUnlockLabel()
     {
         if (unlockLabel != null || root == null)
@@ -199,9 +306,56 @@ public class LevelCompleteUI : MonoBehaviour
             return;
         }
 
-        unlockLabel = CreateLabel(panel, "Unlocks", "", 16f, new Vector2(0f, -20f), new Vector2(400f, 72f));
+        unlockLabel = CreateLabel(panel, "Unlocks", "", 15.4f, new Vector2(0f, -95f), new Vector2(420f, 56f));
         unlockLabel.color = new Color(0.95f, 0.88f, 0.55f, 1f);
         unlockLabel.gameObject.SetActive(false);
+    }
+
+    private void EnsureResultsLabel()
+    {
+        if (resultsLabel != null || root == null)
+            return;
+        Transform panel = root.transform.Find("Panel");
+        if (panel == null)
+            return;
+        Transform existing = panel.Find("ResultsBody");
+        if (existing != null)
+        {
+            resultsLabel = existing.GetComponent<TextMeshProUGUI>();
+            return;
+        }
+        resultsLabel = CreateLabel(panel, "ResultsBody", "", 17.6f, new Vector2(0f, 20f), new Vector2(420f, 120f));
+        resultsLabel.alignment = TextAlignmentOptions.Center;
+    }
+
+    private void EnsureMainMenuButton()
+    {
+        if (mainMenuButton != null || root == null)
+            return;
+        Transform panel = root.transform.Find("Panel");
+        if (panel == null)
+            return;
+        Transform existing = panel.Find("MainMenuButton");
+        if (existing != null)
+        {
+            mainMenuButton = existing.GetComponent<Button>();
+            mainMenuLabel = existing.GetComponentInChildren<TextMeshProUGUI>();
+            return;
+        }
+
+        GameObject btnGo = new GameObject("MainMenuButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+        btnGo.transform.SetParent(panel, false);
+        RectTransform btnRt = btnGo.GetComponent<RectTransform>();
+        btnRt.anchorMin = new Vector2(0.5f, 0.5f);
+        btnRt.anchorMax = new Vector2(0.5f, 0.5f);
+        btnRt.anchoredPosition = new Vector2(110f, -175f);
+        btnRt.sizeDelta = new Vector2(180f, 52f);
+        Image img = btnGo.GetComponent<Image>();
+        img.color = new Color(0.35f, 0.4f, 0.48f, 1f);
+        mainMenuButton = btnGo.GetComponent<Button>();
+        mainMenuButton.targetGraphic = img;
+        mainMenuButton.onClick.AddListener(OnMainMenuClicked);
+        mainMenuLabel = CreateLabel(btnGo.transform, "Label", "Main Menu", 19.8f, Vector2.zero, new Vector2(160f, 36f));
     }
 
     private Sprite ResolveStarSprite(int stars)
@@ -219,9 +373,21 @@ public class LevelCompleteUI : MonoBehaviour
     {
         Hide();
         if (campaignComplete)
+        {
+            // Finish / Close from campaign complete or history view.
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "MainMenu")
+                SceneFader.EnsureExists().FadeToScene("MainMenu", null);
             return;
+        }
 
         LevelDirector.EnsureExists().ContinueToNextLevel();
+    }
+
+    private void OnMainMenuClicked()
+    {
+        Hide();
+        GameSaveSystem.SaveNow();
+        SceneFader.EnsureExists().FadeToScene("MainMenu", null);
     }
 
     private void EnsureBuilt()
@@ -236,6 +402,10 @@ public class LevelCompleteUI : MonoBehaviour
             canvas = canvasGo.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 200;
+            CanvasScaler scaler = canvasGo.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.5f;
             DontDestroyOnLoad(canvasGo);
         }
 
@@ -255,27 +425,29 @@ public class LevelCompleteUI : MonoBehaviour
         RectTransform panelRt = panel.GetComponent<RectTransform>();
         panelRt.anchorMin = new Vector2(0.5f, 0.5f);
         panelRt.anchorMax = new Vector2(0.5f, 0.5f);
-        panelRt.sizeDelta = new Vector2(440f, 400f);
+        panelRt.sizeDelta = new Vector2(520f, 520f);
         Image inner = panel.GetComponent<Image>();
         inner.color = new Color(0.12f, 0.1f, 0.08f, 0.96f);
         if (panelBackgroundSprite != null)
             inner.sprite = panelBackgroundSprite;
 
-        titleLabel = CreateLabel(panel.transform, "Title", "Level Complete!", 28f, new Vector2(0f, 150f), new Vector2(400f, 40f));
-        detailLabel = CreateLabel(panel.transform, "Detail", "", 18f, new Vector2(0f, 112f), new Vector2(380f, 28f));
+        // Text sizes are prior defaults × 1.1 (title 28→30.8, body 16→17.6, etc.).
+        titleLabel = CreateLabel(panel.transform, "Title", "Level Results", 30.8f, new Vector2(0f, 210f), new Vector2(480f, 40f));
+        detailLabel = CreateLabel(panel.transform, "Detail", "", 19.8f, new Vector2(0f, 170f), new Vector2(460f, 28f));
 
         GameObject starsGo = new GameObject("Stars", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
         starsGo.transform.SetParent(panel.transform, false);
         RectTransform starsRt = starsGo.GetComponent<RectTransform>();
         starsRt.anchorMin = new Vector2(0.5f, 0.5f);
         starsRt.anchorMax = new Vector2(0.5f, 0.5f);
-        starsRt.anchoredPosition = new Vector2(0f, 55f);
+        starsRt.anchoredPosition = new Vector2(0f, 120f);
         starsRt.sizeDelta = new Vector2(200f, 64f);
         starsImage = starsGo.GetComponent<Image>();
         starsImage.preserveAspect = true;
         starsImage.raycastTarget = false;
 
-        unlockLabel = CreateLabel(panel.transform, "Unlocks", "", 16f, new Vector2(0f, -20f), new Vector2(400f, 72f));
+        resultsLabel = CreateLabel(panel.transform, "ResultsBody", "", 17.6f, new Vector2(0f, 20f), new Vector2(460f, 120f));
+        unlockLabel = CreateLabel(panel.transform, "Unlocks", "", 15.4f, new Vector2(0f, -95f), new Vector2(460f, 56f));
         unlockLabel.color = new Color(0.95f, 0.88f, 0.55f, 1f);
         unlockLabel.gameObject.SetActive(false);
 
@@ -284,8 +456,8 @@ public class LevelCompleteUI : MonoBehaviour
         RectTransform btnRt = btnGo.GetComponent<RectTransform>();
         btnRt.anchorMin = new Vector2(0.5f, 0.5f);
         btnRt.anchorMax = new Vector2(0.5f, 0.5f);
-        btnRt.anchoredPosition = new Vector2(0f, -140f);
-        btnRt.sizeDelta = new Vector2(200f, 64f);
+        btnRt.anchoredPosition = new Vector2(-110f, -175f);
+        btnRt.sizeDelta = new Vector2(180f, 52f);
         continueImage = btnGo.GetComponent<Image>();
         continueImage.color = Color.white;
         if (continueButtonSprite != null)
@@ -295,8 +467,21 @@ public class LevelCompleteUI : MonoBehaviour
         continueButton = btnGo.GetComponent<Button>();
         continueButton.targetGraphic = continueImage;
         continueButton.onClick.AddListener(OnContinueClicked);
+        continueLabel = CreateLabel(btnGo.transform, "ContinueLabel", "Continue", 19.8f, Vector2.zero, new Vector2(160f, 36f));
 
-        continueLabel = CreateLabel(btnGo.transform, "ContinueLabel", "Continue", 22f, Vector2.zero, new Vector2(180f, 40f));
+        GameObject menuGo = new GameObject("MainMenuButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+        menuGo.transform.SetParent(panel.transform, false);
+        RectTransform menuRt = menuGo.GetComponent<RectTransform>();
+        menuRt.anchorMin = new Vector2(0.5f, 0.5f);
+        menuRt.anchorMax = new Vector2(0.5f, 0.5f);
+        menuRt.anchoredPosition = new Vector2(110f, -175f);
+        menuRt.sizeDelta = new Vector2(180f, 52f);
+        Image menuImg = menuGo.GetComponent<Image>();
+        menuImg.color = new Color(0.35f, 0.4f, 0.48f, 1f);
+        mainMenuButton = menuGo.GetComponent<Button>();
+        mainMenuButton.targetGraphic = menuImg;
+        mainMenuButton.onClick.AddListener(OnMainMenuClicked);
+        mainMenuLabel = CreateLabel(menuGo.transform, "Label", "Main Menu", 19.8f, Vector2.zero, new Vector2(160f, 36f));
 
         built = true;
     }

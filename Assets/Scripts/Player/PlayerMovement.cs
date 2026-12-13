@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Awake()
     {
+        MobileTouchControls.EnsureExists();
         rb = GetComponent<Rigidbody2D>();
         // Dynamic so the physics solver stops the player at walls, counters and customers;
         // kinematic bodies ignore collision response.
@@ -43,10 +44,17 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        float x = Input.GetAxisRaw("Horizontal");
-        float y = Input.GetAxisRaw("Vertical");
+        if (GamePauseController.Instance != null && GamePauseController.Instance.IsPaused)
+        {
+            movement = Vector2.zero;
+            UpdateAnimation();
+            return;
+        }
 
-        movement = new Vector2(x, y).normalized;
+        Vector2 keyboard = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+        Vector2 touch = MobileTouchInput.MoveAxis;
+        Vector2 combined = keyboard.sqrMagnitude >= touch.sqrMagnitude ? keyboard : touch;
+        movement = combined.sqrMagnitude > 0.0001f ? combined.normalized : Vector2.zero;
 
         if (movement != Vector2.zero)
         {
@@ -58,6 +66,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (GamePauseController.Instance != null && GamePauseController.Instance.IsPaused)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         rb.linearVelocity = movement * moveSpeed;
     }
 

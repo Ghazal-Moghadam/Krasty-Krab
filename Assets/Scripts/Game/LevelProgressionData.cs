@@ -1,18 +1,21 @@
 using UnityEngine;
 
 /// <summary>
-/// Configurable per-level customer spawn pacing. Create via Assets > Create > Krusty Krab > Level Progression.
+/// FALLBACK-ONLY spawn pacing when no LevelCatalog LevelDefinition is active.
+/// Authoritative campaign values live on Assets/Data/Levels/Level1–Level4
+/// (LevelDefinition via LevelDirector.CurrentDefinition). Keep these entries
+/// synchronized with those assets so accidental fallback use matches production.
 /// </summary>
 [CreateAssetMenu(fileName = "LevelProgression", menuName = "Krusty Krab/Level Progression")]
 public class LevelProgressionData : ScriptableObject
 {
     [SerializeField] private LevelSpawnSettings[] levels =
     {
-        new LevelSpawnSettings { level = 1, spawnInterval = 8f, maxCustomers = 3, patienceSeconds = 120f, registrationPatienceSeconds = 90f },
-        new LevelSpawnSettings { level = 2, spawnInterval = 6.5f, maxCustomers = 4, patienceSeconds = 100f, registrationPatienceSeconds = 75f },
-        new LevelSpawnSettings { level = 3, spawnInterval = 5f, maxCustomers = 5, patienceSeconds = 80f, registrationPatienceSeconds = 60f },
-        new LevelSpawnSettings { level = 4, spawnInterval = 4f, maxCustomers = 6, patienceSeconds = 60f, registrationPatienceSeconds = 45f },
-        new LevelSpawnSettings { level = 5, spawnInterval = 3.2f, maxCustomers = 8, patienceSeconds = 45f, registrationPatienceSeconds = 35f }
+        // Mirrored from Level1–Level4.asset (concurrentCustomerCap → maxCustomers).
+        new LevelSpawnSettings { level = 1, spawnInterval = 6f, maxCustomers = 2, patienceSeconds = 180f, registrationPatienceSeconds = 135f, carryCapacity = 10 },
+        new LevelSpawnSettings { level = 2, spawnInterval = 5.5f, maxCustomers = 3, patienceSeconds = 150f, registrationPatienceSeconds = 110f, carryCapacity = 13 },
+        new LevelSpawnSettings { level = 3, spawnInterval = 5f, maxCustomers = 3, patienceSeconds = 80f, registrationPatienceSeconds = 60f, carryCapacity = 16 },
+        new LevelSpawnSettings { level = 4, spawnInterval = 4.5f, maxCustomers = 4, patienceSeconds = 65f, registrationPatienceSeconds = 50f, carryCapacity = 19 }
     };
 
     public LevelSpawnSettings GetSettings(int level)

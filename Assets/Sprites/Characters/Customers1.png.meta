@@ -966,9 +966,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 198
-        y: 188
+        y: 204
         width: 95
-        height: 172
+        height: 156
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1077,7 +1077,7 @@ TextureImporter:
         serializedVersion: 2
         x: 685
         y: 193
-        width: 95
+        width: 70
         height: 170
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -1229,10 +1229,10 @@ TextureImporter:
       name: Customers1_47
       rect:
         serializedVersion: 2
-        x: 0
+        x: 4
         y: 12
-        width: 96
-        height: 164
+        width: 92
+        height: 161
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1274,9 +1274,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 204
-        y: 0
+        y: 16
         width: 93
-        height: 177
+        height: 161
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1406,9 +1406,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 484
-        y: 11
+        y: 14
         width: 92
-        height: 157
+        height: 154
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1428,9 +1428,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 578
-        y: 12
+        y: 13
         width: 92
-        height: 153
+        height: 152
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1472,9 +1472,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1143
-        y: 0
+        y: 14
         width: 95
-        height: 171
+        height: 157
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

@@ -24,12 +24,23 @@ public class MainMenuController : MonoBehaviour
     private bool starting;
     private bool built;
     private Button playButton;
+    private Button continueButton;
+    private Button resultsButton;
+    private TextMeshProUGUI titleLabel;
+    private TextMeshProUGUI subtitleLabel;
+    private TextMeshProUGUI playLabel;
+    private TextMeshProUGUI continueLabel;
+    private TextMeshProUGUI resultsLabel;
+    private TextMeshProUGUI tipLabel;
 
     private void Awake()
     {
         EnsureEventSystem();
-        EnsureCamera();
+        EnsureCamera(); // AudioListener must exist before BGM Play.
+        LocalizationManager.EnsureExists();
+        AudioSettingsManager.EnsureExists();
         EnsureBuilt();
+        RefreshEnglishUi();
     }
 
     private void OnEnable()
@@ -37,6 +48,70 @@ public class MainMenuController : MonoBehaviour
         starting = false;
         if (playButton != null)
             playButton.interactable = true;
+        RefreshEnglishUi();
+        ApplyRecipePanelPositions();
+        // Ensure BGM starts on MainMenu even when the manager already existed (return from gameplay).
+        AudioSettingsManager.EnsureExists().RefreshForActiveScene(forceRestart: true);
+    }
+
+    /// <summary>Keeps recipe panel Y positions correct even if the menu was built earlier in the session.</summary>
+    private void ApplyRecipePanelPositions()
+    {
+        Canvas canvas = GetComponentInChildren<Canvas>();
+        if (canvas == null)
+            return;
+
+        Transform burger = canvas.transform.Find("BurgerRecipePanel");
+        if (burger != null)
+        {
+            RectTransform rt = burger as RectTransform;
+            if (rt != null)
+                rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, -250f);
+        }
+
+        Transform fries = canvas.transform.Find("FriesRecipePanel");
+        if (fries != null)
+        {
+            RectTransform rt = fries as RectTransform;
+            if (rt != null)
+                rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, 380f);
+        }
+    }
+
+    private void RefreshEnglishUi()
+    {
+        LocalizationManager fonts = LocalizationManager.EnsureExists();
+        fonts.ApplyFontToAllOpenUi();
+        if (titleLabel != null)
+            fonts.ApplyText(titleLabel, "Krusty Krab");
+        if (subtitleLabel != null)
+            fonts.ApplyText(subtitleLabel, "Restaurant Management");
+        if (playLabel != null)
+            fonts.ApplyText(playLabel, "New Game");
+        if (continueLabel != null)
+            fonts.ApplyText(continueLabel, "Continue");
+        if (resultsLabel != null)
+            fonts.ApplyText(resultsLabel, "Results");
+        if (tipLabel != null)
+            fonts.ApplyText(tipLabel, "Learn the recipes, then manage the grill.");
+        if (continueButton != null)
+            continueButton.interactable = GameSaveSystem.HasSaveFile() && GameSaveSystem.Current.HasCampaignProgress;
+        RemoveLanguageControls();
+    }
+
+    private void RemoveLanguageControls()
+    {
+        Canvas canvas = GetComponentInChildren<Canvas>();
+        if (canvas == null)
+            return;
+
+        Transform panel = canvas.transform.Find("Panel");
+        if (panel == null)
+            return;
+
+        Transform lang = panel.Find("LanguageButton");
+        if (lang != null)
+            Destroy(lang.gameObject);
     }
 
     public void OnPlayClicked()
@@ -47,9 +122,33 @@ public class MainMenuController : MonoBehaviour
         starting = true;
         if (playButton != null)
             playButton.interactable = false;
+        if (continueButton != null)
+            continueButton.interactable = false;
 
         CampaignEntry.RequestStartNewGame();
         SceneFader.EnsureExists().FadeToScene(RestaurantSceneName, null);
+    }
+
+    public void OnContinueClicked()
+    {
+        if (starting)
+            return;
+        if (!GameSaveSystem.HasSaveFile() || !GameSaveSystem.Current.HasCampaignProgress)
+            return;
+
+        starting = true;
+        if (playButton != null)
+            playButton.interactable = false;
+        if (continueButton != null)
+            continueButton.interactable = false;
+
+        CampaignEntry.RequestContinueFromSave();
+        SceneFader.EnsureExists().FadeToScene(RestaurantSceneName, null);
+    }
+
+    public void OnResultsClicked()
+    {
+        LevelCompleteUI.EnsureExists().ShowHistoryFromSave();
     }
 
     private void EnsureBuilt()
@@ -95,14 +194,14 @@ public class MainMenuController : MonoBehaviour
             panel.sprite = panelSprite;
         panel.raycastTarget = false;
 
-        TextMeshProUGUI title = CreateLabel(
-            panel.transform, "Title", "Krusty Krab", 54f, new Vector2(0f, 130f), new Vector2(500f, 80f));
-        title.fontStyle = FontStyles.Bold;
-        title.color = new Color(1f, 0.85f, 0.25f, 1f);
+        titleLabel = CreateLabel(
+            panel.transform, "Title", "Krusty Krab", 64f, new Vector2(0f, 130f), new Vector2(500f, 80f));
+        titleLabel.fontStyle = FontStyles.Bold;
+        titleLabel.color = new Color(1f, 0.85f, 0.25f, 1f);
 
-        TextMeshProUGUI subtitle = CreateLabel(
-            panel.transform, "Subtitle", "Restaurant Management", 22f, new Vector2(0f, 78f), new Vector2(480f, 36f));
-        subtitle.color = new Color(0.85f, 0.92f, 0.95f, 0.95f);
+        subtitleLabel = CreateLabel(
+            panel.transform, "Subtitle", "Restaurant Management", 32f, new Vector2(0f, 78f), new Vector2(480f, 36f));
+        subtitleLabel.color = new Color(0.85f, 0.92f, 0.95f, 0.95f);
 
         GameObject playGo = new GameObject(
             "PlayButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -111,8 +210,8 @@ public class MainMenuController : MonoBehaviour
         playRt.anchorMin = new Vector2(0.5f, 0.5f);
         playRt.anchorMax = new Vector2(0.5f, 0.5f);
         playRt.pivot = new Vector2(0.5f, 0.5f);
-        playRt.anchoredPosition = new Vector2(0f, -10f);
-        playRt.sizeDelta = new Vector2(240f, 72f);
+        playRt.anchoredPosition = new Vector2(0f, 20f);
+        playRt.sizeDelta = new Vector2(240f, 64f);
 
         Image playImage = playGo.GetComponent<Image>();
         if (playButtonSprite != null)
@@ -129,22 +228,53 @@ public class MainMenuController : MonoBehaviour
         playButton.targetGraphic = playImage;
         playButton.onClick.AddListener(OnPlayClicked);
 
-        TextMeshProUGUI playLabel = CreateLabel(
-            playGo.transform, "PlayLabel", "Play", 30f, Vector2.zero, new Vector2(200f, 48f));
+        playLabel = CreateLabel(
+            playGo.transform, "PlayLabel", "New Game", 32f, Vector2.zero, new Vector2(200f, 48f));
         playLabel.fontStyle = FontStyles.Bold;
 
-        TextMeshProUGUI tip = CreateLabel(
+        GameObject contGo = new GameObject(
+            "ContinueButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+        contGo.transform.SetParent(panel.transform, false);
+        RectTransform contRt = contGo.GetComponent<RectTransform>();
+        contRt.anchorMin = new Vector2(0.5f, 0.5f);
+        contRt.anchorMax = new Vector2(0.5f, 0.5f);
+        contRt.anchoredPosition = new Vector2(0f, -50f);
+        contRt.sizeDelta = new Vector2(240f, 52f);
+        Image contImg = contGo.GetComponent<Image>();
+        contImg.color = new Color(0.25f, 0.55f, 0.45f, 1f);
+        continueButton = contGo.GetComponent<Button>();
+        continueButton.targetGraphic = contImg;
+        continueButton.onClick.AddListener(OnContinueClicked);
+        continueLabel = CreateLabel(contGo.transform, "ContinueLabel", "Continue", 26f, Vector2.zero, new Vector2(200f, 40f));
+
+        GameObject resultsGo = new GameObject(
+            "ResultsButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+        resultsGo.transform.SetParent(panel.transform, false);
+        RectTransform resultsRt = resultsGo.GetComponent<RectTransform>();
+        resultsRt.anchorMin = new Vector2(0.5f, 0.5f);
+        resultsRt.anchorMax = new Vector2(0.5f, 0.5f);
+        resultsRt.anchoredPosition = new Vector2(0f, -110f);
+        resultsRt.sizeDelta = new Vector2(240f, 48f);
+        Image resultsImg = resultsGo.GetComponent<Image>();
+        resultsImg.color = new Color(0.35f, 0.4f, 0.5f, 1f);
+        resultsButton = resultsGo.GetComponent<Button>();
+        resultsButton.targetGraphic = resultsImg;
+        resultsButton.onClick.AddListener(OnResultsClicked);
+        resultsLabel = CreateLabel(resultsGo.transform, "ResultsLabel", "Results", 24f, Vector2.zero, new Vector2(200f, 36f));
+
+        tipLabel = CreateLabel(
             panel.transform,
             "Tip",
             "Learn the recipes, then manage the grill.",
-            16f,
-            new Vector2(0f, -100f),
-            new Vector2(480f, 40f));
-        tip.color = new Color(0.75f, 0.8f, 0.85f, 0.85f);
+            22f,
+            new Vector2(0f, -165f),
+            new Vector2(480f, 36f));
+        tipLabel.color = new Color(0.75f, 0.8f, 0.85f, 0.85f);
 
         BuildRecipeGuides(root);
 
         built = true;
+        LocalizationManager.EnsureExists().ApplyFontToAllOpenUi();
     }
 
     private void EnsureKitchenDecor(Transform root)
@@ -174,7 +304,7 @@ public class MainMenuController : MonoBehaviour
             coralFries = LoadFoodAsset("Assets/Data/Food/CoralFries.asset");
 
         RectTransform burgerPanel = CreateRecipePanel(
-            root, "BurgerRecipePanel", new Vector2(-360f, -350f), new Vector2(520f, 220f), Vector3.one);
+            root, "BurgerRecipePanel", new Vector2(-360f, -250f), new Vector2(520f, 220f), Vector3.one);
 
         RecipeStep[] burgerSteps =
         {
@@ -190,7 +320,7 @@ public class MainMenuController : MonoBehaviour
         RectTransform friesPanel = CreateRecipePanel(
             root,
             "FriesRecipePanel",
-            new Vector2(-360f, 410f),
+            new Vector2(-360f, 380f),
             new Vector2(520f, 200f),
             new Vector3(0.87f, 0.87f, 0.87f));
 
@@ -305,10 +435,10 @@ public class MainMenuController : MonoBehaviour
         GameObject labelGo = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI), typeof(LayoutElement));
         labelGo.transform.SetParent(cell.transform, false);
         LayoutElement labelLe = labelGo.GetComponent<LayoutElement>();
-        labelLe.preferredHeight = 28f;
+        labelLe.preferredHeight = 38f;
         TextMeshProUGUI label = labelGo.GetComponent<TextMeshProUGUI>();
         label.text = step.Label;
-        label.fontSize = 14f;
+        label.fontSize = 24f;
         label.alignment = TextAlignmentOptions.Center;
         label.color = new Color(0.9f, 0.93f, 0.95f, 1f);
         label.raycastTarget = false;
@@ -323,7 +453,7 @@ public class MainMenuController : MonoBehaviour
         arrowLe.preferredHeight = 56f;
         TextMeshProUGUI arrow = arrowGo.GetComponent<TextMeshProUGUI>();
         arrow.text = ">";
-        arrow.fontSize = 28f;
+        arrow.fontSize = 38f;
         arrow.fontStyle = FontStyles.Bold;
         arrow.alignment = TextAlignmentOptions.Center;
         arrow.color = new Color(1f, 0.85f, 0.35f, 0.95f);
@@ -423,15 +553,20 @@ public class MainMenuController : MonoBehaviour
 
     private static void EnsureCamera()
     {
-        if (Camera.main != null)
-            return;
+        Camera cam = Camera.main;
+        if (cam == null)
+        {
+            GameObject camGo = new GameObject("Main Camera");
+            camGo.tag = "MainCamera";
+            cam = camGo.AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.04f, 0.2f, 0.32f, 1f);
+            cam.orthographic = true;
+        }
 
-        GameObject camGo = new GameObject("Main Camera");
-        camGo.tag = "MainCamera";
-        Camera cam = camGo.AddComponent<Camera>();
-        cam.clearFlags = CameraClearFlags.SolidColor;
-        cam.backgroundColor = new Color(0.04f, 0.2f, 0.32f, 1f);
-        cam.orthographic = true;
+        // MainMenu scene camera historically lacked an AudioListener — without it BGM is silent.
+        if (cam.GetComponent<AudioListener>() == null)
+            cam.gameObject.AddComponent<AudioListener>();
     }
 
     private readonly struct RecipeStep

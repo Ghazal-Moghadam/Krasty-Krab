@@ -1,3 +1,5 @@
+using UnityEngine;
+
 /// <summary>
 /// One line of an order, e.g. "2 x Krabby Patty".
 /// Tracks how many of this item have already been delivered.
@@ -32,6 +34,13 @@ public class OrderLine
     public void AddOne()
     {
         Quantity++;
+    }
+
+    public void SetQuantity(int quantity)
+    {
+        Quantity = Mathf.Max(0, quantity);
+        if (DeliveredQuantity > Quantity)
+            DeliveredQuantity = Quantity;
     }
 
     public bool RemoveOne()

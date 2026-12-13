@@ -1,0 +1,18 @@
+HOW TO EDIT CUSTOMER ANIMATIONS
+================================
+
+Manual .anim edits under each skin folder are the source of truth.
+Animator Controllers already reference those clips — no Sync / rebuild step.
+
+1) Project window → Assets/Animations/Customer/Skins/<SkinName>/
+2) Select <SkinName>_Walk_Down.anim (or any Idle/Walk direction clip).
+3) Menu: Window → Animation → Animation  (or Ctrl+6).
+4) Optional: double-click <SkinName>_Edit.prefab for Prefab Mode preview,
+   then pick the clip in the Animation window dropdown.
+5) Edit Sprite keyframes / Samples / timing → Save (Ctrl+S).
+6) Play Mode uses the saved clips automatically via each skin's Animator Controller.
+
+Patrick lives at Assets/Animations/Customer/ (not under Skins/).
+
+Do not run any project menu that rebuilds customer animations — those tools were removed
+so finalized manual edits are not overwritten.

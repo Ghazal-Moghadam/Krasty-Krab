@@ -57,6 +57,7 @@ public class StationActionPanel : MonoBehaviour
     private bool hooked;
 
     public bool IsOpen => section != null && section.gameObject.activeSelf && mode != Mode.None;
+    public Mode CurrentMode => mode;
 
     private void Awake()
     {
@@ -505,32 +506,37 @@ public class StationActionPanel : MonoBehaviour
         PlayerCarryInventory carry = InventoryStock.EnsureExists().Carry;
         string carryText = carry != null ? carry.TotalUnits + "/" + carry.MaxCapacity : "0/0";
 
+        string hint;
         if (mode == Mode.Process && processStation != null)
         {
             if (processStation.HasOutputReady)
             {
                 if (processStation.IsBurnt)
-                    hintLabel.text = "Burnt! Tap to take  -  Carry " + carryText;
+                    hint = "Burnt! Tap to take  -  Carry " + carryText;
                 else if (processStation.IsBurnCountdownActive)
-                    hintLabel.text = "Ready! Collect before it burns  -  Carry " + carryText;
+                    hint = "Ready! Collect before it burns  -  Carry " + carryText;
                 else
-                    hintLabel.text = "Tap to take  -  Carry " + carryText;
+                    hint = "Tap to take  -  Carry " + carryText;
             }
             else if (processStation.IsBusy)
-                hintLabel.text = VerbFor(processStation.Kind) + "ing...  -  Carry " + carryText;
+                hint = VerbFor(processStation.Kind) + "ing...  -  Carry " + carryText;
             else
-                hintLabel.text = "Tap to " + VerbFor(processStation.Kind) + "  -  Carry " + carryText;
+                hint = "Tap to " + VerbFor(processStation.Kind) + "  -  Carry " + carryText;
         }
         else if (mode == Mode.Assembly)
-            hintLabel.text = "Assemble Krabby Patty  -  Carry " + carryText;
+            hint = "Assemble Krabby Patty  -  Carry " + carryText;
         else if (mode == Mode.Disposal)
-            hintLabel.text = "Dispose $1 each  -  Carry " + carryText;
+            hint = "Dispose $1 each  -  Carry " + carryText;
         else if (mode == Mode.UsedPlate)
-            hintLabel.text = "Tap to collect used plate  -  Carry " + carryText;
+            hint = "Tap to collect used plate  -  Carry " + carryText;
         else if (mode == Mode.Deliver)
-            hintLabel.text = "Tap to deliver order  -  Carry " + carryText;
+            hint = "Tap to deliver order  -  Carry " + carryText;
         else if (mode == Mode.DirtyTable)
-            hintLabel.text = "Tap to clean dirty table  -  Carry " + carryText;
+            hint = "Tap to clean dirty table  -  Carry " + carryText;
+        else
+            hint = string.Empty;
+
+        LocalizationManager.EnsureExists().ApplyText(hintLabel, hint);
     }
 
     private void RebuildProcessEntries()
@@ -767,6 +773,7 @@ public class StationActionPanel : MonoBehaviour
 
     private static string VerbFor(ProcessStation.StationKind kind)
     {
+        // Busy template appends "ing"; keep lowercase English verb stems.
         switch (kind)
         {
             case ProcessStation.StationKind.Wash: return "wash";

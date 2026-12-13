@@ -58,10 +58,20 @@ public class PlayerCarryInventory : MonoBehaviour
 
         LevelSpawnSettings settings = GameSession.EnsureExists().GetSpawnSettings();
         // Only an exact level entry overrides; levels past the table keep growing by the formula.
+        int levelCapacity;
         if (settings != null && settings.level == level && settings.carryCapacity > 0)
-            return settings.carryCapacity;
+            levelCapacity = settings.carryCapacity;
+        else
+            levelCapacity = baseCapacity + (level - 1) * capacityPerLevel;
 
-        return baseCapacity + (level - 1) * capacityPerLevel;
+        int upgradeBonus = 0;
+        PlayerUpgradeService upgrades = PlayerUpgradeService.Instance;
+        if (upgrades == null && Application.isPlaying)
+            upgrades = PlayerUpgradeService.EnsureExists();
+        if (upgrades != null)
+            upgradeBonus = upgrades.CarryCapacityBonus;
+
+        return Mathf.Max(1, levelCapacity + upgradeBonus);
     }
 
     public void SetFixedCapacityOverride(int capacity)

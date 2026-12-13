@@ -70,6 +70,29 @@ public class CustomerController : MonoBehaviour
         }
     }
     public float PatienceNormalized => maxPatienceSeconds > 0f ? Mathf.Clamp01(PatienceRemaining / maxPatienceSeconds) : 0f;
+    /// <summary>True when food-wait patience has entered the late warning window.</summary>
+    public bool IsOrderLate
+    {
+        get
+        {
+            if (IsPatienceDisabledForLevel())
+                return false;
+            if (!IsWaitingForFood || patienceDeadlineGameplay < 0f)
+                return false;
+            return PatienceNormalized <= 0.35f;
+        }
+    }
+    public bool IsRegistrationLate
+    {
+        get
+        {
+            if (IsPatienceDisabledForLevel())
+                return false;
+            if (!NeedsOrderRegistration || registrationPatienceDeadlineGameplay < 0f)
+                return false;
+            return RegistrationPatienceNormalized <= 0.35f;
+        }
+    }
     public float RegistrationPatienceDeadlineGameplay => registrationPatienceDeadlineGameplay;
     public float RegistrationPatienceRemaining
     {
@@ -338,6 +361,10 @@ public class CustomerController : MonoBehaviour
         if (state != CustomerState.WaitingForOrderRegistration)
             return false;
 
+        LevelDirector director = LevelDirector.Instance;
+        if (director != null && !director.AllowsGameplay)
+            return false;
+
         OrderManager orders = Orders;
         if (orders == null)
             return false;
@@ -351,8 +378,16 @@ public class CustomerController : MonoBehaviour
         registrationProgress = 1f;
         registrationPatiencePausedRemaining = -1f;
         registrationPatienceDeadlineGameplay = -1f;
-        maxPatienceSeconds = GameSession.EnsureExists().GetPatienceForCurrentLevel();
-        patienceDeadlineGameplay = GameSession.EnsureExists().GameplayTime + maxPatienceSeconds;
+        if (IsPatienceDisabledForLevel())
+        {
+            maxPatienceSeconds = 0f;
+            patienceDeadlineGameplay = -1f;
+        }
+        else
+        {
+            maxPatienceSeconds = GameSession.EnsureExists().GetPatienceForCurrentLevel();
+            patienceDeadlineGameplay = GameSession.EnsureExists().GameplayTime + maxPatienceSeconds;
+        }
         SetState(CustomerState.WaitingForFood);
         RefreshOverhead();
         SyncRecord();
@@ -657,9 +692,17 @@ public class CustomerController : MonoBehaviour
     private void BeginWaitingForOrderRegistration()
     {
         SetState(CustomerState.WaitingForOrderRegistration);
-        maxRegistrationPatienceSeconds = GameSession.EnsureExists().GetRegistrationPatienceForCurrentLevel();
-        registrationPatienceDeadlineGameplay =
-            GameSession.EnsureExists().GameplayTime + maxRegistrationPatienceSeconds;
+        if (IsPatienceDisabledForLevel())
+        {
+            maxRegistrationPatienceSeconds = 0f;
+            registrationPatienceDeadlineGameplay = -1f;
+        }
+        else
+        {
+            maxRegistrationPatienceSeconds = GameSession.EnsureExists().GetRegistrationPatienceForCurrentLevel();
+            registrationPatienceDeadlineGameplay =
+                GameSession.EnsureExists().GameplayTime + maxRegistrationPatienceSeconds;
+        }
         isRegisteringOrder = false;
         registrationProgress = 0f;
         RefreshOverhead();
@@ -668,6 +711,8 @@ public class CustomerController : MonoBehaviour
 
     private void UpdateRegistrationPatience()
     {
+        if (IsPatienceDisabledForLevel())
+            return;
         if (registrationPatienceDeadlineGameplay < 0f || hasRegisteredOrder)
             return;
 
@@ -683,6 +728,8 @@ public class CustomerController : MonoBehaviour
 
     private void UpdatePatience()
     {
+        if (IsPatienceDisabledForLevel())
+            return;
         if (patienceDeadlineGameplay < 0f)
             return;
 
@@ -690,6 +737,14 @@ public class CustomerController : MonoBehaviour
             return;
 
         BecomeDissatisfied();
+    }
+
+    public static bool IsPatienceDisabledForLevel()
+    {
+        LevelDirector director = LevelDirector.Instance;
+        if (director != null && director.CurrentDefinition != null)
+            return director.CurrentDefinition.disableCustomerPatience;
+        return GameSession.EnsureExists().CurrentLevel <= 1;
     }
 
     private void BecomeDissatisfied()
@@ -759,24 +814,78 @@ public class CustomerController : MonoBehaviour
 
         if (!hasPaid)
         {
-            float payment = order != null ? order.TotalPrice : 0f;
-            GameSession session = GameSession.EnsureExists();
-            session.AddMoney(payment);
-            session.AddSatisfaction(1);
-            hasPaid = true;
-            LevelDirector.EnsureExists().NotifyCustomerPaid();
-
-            if (Orders != null && order != null)
+            LevelDirector director = LevelDirector.EnsureExists();
+            // After Game Over, cashier may finish leaving but must not change money/score.
+            if (director != null && director.AllowsGameplay)
             {
-                Orders.MarkPaid(order);
-                Orders.RemoveOrder(order);
-            }
+                float payment = ResolveCashierPaymentAmount();
+                GameSession session = GameSession.EnsureExists();
+                // Owner / doesNotPay resolves to 0; AddMoney no-ops on non-positive amounts.
+                session.AddMoney(payment);
+                session.AddSatisfaction(1);
+                hasPaid = true;
+                director.NotifyCustomerPaid();
 
-            order = null;
-            hasRegisteredOrder = false;
+                if (Orders != null && order != null)
+                {
+                    Orders.MarkPaid(order);
+                    Orders.RemoveOrder(order);
+                }
+
+                order = null;
+                hasRegisteredOrder = false;
+            }
+            else
+            {
+                hasPaid = true;
+                if (Orders != null && order != null)
+                {
+                    Orders.RemoveOrder(order);
+                }
+
+                order = null;
+                hasRegisteredOrder = false;
+            }
         }
 
         BeginLeavingAfterPayment();
+    }
+
+    /// <summary>
+    /// Cashier payout once: owner skins pay $0; Patrick uses paymentMultiplier (2x); others 1x.
+    /// </summary>
+    private float ResolveCashierPaymentAmount()
+    {
+        if (DoesNotPay())
+            return 0f;
+
+        float payment = order != null ? order.TotalPrice : 0f;
+        return payment * ResolvePaymentMultiplier();
+    }
+
+    private bool DoesNotPay()
+    {
+        if (skinApplier != null && skinApplier.ActiveSkin != null)
+        {
+            if (skinApplier.ActiveSkin.doesNotPay)
+                return true;
+            // Mr. Krab always owns the restaurant even if the authored flag was missed.
+            if (CustomerSpawner.IsMrKrabSkinPublic(skinApplier.ActiveSkin))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Special customers (Patrick 2x) multiply cashier payout once. Owner skins never reach here.
+    /// Falls back to 1x when no skin multiplier is authored.
+    /// </summary>
+    private float ResolvePaymentMultiplier()
+    {
+        if (skinApplier != null && skinApplier.ActiveSkin != null)
+            return Mathf.Max(1f, skinApplier.ActiveSkin.paymentMultiplier);
+        return 1f;
     }
 
     private void HandleArrived()
@@ -878,6 +987,8 @@ public class CustomerController : MonoBehaviour
             return;
 
         record.State = state;
+        if (!string.IsNullOrWhiteSpace(SkinId))
+            record.SkinId = SkinId;
         record.Position = transform.position;
         record.IsSitting = movement != null && movement.IsSitting;
         record.SeatIndex = seatIndex;

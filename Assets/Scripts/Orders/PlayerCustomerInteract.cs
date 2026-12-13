@@ -91,7 +91,8 @@ public class PlayerCustomerInteract : MonoBehaviour
 
     private void UpdateDeliveryKey()
     {
-        if (!Input.GetKeyDown(deliverKey) || orderManager == null)
+        bool pressed = Input.GetKeyDown(deliverKey) || MobileTouchInput.GetInteractDown();
+        if (!pressed || orderManager == null)
             return;
 
         CustomerController deliverTarget = activeDelivery != null

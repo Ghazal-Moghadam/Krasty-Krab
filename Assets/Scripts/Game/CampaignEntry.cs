@@ -7,10 +7,26 @@
 public static class CampaignEntry
 {
     public static bool PendingStartNewGame { get; private set; }
+    public static bool PendingContinueSave { get; private set; }
 
     public static void RequestStartNewGame()
     {
         PendingStartNewGame = true;
+        PendingContinueSave = false;
+    }
+
+    public static void RequestContinueFromSave()
+    {
+        PendingContinueSave = true;
+        PendingStartNewGame = false;
+    }
+
+    public static bool ConsumePendingContinueSave()
+    {
+        if (!PendingContinueSave)
+            return false;
+        PendingContinueSave = false;
+        return true;
     }
 
     public static bool ConsumePendingStartNewGame()
@@ -20,6 +36,12 @@ public static class CampaignEntry
 
         PendingStartNewGame = false;
         return true;
+    }
+
+    /// <summary>Clears a pending request without starting a campaign.</summary>
+    public static void ClearPendingStartNewGame()
+    {
+        PendingStartNewGame = false;
     }
 
 #if UNITY_EDITOR

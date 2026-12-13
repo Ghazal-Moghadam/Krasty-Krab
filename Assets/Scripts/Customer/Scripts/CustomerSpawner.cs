@@ -4,6 +4,12 @@ using UnityEngine.SceneManagement;
 
 public class CustomerSpawner : MonoBehaviour
 {
+    /// <summary>
+    /// Hard restaurant capacity: maximum simultaneous customers inside the restaurant.
+    /// Level concurrent caps may be lower, never higher than this.
+    /// </summary>
+    public const int GlobalMaxSimultaneousCustomers = 6;
+
     [SerializeField] private GameObject customerPrefab;
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private Transform orderStandPoint;
@@ -30,7 +36,8 @@ public class CustomerSpawner : MonoBehaviour
     private float activeSpawnInterval;
     private int activeMaxCustomers;
     private bool restoredThisLoad;
-    private int lastPickedSkinIndex = -1;
+    private bool patrickUsedThisLevel;
+    private bool mrKrabUsedThisLevel;
 
     public Transform SpawnPoint => spawnPoint;
     public Transform KitchenEntrance => kitchenEntrance;
@@ -121,7 +128,7 @@ public class CustomerSpawner : MonoBehaviour
             return;
 
         int pendingOrLive = CustomerManager.EnsureExists().CountLiveOrPending();
-        if (pendingOrLive >= activeMaxCustomers)
+        if (pendingOrLive >= GetEffectiveConcurrentCap())
             return;
 
         if (GetFreeSeatIndex() < 0)
@@ -135,28 +142,49 @@ public class CustomerSpawner : MonoBehaviour
         spawnTimer = activeSpawnInterval;
     }
 
+    /// <summary>
+    /// Effective simultaneous customer cap: min(level concurrent, seat count, global 12).
+    /// </summary>
+    public int GetEffectiveConcurrentCap()
+    {
+        int seatCap = seatPoints != null ? seatPoints.Length : 0;
+        int levelCap = Mathf.Max(0, activeMaxCustomers);
+        int cap = Mathf.Min(levelCap, GlobalMaxSimultaneousCustomers);
+        if (seatCap > 0)
+            cap = Mathf.Min(cap, seatCap);
+        return Mathf.Max(0, cap);
+    }
+
+    public int ConfiguredSeatCount => seatPoints != null ? seatPoints.Length : 0;
+
     private void RefreshLevelSettings()
     {
-        LevelDirector director = LevelDirector.Instance;
+        LevelDirector director = LevelDirector.EnsureExists();
         if (director != null && director.CurrentDefinition != null)
         {
             LevelSpawnSettings settings = director.GetSpawnSettingsOrFallback();
             activeSpawnInterval = settings.spawnInterval;
-            activeMaxCustomers = settings.maxCustomers;
+            activeMaxCustomers = ClampConcurrentCap(settings.maxCustomers);
             return;
         }
 
-        if (useLevelProgression && GameSession.Instance != null)
+        GameSession session = GameSession.Instance;
+        if (useLevelProgression && session != null)
         {
-            LevelSpawnSettings settings = GameSession.Instance.GetSpawnSettings();
+            LevelSpawnSettings settings = session.GetSpawnSettings();
             activeSpawnInterval = settings.spawnInterval;
-            activeMaxCustomers = settings.maxCustomers;
+            activeMaxCustomers = ClampConcurrentCap(settings.maxCustomers);
         }
         else
         {
             activeSpawnInterval = spawnInterval;
-            activeMaxCustomers = maxCustomers;
+            activeMaxCustomers = ClampConcurrentCap(maxCustomers);
         }
+    }
+
+    private static int ClampConcurrentCap(int requested)
+    {
+        return Mathf.Clamp(requested, 0, GlobalMaxSimultaneousCustomers);
     }
 
     private void SpawnCustomer()
@@ -201,6 +229,21 @@ public class CustomerSpawner : MonoBehaviour
         return false;
     }
 
+    /// <summary>
+    /// Clears special-customer once-per-level allowances for a new campaign level.
+    /// Safe to call when no spawner exists; does not create objects.
+    /// </summary>
+    public void ResetSkinSelectionForNewLevel()
+    {
+        patrickUsedThisLevel = false;
+        mrKrabUsedThisLevel = false;
+    }
+
+    /// <summary>
+    /// Uniform random among regular customer skins only (Patrick / Mr. Krab excluded).
+    /// Same regular skin may repeat; no anti-repeat / alternating bias.
+    /// Weighted duplicates in <see cref="customerSkins"/> are intentional.
+    /// </summary>
     public CustomerSkinDefinition PickRandomSkin()
     {
         if (customerSkins == null || customerSkins.Length == 0)
@@ -209,29 +252,140 @@ public class CustomerSpawner : MonoBehaviour
         List<int> valid = new List<int>();
         for (int i = 0; i < customerSkins.Length; i++)
         {
-            if (customerSkins[i] != null && customerSkins[i].IsConfigured)
-                valid.Add(i);
+            CustomerSkinDefinition candidate = customerSkins[i];
+            if (candidate == null || !candidate.IsConfigured)
+                continue;
+            if (IsExcludedNamedCharacter(candidate))
+                continue;
+            if (IsSpecialCustomerSkin(candidate))
+                continue;
+            valid.Add(i);
         }
 
         if (valid.Count == 0)
             return null;
         if (valid.Count == 1)
-        {
-            lastPickedSkinIndex = valid[0];
             return customerSkins[valid[0]];
-        }
 
         int pick = Random.Range(0, valid.Count);
-        int index = valid[pick];
-        if (index == lastPickedSkinIndex)
+        return customerSkins[valid[pick]];
+    }
+
+    /// <summary>
+    /// Mr. Krab appears once on every third campaign level (3, 6, 9, …).
+    /// Patrick remains a probabilistic once-per-level special on every level.
+    /// </summary>
+    private CustomerSkinDefinition TryPickSpecialCustomerSkin()
+    {
+        // Guaranteed single appearance on eligible campaign levels only.
+        if (!mrKrabUsedThisLevel && IsMrKrabEligibleCampaignLevel())
         {
-            // Prefer a different skin than the previous spawn when possible.
-            pick = (pick + 1 + Random.Range(0, valid.Count - 1)) % valid.Count;
-            index = valid[pick];
+            CustomerSkinDefinition mrKrab = FindMrKrabSkin();
+            if (mrKrab != null)
+                return mrKrab;
         }
 
-        lastPickedSkinIndex = index;
-        return customerSkins[index];
+        if (patrickUsedThisLevel)
+            return null;
+
+        CustomerSkinDefinition patrick = FindSpecialSkinByToken("patrick");
+        if (patrick == null || !patrick.IsConfigured)
+            return null;
+
+        int regularCount = CountRegularSkins();
+        int slots = Mathf.Max(1, regularCount) + 1;
+        int roll = Random.Range(0, slots);
+        if (roll >= 1)
+            return null;
+
+        return patrick;
+    }
+
+    /// <summary>
+    /// Campaign level index (not scene-load count). Levels 3, 6, 9, …
+    /// Prefers LevelDirector's active definition, then GameSession.CurrentLevel.
+    /// </summary>
+    public static bool IsMrKrabEligibleCampaignLevel()
+    {
+        return IsMrKrabEligibleCampaignLevel(ResolveCampaignLevelNumber());
+    }
+
+    public static bool IsMrKrabEligibleCampaignLevel(int campaignLevel)
+    {
+        return campaignLevel > 0 && campaignLevel % 3 == 0;
+    }
+
+    private static int ResolveCampaignLevelNumber()
+    {
+        // Campaign index lives on GameSession (BeginLevel / SetLevel). Prefer it over any
+        // leftover LevelDirector definition so eligibility tracks the active campaign level.
+        GameSession session = GameSession.Instance != null
+            ? GameSession.Instance
+            : GameSession.EnsureExists();
+        if (session != null)
+            return Mathf.Max(1, session.CurrentLevel);
+
+        LevelDirector director = LevelDirector.Instance;
+        if (director == null)
+            director = FindFirstObjectByType<LevelDirector>();
+        if (director != null && director.CurrentDefinition != null)
+            return Mathf.Max(1, director.CurrentDefinition.levelNumber);
+
+        return 1;
+    }
+
+    private CustomerSkinDefinition FindMrKrabSkin()
+    {
+        CustomerSkinDefinition mrKrab = FindSpecialSkinByToken("mr_krab");
+        if (mrKrab == null)
+            mrKrab = FindSpecialSkinByToken("mrkrab");
+        if (mrKrab != null && mrKrab.IsConfigured)
+            return mrKrab;
+        return null;
+    }
+
+    private int CountRegularSkins()
+    {
+        if (customerSkins == null)
+            return 0;
+
+        int count = 0;
+        for (int i = 0; i < customerSkins.Length; i++)
+        {
+            CustomerSkinDefinition candidate = customerSkins[i];
+            if (candidate == null || !candidate.IsConfigured)
+                continue;
+            if (IsExcludedNamedCharacter(candidate) || IsSpecialCustomerSkin(candidate))
+                continue;
+            count++;
+        }
+
+        return count;
+    }
+
+    private CustomerSkinDefinition FindSpecialSkinByToken(string token)
+    {
+        if (customerSkins == null || string.IsNullOrEmpty(token))
+            return null;
+
+        for (int i = 0; i < customerSkins.Length; i++)
+        {
+            CustomerSkinDefinition candidate = customerSkins[i];
+            if (candidate != null && candidate.IsConfigured && MatchesSkinToken(candidate, token))
+                return candidate;
+        }
+
+        return null;
+    }
+
+    private void MarkSpecialSkinUsed(CustomerSkinDefinition skin)
+    {
+        if (skin == null)
+            return;
+        if (IsPatrickSkin(skin))
+            patrickUsedThisLevel = true;
+        if (IsMrKrabSkin(skin))
+            mrKrabUsedThisLevel = true;
     }
 
     public void ApplyRandomSkin(GameObject customer)
@@ -239,7 +393,9 @@ public class CustomerSpawner : MonoBehaviour
         if (customer == null)
             return;
 
-        CustomerSkinDefinition skin = PickRandomSkin();
+        CustomerSkinDefinition skin = TryPickSpecialCustomerSkin();
+        if (skin == null)
+            skin = PickRandomSkin();
         if (skin == null)
             return;
 
@@ -247,11 +403,27 @@ public class CustomerSpawner : MonoBehaviour
         if (applier == null)
             applier = customer.AddComponent<CustomerSkinApplier>();
 
-        applier.ApplySkin(skin);
+        if (!applier.ApplySkin(skin))
+            return;
+
+        MarkSpecialSkinUsed(skin);
+        MaybeAnnounceMrKrabArrival(skin);
 
         CustomerController controller = customer.GetComponent<CustomerController>();
         if (controller != null)
             controller.NotifySkinApplied();
+    }
+
+    /// <summary>
+    /// Fresh spawn only (not Kitchen↔Restaurant restore). Shows once per Mr. Krab arrival.
+    /// </summary>
+    private static void MaybeAnnounceMrKrabArrival(CustomerSkinDefinition skin)
+    {
+        if (!IsMrKrabSkin(skin))
+            return;
+
+        // Exact player-facing copy — do not translate or rewrite.
+        HudToast.Show("Mr. Krab doesn't pay. It's his restaurant!", 3.5f);
     }
 
     public void ApplySkinToCustomer(GameObject customer, string skinId)
@@ -263,20 +435,85 @@ public class CustomerSpawner : MonoBehaviour
         if (applier == null)
             applier = customer.AddComponent<CustomerSkinApplier>();
 
-        if (!string.IsNullOrEmpty(skinId) && applier.ApplySkinById(this, skinId))
+        if (!string.IsNullOrEmpty(skinId))
         {
-            CustomerController controller = customer.GetComponent<CustomerController>();
-            if (controller != null)
+            if (applier.ApplySkinById(this, skinId))
             {
-                controller.NotifySkinApplied();
-                if (controller.IsEating)
-                    applier.SetEating(true);
+                // Restore path: keep special skin, but consume once-per-level allowance.
+                if (TryGetSkin(skinId, out CustomerSkinDefinition restored))
+                    MarkSpecialSkinUsed(restored);
+
+                CustomerController controller = customer.GetComponent<CustomerController>();
+                if (controller != null)
+                {
+                    controller.NotifySkinApplied();
+                    if (controller.IsEating)
+                        applier.SetEating(true);
+                }
+                return;
             }
+
+            // Known assignment failed to resolve — do not reroll; keep identity stable across scenes.
+            Debug.LogWarning(
+                "CustomerSpawner: could not restore skin '" + skinId + "' on " + customer.name
+                + "; leaving assignment unchanged rather than rolling a new skin.");
+            CustomerController failedController = customer.GetComponent<CustomerController>();
+            if (failedController != null)
+                failedController.NotifySkinApplied();
             return;
         }
 
-        // Missing / unknown id — fall back to a fresh random skin.
+        // No persisted id (new customer) — pick a fresh random skin.
         ApplyRandomSkin(customer);
+    }
+
+    private static bool IsExcludedNamedCharacter(CustomerSkinDefinition skin)
+    {
+        if (skin == null)
+            return true;
+
+        return MatchesSkinToken(skin, "spongebob")
+            || MatchesSkinToken(skin, "squidward");
+    }
+
+    private static bool IsSpecialCustomerSkin(CustomerSkinDefinition skin)
+    {
+        return IsPatrickSkin(skin) || IsMrKrabSkin(skin);
+    }
+
+    private static bool IsPatrickSkin(CustomerSkinDefinition skin)
+    {
+        return MatchesSkinToken(skin, "patrick");
+    }
+
+    private static bool IsMrKrabSkin(CustomerSkinDefinition skin)
+    {
+        return MatchesSkinToken(skin, "mr_krab")
+            || MatchesSkinToken(skin, "mrkrab")
+            || MatchesSkinToken(skin, "mr. krab")
+            || MatchesSkinToken(skin, "mr krab");
+    }
+
+    /// <summary>Public wrapper for payment / owner checks outside the spawner.</summary>
+    public static bool IsMrKrabSkinPublic(CustomerSkinDefinition skin)
+    {
+        return IsMrKrabSkin(skin);
+    }
+
+    private static bool MatchesSkinToken(CustomerSkinDefinition skin, string token)
+    {
+        if (skin == null || string.IsNullOrEmpty(token))
+            return false;
+
+        return SkinFieldEquals(skin.skinId, token)
+            || SkinFieldEquals(skin.skinName, token)
+            || SkinFieldEquals(skin.ResolvedId, token);
+    }
+
+    private static bool SkinFieldEquals(string value, string token)
+    {
+        return !string.IsNullOrEmpty(value)
+            && string.Equals(value.Trim(), token, System.StringComparison.OrdinalIgnoreCase);
     }
 
     public void RestoreFromManager(CustomerManager manager)
@@ -329,8 +566,10 @@ public class CustomerSpawner : MonoBehaviour
             if (controller == null)
                 controller = customer.AddComponent<CustomerController>();
 
+            // Capture before RestoreFromRecord: SyncRecord can run while ActiveSkinId is still empty.
+            string preservedSkinId = record.SkinId;
             controller.RestoreFromRecord(this, record, seat);
-            ApplySkinToCustomer(customer, record.SkinId);
+            ApplySkinToCustomer(customer, preservedSkinId);
         }
     }
 
@@ -342,6 +581,11 @@ public class CustomerSpawner : MonoBehaviour
 
     public Transform TryReserveSeat(out int seatIndex)
     {
+        seatIndex = -1;
+        // Hard restaurant occupancy: never seat more than GlobalMax simultaneous customers.
+        if (CountOccupiedOrReservedSeats() >= GlobalMaxSimultaneousCustomers)
+            return null;
+
         seatIndex = GetFreeSeatIndex();
         if (seatIndex < 0)
             return null;
@@ -351,9 +595,33 @@ public class CustomerSpawner : MonoBehaviour
         return seat;
     }
 
+    private int CountOccupiedOrReservedSeats()
+    {
+        int count = occupiedSeats.Count;
+        CustomerManager manager = CustomerManager.Instance;
+        if (manager == null || seatPoints == null)
+            return count;
+
+        // Include manager-reserved seats not yet mirrored into occupiedSeats.
+        for (int i = 0; i < seatPoints.Length; i++)
+        {
+            if (seatPoints[i] == null)
+                continue;
+            if (occupiedSeats.Contains(seatPoints[i]))
+                continue;
+            if (manager.IsSeatIndexReserved(i))
+                count++;
+        }
+
+        return count;
+    }
+
     private int GetFreeSeatIndex()
     {
         if (seatPoints == null)
+            return -1;
+
+        if (CountOccupiedOrReservedSeats() >= GlobalMaxSimultaneousCustomers)
             return -1;
 
         CustomerManager manager = CustomerManager.Instance;
@@ -386,6 +654,39 @@ public class CustomerSpawner : MonoBehaviour
         if (seat != null)
             occupiedSeats.Remove(seat);
     }
+
+    /// <summary>
+    /// Clears every seat reservation. Call on Retry / Main Menu so force-destroyed
+    /// customers (which suppress OnDestroy seat release for scene transitions) do not leave stale locks.
+    /// </summary>
+    public void ClearAllSeatReservations()
+    {
+        occupiedSeats.Clear();
+    }
+
+    /// <summary>
+    /// Full local reset for Retry: destroy leftover customer objects, clear queues/seats,
+    /// and reset special-skin once-per-level flags so the restarted level can spawn cleanly.
+    /// </summary>
+    public void ResetRuntimeForLevelRestart()
+    {
+        for (int i = 0; i < activeCustomers.Count; i++)
+        {
+            if (activeCustomers[i] != null)
+                Destroy(activeCustomers[i]);
+        }
+
+        activeCustomers.Clear();
+        orderQueue.Clear();
+        payQueue.Clear();
+        occupiedSeats.Clear();
+        patrickUsedThisLevel = false;
+        mrKrabUsedThisLevel = false;
+        spawnTimer = 0f;
+        restoredThisLoad = true;
+    }
+
+    public int OccupiedSeatCount => occupiedSeats.Count;
 
     public int JoinQueue(CustomerController customer)
     {

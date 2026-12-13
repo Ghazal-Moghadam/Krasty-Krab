@@ -18,6 +18,7 @@ MonoBehaviour:
   spawnInterval: 6
   patienceSeconds: 180
   registrationPatienceSeconds: 135
+  disableCustomerPatience: 1
   carryCapacity: 10
   minBurgersPerCustomer: 0
   maxBurgersPerCustomer: 1

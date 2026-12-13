@@ -29,7 +29,7 @@ MonoBehaviour:
   requiredTotalBurgers: 0
   requiredTotalSodas: 0
   requiredTotalFries: 0
-  enableAssistant: 1
+  enableAssistant: 0
   oneStarMinSatisfaction: 2
   twoStarMinSatisfaction: 4
   threeStarMinSatisfaction: 6
